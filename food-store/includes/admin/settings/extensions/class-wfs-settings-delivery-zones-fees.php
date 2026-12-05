@@ -105,7 +105,7 @@ class WFS_Settings_Delivery_Zones_Fees_Extension extends WFS_Settings_Page {
       return apply_filters( 'foodstore_get_settings_' . $this->id, $settings, $current_section );
     }
 
-    $current_section = isset( $_GET['section'] ) ? sanitize_text_field( $_GET['section'] ) : '';
+    $current_section = isset( $_GET['section'] ) ? sanitize_text_field( wp_unslash( $_GET['section'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Settings section routing; save() checks the nonce.
 
       if( 'zip-based' === $current_section ) {
 
@@ -179,7 +179,7 @@ class WFS_Settings_Delivery_Zones_Fees_Extension extends WFS_Settings_Page {
 
             array(
               'title'   => __( 'Delivery Settings', 'food-store' ),
-              'desc'    => __( 'Delivery fee settings.', 'food-store', 'food-store' ),
+              'desc'    => __( 'Delivery fee settings.', 'food-store' ),
               'type'    => 'distance_based_locations',
               'id'      => '_wfs_distance_based_locations',
             ),

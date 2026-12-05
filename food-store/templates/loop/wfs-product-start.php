@@ -17,4 +17,4 @@ $classes = apply_filters( 'wfs_products_start_classes', '' );
 
 ?>
 
-<div id="wfs-food-items" class="<?php echo $classes; ?>">
+<div id="wfs-food-items" class="<?php echo esc_attr( $classes ); ?>">

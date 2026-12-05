@@ -1,4 +1,22 @@
 jQuery(function ($) {
+  // Keep AJAX nonces fresh: guest nonces change once the cart session starts
+  $(document).ajaxSuccess(function (event, xhr) {
+    const nonces = xhr?.responseJSON?.nonces;
+
+    if (nonces && typeof nonces === "object") {
+      $.extend(wfs_script, nonces);
+    }
+  });
+
+  // Show the error of a rejected request, such as an expired nonce
+  const showRequestError = (response) => {
+    $.toast({
+      text: response.message,
+      position: { right: 10, bottom: 70 },
+      loaderBg: wfs_script.error_loaderBg,
+    });
+  };
+
   // Make the Category Sidebar stick to left while scrolling
   if (wfs_script.sticky_category_list == "yes") {
     jQuery("#wfs-sticky-sidebar").theiaStickySidebar({
@@ -14,6 +32,7 @@ jQuery(function ($) {
     var data = {
       action: action,
       currentDate: currentDate,
+      security: wfs_script.service_options_nonce,
     };
 
     $.ajax({
@@ -216,6 +235,12 @@ jQuery(function ($) {
         data: data,
         url: wfs_script.ajaxurl,
         success: function (response) {
+          if (response?.status === "error") {
+            button.html(current_text);
+            showRequestError(response);
+            return;
+          }
+
           if (response) {
             $("#wfsModal .wfsmodal-title").html(response.title);
             $("#wfsModal .wfsmodal-body").html(response.content);
@@ -274,6 +299,9 @@ jQuery(function ($) {
             $(document.body).trigger("wfs_modal_opened");
 
             /* Put the original text for add to cart button */
+            button.html(current_text);
+          } else {
+            /* Product unavailable: restore the original button text */
             button.html(current_text);
           }
         },
@@ -448,6 +476,11 @@ jQuery(function ($) {
         data: data,
         url: wfs_script.ajaxurl,
         success: function (response) {
+          if (response?.status === "error") {
+            showRequestError(response);
+            return;
+          }
+
           if (response) {
             if (typeof response.variation_id !== "undefined") {
               $("#wfsModal .wfsmodal-footer")
@@ -629,6 +662,7 @@ jQuery(function ($) {
 
     var data = {
       action: "validate_proceed_checkout",
+      security: wfs_script.proceed_checkout_nonce,
     };
 
     $.ajax({
@@ -709,6 +743,7 @@ jQuery(function ($) {
       action: "update_service_time",
       selected_service: selected_service,
       selected_time: selected_time,
+      security: wfs_script.update_service_nonce,
     };
 
     $.ajax({

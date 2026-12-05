@@ -35,12 +35,12 @@ if ( ! defined( 'ABSPATH' ) ) {
       <div class="wfs-cart-item-left">
         <div class="wfs-cart-item-title">
           <?php if( ! empty( $food_type ) ) : ?>
-            <div class="wfs-food-item-type <?php echo $food_type; ?>">
+            <div class="wfs-food-item-type <?php echo esc_attr( $food_type ); ?>">
               <div></div>
             </div>
           <?php endif; ?>
 
-          <p><?php echo $_product->get_name(); ?></p>
+          <p><?php echo esc_html( $_product->get_name() ); ?></p>
         </div>
 
         <?php 
@@ -53,7 +53,7 @@ if ( ! defined( 'ABSPATH' ) ) {
           if ( is_array( $variations ) && !empty( $variations ) ) : ?>
             <?php $variation_name = implode(' / ', $variations); ?>
             <div class="wfs-cart-addon variations">
-              <p class="wfs-cart-variation-item">- <?php echo $variation_name; ?></p>
+              <p class="wfs-cart-variation-item">- <?php echo esc_html( $variation_name ); ?></p>
             </div>
           <?php endif; ?>
 
@@ -61,29 +61,29 @@ if ( ! defined( 'ABSPATH' ) ) {
 
         <?php if ( !empty( $get_addons ) && apply_filters( 'wfs_show_cart_addon_items', true ) ) : ?>
           <div class="wfs-cart-addon">
-            <?php echo $get_addons; ?>
+            <?php echo wp_kses_post( $get_addons ); ?>
           </div>
         <?php endif; ?>
 
         <?php if ( !empty( $special_note ) ) : ?>
           <div class="wfs-special-instruction">- <?php 
           /* translators: %s: special note */
-          echo sprintf( __( 'Special Note : %s', 'food-store' ), $special_note ); ?></div>
+          echo esc_html( sprintf( __( 'Special Note : %s', 'food-store' ), $special_note ) ); ?></div>
         <?php endif; ?>
       </div>
 
       <div class="fs-text-right">
         
         <span class="wfs-cart-item-price">
-          <?php echo $quantity . '&nbsp;&times;&nbsp;'; ?>
-          <?php echo apply_filters( 'woocommerce_cart_item_price', WC()->cart->get_product_price( $_product ), $cart_item, $cart_item_key ); // PHPCS: XSS ok. ?>
+          <?php echo esc_html( $quantity ) . '&nbsp;&times;&nbsp;'; ?>
+          <?php echo wp_kses_post( apply_filters( 'woocommerce_cart_item_price', WC()->cart->get_product_price( $_product ), $cart_item, $cart_item_key ) ); ?>
         </span>
 
-        <span class="wfs-cart-actions wfs-cart-item-edit" data-cart-key="<?php echo $cart_item_key; ?>" data-variation-id="<?php echo $variation_id; ?>" data-product-id="<?php echo $product_id; ?>">
+        <span class="wfs-cart-actions wfs-cart-item-edit" data-cart-key="<?php echo esc_attr( $cart_item_key ); ?>" data-variation-id="<?php echo esc_attr( $variation_id ); ?>" data-product-id="<?php echo esc_attr( $product_id ); ?>">
         <i class="wfs-icon-pencil"></i>
         </span>
 
-        <span class="wfs-cart-actions wfs-cart-item-delete" data-product-id="<?php echo $product_id; ?>" data-cart-key="<?php echo $cart_item_key; ?>">
+        <span class="wfs-cart-actions wfs-cart-item-delete" data-product-id="<?php echo esc_attr( $product_id ); ?>" data-cart-key="<?php echo esc_attr( $cart_item_key ); ?>">
         <i class="wfs-icon-trash-o"></i>
         </span>
       </div>

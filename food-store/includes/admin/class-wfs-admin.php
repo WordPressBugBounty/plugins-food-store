@@ -64,17 +64,18 @@ class WFS_Admin {
       foreach( $addon_items as $key => $addon_item ) {
         $addon_name  = isset( $addon_item['name'] ) ? $addon_item['name'] : '';
         $addon_price = isset( $addon_item['price'] ) ? $addon_item['price'] : '';
-        $item_data .= sprintf( '<span class="wfs_order_meta">%1$s - %2$s </span>', $addon_name, $addon_price );
+        $item_data .= sprintf( '<span class="wfs_order_meta">%1$s - %2$s </span>', esc_html( $addon_name ), $addon_price );
       }
     }
 
     $special_note = wc_get_order_item_meta( $item_id, '_special_note', true );
 
     if ( !empty( $special_note ) ) {
-      $item_data .= sprintf( '<span class="wfs_order_meta">Special Note : %1$s  </span>', $special_note );
+      /* translators: %s: special note added by the customer */
+      $item_data .= sprintf( '<span class="wfs_order_meta">%s</span>', esc_html( sprintf( __( 'Special Note: %s', 'food-store' ), $special_note ) ) );
     }
 
-    echo $item_data;
+    echo wp_kses_post( $item_data );
   }
 
   /**

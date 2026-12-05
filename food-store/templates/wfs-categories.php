@@ -18,11 +18,18 @@ $category_args = array(
   'taxonomy'    => 'product_cat',
   'hide_empty'  => true,
   'include'     => $category_ids,
-  'exclude'     => $exclude_categories,
 );
 
 $category_args = apply_filters( 'wfs_categories',  $category_args );
 $get_categories = get_terms( $category_args );
+
+// Exclude categories here instead of a NOT IN query. Like get_terms(), skip it when specific categories are included.
+if ( is_array( $get_categories ) && empty( $category_args['include'] ) && ! empty( $exclude_categories ) ) {
+  $exclude_categories = array_map( 'absint', $exclude_categories );
+  $get_categories     = array_values( array_filter( $get_categories, function( $category ) use ( $exclude_categories ) {
+    return ! in_array( $category->term_id, $exclude_categories, true );
+  } ) );
+}
 
 if ( $get_categories ) {
   

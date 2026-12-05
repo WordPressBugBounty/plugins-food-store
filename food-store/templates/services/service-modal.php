@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
       
       <header class="wfsmodal-header">
         <h5 class="wfsmodal-title" id="wfsServiceModal-title">
-          <?php _e( 'Your Order Settings', 'food-store' ); ?>
+          <?php esc_html_e( 'Your Order Settings', 'food-store' ); ?>
         </h5>
         <button type="button" class="modal__close" aria-label="Close" data-micromodal-close></button>
       </header>
@@ -29,7 +29,7 @@ if ( ! defined( 'ABSPATH' ) ) {
         <div class="wfs-service-modal-container">
           <?php wfs_get_template( 'services/service-types.php' ); ?>
           <button type="button" class="wfs-update-service" data-add-item=''>
-            <?php _e( 'Update', 'food-store' ); ?>
+            <?php esc_html_e( 'Update', 'food-store' ); ?>
           </button>
         </div>
       </div>

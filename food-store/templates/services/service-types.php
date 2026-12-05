@@ -25,13 +25,13 @@ $enable_asap     = ( get_option( '_wfs_enable_asap' ) == 'yes' ) ? true : false;
 
   <li class="nav-item">
     <a class="nav-link active" id="pickup-tab" data-toggle="tab"  role="tab" aria-controls="pickup" aria-selected="true">
-      <?php echo wfs_get_service_label('pickup'); ?>
+      <?php echo esc_html( wfs_get_service_label( 'pickup' ) ); ?>
     </a>
   </li>
 
   <li class="nav-item">
     <a class="nav-link" id="delivery-tab" data-toggle="tab"  role="tab" aria-controls="delivery" aria-selected="false">
-      <?php echo wfs_get_service_label('delivery'); ?>
+      <?php echo esc_html( wfs_get_service_label( 'delivery' ) ); ?>
     </a>
   </li>
 

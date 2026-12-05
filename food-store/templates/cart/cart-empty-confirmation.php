@@ -20,16 +20,16 @@ if ( ! defined( 'ABSPATH' ) ) {
       
       <header class="wfsmodal-header">
         <h5 class="wfsmodal-title" id="wfsServiceModal-title">
-          <?php _e('Confirmation', 'food-store'); ?>
+          <?php esc_html_e( 'Confirmation', 'food-store' ); ?>
         </h5>
         <button type="button" class="modal__close" aria-label="Close" data-micromodal-close></button>
       </header>
 
       <div class="wfsmodal-body">
-        <h5><?php echo $confirmation_message; ?></h5>
+        <h5><?php echo wp_kses_post( $confirmation_message ); ?></h5>
         <div class="confirmation-actions-wrapper">
-          <button type="button" data-action="cancel" class="fs-btn-md fs-btn-primary"><?php _e('Cancel', 'food-store'); ?></button>
-          <button type="button" data-action="yes" class="fs-btn-md fs-btn-primary"><?php _e('Yes', 'food-store'); ?></button>
+          <button type="button" data-action="cancel" class="fs-btn-md fs-btn-primary"><?php esc_html_e( 'Cancel', 'food-store' ); ?></button>
+          <button type="button" data-action="yes" class="fs-btn-md fs-btn-primary"><?php esc_html_e( 'Yes', 'food-store' ); ?></button>
         </div>
       </div>
 

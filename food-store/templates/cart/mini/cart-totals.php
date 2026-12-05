@@ -17,8 +17,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<?php do_action( 'woocommerce_before_cart_totals' ); ?>
 
 	<div class="wfs-cart-totals-item">
-		<div class="wfs-cart-totals-item-left"><?php esc_html_e( 'Subtotal', 'woocommerce' ); ?></div>
-		<div class="fs-text-right" data-title="<?php esc_attr_e( 'Subtotal', 'woocommerce' ); ?>"><?php wc_cart_totals_subtotal_html(); ?></div>
+		<div class="wfs-cart-totals-item-left"><?php esc_html_e( 'Subtotal', 'food-store' ); ?></div>
+		<div class="fs-text-right" data-title="<?php esc_attr_e( 'Subtotal', 'food-store' ); ?>"><?php wc_cart_totals_subtotal_html(); ?></div>
 	</div>
 
 	<?php foreach ( WC()->cart->get_fees() as $fee ) : ?>
@@ -35,7 +35,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 		if ( WC()->customer->is_customer_outside_base() && ! WC()->customer->has_calculated_shipping() ) {
 			/* translators: %s location. */
-			$estimated_text = sprintf( ' <small>' . esc_html__( '(estimated for %s)', 'woocommerce' ) . '</small>', WC()->countries->estimated_for_prefix( $taxable_address[0] ) . WC()->countries->countries[ $taxable_address[0] ] );
+			$estimated_text = sprintf( ' <small>' . esc_html__( '(estimated for %s)', 'food-store' ) . '</small>', WC()->countries->estimated_for_prefix( $taxable_address[0] ) . WC()->countries->countries[ $taxable_address[0] ] );
 		}
 
 		if ( 'itemized' === get_option( 'woocommerce_tax_total_display' ) ) {
@@ -63,8 +63,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<?php do_action( 'woocommerce_cart_totals_before_order_total' ); ?>
 
 	<div class="wfs-cart-totals-item order-total">
-		<div class="wfs-cart-totals-item-left"><?php esc_html_e( 'Total', 'woocommerce' ); ?></div>
-		<div class="fs-text-right" data-title="<?php esc_attr_e( 'Total', 'woocommerce' ); ?>"><?php wc_cart_totals_order_total_html(); ?></div>
+		<div class="wfs-cart-totals-item-left"><?php esc_html_e( 'Total', 'food-store' ); ?></div>
+		<div class="fs-text-right" data-title="<?php esc_attr_e( 'Total', 'food-store' ); ?>"><?php wc_cart_totals_order_total_html(); ?></div>
 	</div>
 
 	<?php do_action( 'woocommerce_cart_totals_after_order_total' ); ?>

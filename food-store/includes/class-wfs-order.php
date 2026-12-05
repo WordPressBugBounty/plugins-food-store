@@ -24,10 +24,14 @@ class WFS_Order {
 
       add_filter( 'manage_edit-shop_order_columns', array( $this , 'wfs_order_status_column' ), 1 );
       add_action( 'manage_shop_order_posts_custom_column' , array( $this , 'wfs_food_status_column' ), 99, 2 );
+      // Order listing columns when HPOS (custom order tables) is enabled.
+      add_filter( 'manage_woocommerce_page_wc-orders_columns', array( $this , 'wfs_order_status_column' ), 1 );
+      add_action( 'manage_woocommerce_page_wc-orders_custom_column', array( $this , 'wfs_food_status_column' ), 99, 2 );
       add_action( 'woocommerce_admin_order_data_after_order_details', array( $this, 'wfs_editable_wfs_order_status' ), 99 );
       add_filter( 'woocommerce_shop_order_search_fields', array( $this, 'wfs_search_order_column'), 10 );
       add_action( 'woocommerce_thankyou', array( $this, 'wfs_order_placed' ), 10, 1 );
-      add_action( 'save_post', array( $this, 'wfs_update_order_status' ), 10, 1 );
+      // Fires for both HPOS and legacy order screens, after WooCommerce has verified the nonce.
+      add_action( 'woocommerce_process_shop_order_meta', array( $this, 'wfs_update_order_status' ), 50, 2 );
       add_action( 'wfs_order_status_changed', array( $this, 'wfs_trigger_transaction_email'), 10, 3 );
       add_filter( 'woocommerce_order_again_cart_item_data', array( $this, 'wfs_order_placed_again'), 99, 3 );
       add_action( 'woocommerce_checkout_process', array( $this, 'wfs_before_checkout_process' ), 10 );
@@ -63,16 +67,17 @@ class WFS_Order {
      * @author WP Scripts
      * @since 1.4
      * @param array $column
-     * @param int $post_id
+     * @param int|WC_Order $order Order ID (legacy screen) or order object (HPOS screen).
      *
      * @return array $columns
      */
-    public function wfs_food_status_column( $column, $post_id ) {
+    public function wfs_food_status_column( $column, $order ) {
       
       if( 'food_status' == $column ) {
-        $wfs_order_status = get_post_meta( $post_id, '_wfs_order_status', true );
-        $wfs_order_status = empty( $wfs_order_status ) ? __( 'pending','food-store' ) : $wfs_order_status;
-        echo '<mark class="order-status food-order-status status-'.strtolower( $wfs_order_status ).' "><span>'.$this->wfs_get_order_prop( $wfs_order_status ).'</span></mark>';
+        $order = $order instanceof WC_Order ? $order : wc_get_order( $order );
+        $wfs_order_status = $order ? $order->get_meta( '_wfs_order_status', true ) : '';
+        $wfs_order_status = empty( $wfs_order_status ) ? 'pending' : $wfs_order_status;
+        echo '<mark class="order-status food-order-status status-' . esc_attr( strtolower( $wfs_order_status ) ) . ' "><span>' . esc_html( $this->wfs_get_order_prop( $wfs_order_status ) ) . '</span></mark>';
       }
       
     }
@@ -91,12 +96,12 @@ class WFS_Order {
       ?>
       <p class="form-field form-field-wide wc-food-order-status">
         <label for="wfs_order_status">
-        <?php _e( 'Order status', 'food-store' ); ?>:
+        <?php esc_html_e( 'Order status', 'food-store' ); ?>:
       </label>
       <select id="wfs_order_status" name="wfs_order_status" class="wc-enhanced-select">
 			<?php
 			  $order_statuses = wfs_get_order_statuses();
-        $wfs_order_status = get_post_meta( $order->get_id(), '_wfs_order_status', true );
+        $wfs_order_status = $order->get_meta( '_wfs_order_status', true );
         $wfs_order_status = empty( $wfs_order_status ) ? 'pending' : $wfs_order_status;
 				foreach ( $order_statuses as $status => $status_name ) {
 				  echo '<option value="' . esc_attr( $status ) . '" ' . selected( $status, $wfs_order_status , false ) . '>' . esc_html( $status_name ) . '</option>';
@@ -154,11 +159,19 @@ class WFS_Order {
      */
     public function wfs_order_placed( $order_id ) {
 
-      if ( ! $order_id ) {
+      $order = $order_id ? wc_get_order( $order_id ) : false;
+
+      if ( ! $order ) {
         return false;
       }
 
-      update_post_meta( $order_id, '_wfs_order_status', 'pending' );
+      // The thank you page can be reloaded, so don't reset a status the store already changed.
+      if ( '' !== (string) $order->get_meta( '_wfs_order_status', true ) ) {
+        return false;
+      }
+
+      $order->update_meta_data( '_wfs_order_status', 'pending' );
+      $order->save();
       
     }
 
@@ -168,23 +181,56 @@ class WFS_Order {
      * @author WP Scripts
      * @since 1.4.1
      *
-     * @return bool
+     * @param int           $order_id Order ID.
+     * @param WC_Order|null $order    Order object, when WooCommerce passes it.
+     * @return void
      */
-    public function wfs_update_order_status( $post_id ) {
-      global $post;
-      
-      // Check if post is an order
-      if ( isset( $post->post_type ) && $post->post_type != 'shop_order' ) {
+    public function wfs_update_order_status( $order_id, $order = null ) {
+
+      // The status field is part of the WooCommerce order data meta box, which carries this nonce.
+      if ( empty( $_POST['woocommerce_meta_nonce'] ) || ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST['woocommerce_meta_nonce'] ) ), 'woocommerce_save_data' ) ) {
         return;
       }
-      
-      $order_previous_status = get_post_meta( $post_id, '_wfs_order_status', true );
-      $order_next_status     = isset( $_POST['wfs_order_status'] ) ? wc_clean( $_POST['wfs_order_status'] ) : '';
-      
-      do_action( 'wfs_order_status_' . $order_previous_status . '_to_' . $order_next_status,  $post_id );
-      do_action( 'wfs_order_status_changed', $post_id, $order_previous_status, $order_next_status );
 
-      update_post_meta( $post_id, '_wfs_order_status', $order_next_status );
+      if ( ! isset( $_POST['wfs_order_status'] ) ) {
+        return;
+      }
+
+      if ( ! current_user_can( 'edit_shop_orders' ) ) {
+        return;
+      }
+
+      $order = $order instanceof WC_Order ? $order : wc_get_order( $order_id );
+
+      if ( ! $order ) {
+        return;
+      }
+
+      $order_next_status = sanitize_key( wp_unslash( $_POST['wfs_order_status'] ) );
+
+      // Only accept a registered Food Store status.
+      if ( ! array_key_exists( $order_next_status, wfs_get_order_statuses() ) ) {
+        return;
+      }
+
+      $order_previous_status = (string) $order->get_meta( '_wfs_order_status', true );
+
+      // An empty status is shown as "pending" in the order screen, so saving it unchanged is not a change.
+      if ( $order_next_status === ( '' === $order_previous_status ? 'pending' : $order_previous_status ) ) {
+        if ( '' === $order_previous_status ) {
+          $order->update_meta_data( '_wfs_order_status', $order_next_status );
+          $order->save();
+        }
+        return;
+      }
+
+      $order_id = $order->get_id();
+
+      do_action( 'wfs_order_status_' . $order_previous_status . '_to_' . $order_next_status,  $order_id );
+      do_action( 'wfs_order_status_changed', $order_id, $order_previous_status, $order_next_status );
+
+      $order->update_meta_data( '_wfs_order_status', $order_next_status );
+      $order->save();
     }
 
     /**
@@ -203,16 +249,20 @@ class WFS_Order {
         return;
       }
 
-      $current_status = get_post_meta( $order_id, '_wfs_order_status', true );
+      $order = wc_get_order( $order_id );
+
+      if ( ! $order ) {
+        return;
+      }
+
+      $current_status = $order->get_meta( '_wfs_order_status', true );
       
       //bail out if both the order status are same
       if ( $current_status == $next_status ) {
         return;
       }
 
-      global $woocommerce;
-      $order = new WC_Order( $order_id );
-      $user_id = get_post_meta( $order_id, '_customer_user', true );
+      $user_id = $order->get_customer_id();
 
       // Get an instance of the WC_Customer Object from the user ID
       $customer = new WC_Customer( $user_id );
@@ -222,18 +272,22 @@ class WFS_Order {
       // load the mailer class.
 			$mailer = WC()->mailer();
       
-      $message_body = sprintf( 
-        __( 'Hello %1$s %2$s ,
-        Your order in our store having order id %3$s is %4$s. 
-      ' ),  
-      $first_name, $last_name, $order_id, $next_status  );
+      // Show the translated status label instead of the internal status key.
+      $order_statuses = wfs_get_order_statuses();
+      $status_label   = isset( $order_statuses[ $next_status ] ) ? $order_statuses[ $next_status ] : $next_status;
+
+      $message_body = sprintf(
+        /* translators: %1$s: customer first name, %2$s: customer last name, %3$s: order ID, %4$s: order status */
+        __( 'Hello %1$s %2$s, your order #%3$s in our store is now %4$s.', 'food-store' ),
+        $first_name, $last_name, $order_id, $status_label
+      );
 
       $message = $mailer->wrap_message(
       // Message head and message body.
-      sprintf( __( 'Your Order has been updated' ) ), $message_body );
+      sprintf( __( 'Your Order has been updated', 'food-store' ) ), $message_body );
 
       // Client email, email subject and message.
-      $mailer->send( $order->billing_email, sprintf( __( 'Your Order has been updated' ) ), $message );
+      $mailer->send( $order->get_billing_email(), sprintf( __( 'Your Order has been updated', 'food-store' ) ), $message );
     }
 
     
@@ -258,8 +312,9 @@ class WFS_Order {
 
         if ( $is_service_enabled ) {
           //Get service type from order item meta
-          $service_type = get_post_meta( $order_id, '_wfs_service_type', true );
-          $service_type = !empty( $service_type ) ? $service_type : wfs_get_default_service_type();
+          $service_order = wc_get_order( $order_id );
+          $service_type  = $service_order ? $service_order->get_meta( '_wfs_service_type', true ) : '';
+          $service_type  = wfs_sanitize_service_type( $service_type, wfs_get_default_service_type() );
           setcookie( 'service_type', $service_type, time() + 1800, COOKIEPATH, COOKIE_DOMAIN );
         }
 
@@ -298,8 +353,8 @@ class WFS_Order {
 
       if ( $is_service_enabled ) {
 
-        $service_type = isset( $_COOKIE['service_type'] ) ? wc_clean( $_COOKIE['service_type'] ) : '';
-        $service_time = isset( $_COOKIE['service_time'] ) ? wc_clean( $_COOKIE['service_time'] ) : '';
+        $service_type = isset( $_COOKIE['service_type'] ) ? wfs_sanitize_service_type( wp_unslash( $_COOKIE['service_type'] ) ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Validated against service allowlist.
+        $service_time = isset( $_COOKIE['service_time'] ) ? sanitize_text_field( wp_unslash( $_COOKIE['service_time'] ) ) : '';
 
         //Get foodstore page details
         $get_foodstore_details = wfs_get_default_store_page();

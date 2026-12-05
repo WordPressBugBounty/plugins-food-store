@@ -27,7 +27,7 @@ if ( ! function_exists( 'wfs_start' ) ) {
     $container_start = apply_filters( 'wfs_start', ob_get_clean() );
 
     if ( $echo ) {
-      echo $container_start;
+      echo $container_start; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Template output is escaped in the template.
     } else {
       return $container_start;
     }
@@ -52,7 +52,7 @@ if ( ! function_exists( 'wfs_end' ) ) {
     $container_end = apply_filters( 'wfs_end', ob_get_clean() );
 
     if ( $echo ) {
-      echo $container_end;
+      echo $container_end; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Template output is escaped in the template.
     } else {
       return $container_end;
     }
@@ -76,7 +76,7 @@ if ( ! function_exists( 'wfs_category_start' ) ) {
     $container_start = apply_filters( 'wfs_category_start', ob_get_clean() );
 
     if ( $echo ) {
-      echo $container_start;
+      echo $container_start; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Template output is escaped in the template.
     } else {
       return $container_start;
     }
@@ -99,7 +99,7 @@ if ( ! function_exists( 'wfs_category_end' ) ) {
     $container_end = apply_filters( 'wfs_category_end', ob_get_clean() );
 
     if ( $echo ) {
-      echo $container_end;
+      echo $container_end; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Template output is escaped in the template.
     } else {
       return $container_end;
     }
@@ -123,7 +123,7 @@ if ( ! function_exists( 'wfs_product_start' ) ) {
     $container_start = apply_filters( 'wfs_product_start', ob_get_clean() );
 
     if ( $echo ) {
-      echo $container_start;
+      echo $container_start; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Template output is escaped in the template.
     } else {
       return $container_start;
     }
@@ -146,7 +146,7 @@ if ( ! function_exists( 'wfs_product_end' ) ) {
     $container_end = apply_filters( 'wfs_product_end', ob_get_clean() );
 
     if ( $echo ) {
-      echo $container_end;
+      echo $container_end; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Template output is escaped in the template.
     } else {
       return $container_end;
     }
@@ -171,7 +171,7 @@ if ( ! function_exists( 'wfs_listing_start' ) ) {
     $container_start = apply_filters( 'wfs_product_listing_start', ob_get_clean() );
 
     if ( $echo ) {
-      echo $container_start;
+      echo $container_start; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Template output is escaped in the template.
     } else {
       return $container_start;
     }
@@ -196,7 +196,7 @@ if ( ! function_exists( 'wfs_listing_end' ) ) {
     $container_end = apply_filters( 'wfs_product_listing_end', ob_get_clean() );
 
     if ( $echo ) {
-      echo $container_end;
+      echo $container_end; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Template output is escaped in the template.
     } else {
       return $container_end;
     }
@@ -214,11 +214,11 @@ if ( ! function_exists( 'wfs_template_loop_category_title' ) ) {
 
     $show_count = get_option( '_wfs_listing_show_sidebar_count', 'no' );
     ?>
-    <a class="wfs-loop-category__title" data-category-title="<?php echo $category->slug; ?>" data-category-id="<?php echo $category->term_id; ?>" href="javascript:void(0);">
+    <a class="wfs-loop-category__title" data-category-title="<?php echo esc_attr( $category->slug ); ?>" data-category-id="<?php echo esc_attr( $category->term_id ); ?>" href="javascript:void(0);">
       <?php
       echo esc_html( $category->name );
       if ( $category->count > 0 && 'yes' === $show_count ) {
-        echo apply_filters( 'wfs_subcategory_count_html', ' <span class="wfs-items-count">' . esc_html( $category->count ) . '</span>', $category );
+        echo wp_kses_post( apply_filters( 'wfs_subcategory_count_html', ' <span class="wfs-items-count">' . esc_html( $category->count ) . '</span>', $category ) );
       }
       ?>
     </a>
@@ -330,7 +330,7 @@ if ( ! function_exists( 'wfs_cart_start' ) ) {
     $cart_container_start = apply_filters( 'wfs_cart_start', ob_get_clean() );
 
     if ( $echo ) {
-      echo $cart_container_start;
+      echo $cart_container_start; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Template output is escaped in the template.
     } else {
       return $cart_container_start;
     }
@@ -354,7 +354,7 @@ if ( ! function_exists( 'wfs_cart_end' ) ) {
     $cart_container_end = apply_filters( 'wfs_cart_end', ob_get_clean() );
 
     if ( $echo ) {
-      echo $cart_container_end;
+      echo $cart_container_end; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Template output is escaped in the template.
     } else {
       return $cart_container_end;
     }
@@ -382,7 +382,7 @@ if ( ! function_exists( 'wfs_render_product_addons' ) ) {
    
     $addon_data = ob_get_clean();
     
-    echo $addon_data;
+    echo $addon_data; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Template output is escaped in the template.
   }
 }
 
@@ -405,7 +405,7 @@ if ( ! function_exists( 'wfs_render_schedule_pickup' ) ) {
    
     $schedule_pickup = ob_get_clean();
     
-    echo $schedule_pickup;
+    echo $schedule_pickup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Template output is escaped in the template.
   }
 }
 
@@ -428,6 +428,6 @@ if ( ! function_exists( 'wfs_render_schedule_delivery' ) ) {
    
     $schedule_delivery = ob_get_clean();
     
-    echo $schedule_delivery;
+    echo $schedule_delivery; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Template output is escaped in the template.
   }
 }

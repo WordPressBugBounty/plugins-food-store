@@ -34,8 +34,7 @@ class WFS_AJAX {
    * @since 1.0.0
    */
   public static function define_ajax() {
-    // phpcs:disable
-    if ( ! empty( $_GET['wfs-ajax'] ) ) {
+    if ( ! empty( $_GET['wfs-ajax'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Endpoint routing only; each handler does its own checks.
       wfs_maybe_define_constant( 'DOING_AJAX', true );
       wfs_maybe_define_constant( 'WFS_DOING_AJAX', true );
       $GLOBALS['wpdb']->hide_errors();
@@ -51,8 +50,8 @@ class WFS_AJAX {
   public static function do_wfs_ajax() {
     global $wp_query;
 
-    if ( ! empty( $_GET['wfs-ajax'] ) ) {
-      $wp_query->set( 'wfs-ajax', sanitize_text_field( wp_unslash( $_GET['wfs-ajax'] ) ) );
+    if ( ! empty( $_GET['wfs-ajax'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Endpoint routing only; each handler does its own checks.
+      $wp_query->set( 'wfs-ajax', sanitize_text_field( wp_unslash( $_GET['wfs-ajax'] ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Endpoint routing only; each handler does its own checks.
     }
 
     $action = $wp_query->get( 'wfs-ajax' );
@@ -81,7 +80,7 @@ class WFS_AJAX {
       status_header( 200 );
     } elseif ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
       headers_sent( $file, $line );
-      trigger_error( "wfs_ajax_headers cannot set headers - headers already sent by {$file} on line {$line}", E_USER_NOTICE );
+      _doing_it_wrong( __METHOD__, esc_html( "wfs_ajax_headers cannot set headers - headers already sent by {$file} on line {$line}" ), '1.0.0' );
     }
   }
 
@@ -124,6 +123,68 @@ class WFS_AJAX {
   }
 
   /**
+   * Verify the nonce of a state-changing frontend AJAX request
+   *
+   * Sends a JSON error (with fresh nonces so the page can retry) and stops
+   * execution when the nonce is invalid.
+   *
+   * @author FoodStore
+   * @since 1.5.6
+   * @param string $action Nonce action.
+   * @return void
+   */
+  private static function verify_ajax_nonce( $action ) {
+
+    /**
+     * Filters whether frontend AJAX nonces are verified.
+     *
+     * Only disable this when a full-page cache serves pages older than the
+     * nonce lifetime and cannot be configured to exclude Food Store pages.
+     *
+     * @since 1.5.6
+     * @param bool   $verify Whether to verify the nonce.
+     * @param string $action Nonce action.
+     */
+    if ( ! apply_filters( 'wfs_verify_ajax_nonce', true, $action ) ) {
+      return;
+    }
+
+    if ( false !== check_ajax_referer( $action, 'security', false ) ) {
+      return;
+    }
+
+    $message = __( 'Your session has expired. Please try again.', 'food-store' );
+
+    self::send_json_with_nonces( array(
+      'status'         => 'error',
+      'error_type'     => 'invalid_nonce',
+      'status_message' => $message,
+      'message'        => $message,
+    ) );
+    wp_die();
+  }
+
+  /**
+   * Send a JSON response including refreshed frontend nonces
+   *
+   * Guest nonces change once the WooCommerce cart session starts, so the
+   * frontend replaces its localized nonces with these after each request.
+   *
+   * @author FoodStore
+   * @since 1.5.6
+   * @param array $response Response data.
+   * @return void
+   */
+  private static function send_json_with_nonces( $response ) {
+
+    if ( is_array( $response ) ) {
+      $response['nonces'] = wfs_get_ajax_nonces();
+    }
+
+    wp_send_json( $response );
+  }
+
+  /**
    * Add Addon Item to Product Row
    *
    * @author WP Scripts
@@ -131,9 +192,7 @@ class WFS_AJAX {
    */
   public static function add_product_addon() {
 
-    // if ( ! wp_verify_nonce( $_REQUEST['security'], 'add-addon' ) ){
-    //   die( __( 'Security check', 'food-store' ) );
-    // }
+    check_ajax_referer( 'wfs-admin-addons', 'security' );
 
     ob_start();
 
@@ -143,7 +202,7 @@ class WFS_AJAX {
 
     $i             = absint( $_POST['i'] );
     $metabox_class = array();
-    $taxonomy      = sanitize_text_field( $_POST['taxonomy'] );
+    $taxonomy      = sanitize_text_field( wp_unslash( $_POST['taxonomy'] ) );
     $addon         = get_term_by( 'slug', $taxonomy, 'product_addon');
 
     if( $addon ) {
@@ -163,9 +222,8 @@ class WFS_AJAX {
    */
   public static function show_product_modal() {
 
-    // if ( ! wp_verify_nonce( $_REQUEST['security'], 'product-modal' ) ) {
-    //   die( __( 'Security check', 'food-store' ) );
-    // }
+    self::verify_ajax_nonce( 'product-modal' );
+    // phpcs:disable WordPress.Security.NonceVerification.Missing -- Nonce verified in self::verify_ajax_nonce().
 
     global $product;
 
@@ -184,7 +242,14 @@ class WFS_AJAX {
     $item_price     = '';
 
     // Get Product Details
-    $product  = wc_get_product( $product_id );
+    $product  = $product_id ? wc_get_product( $product_id ) : false;
+
+    // Only published products can be shown, unless the user can edit the product.
+    if ( ! $product || ( 'publish' !== $product->get_status() && ! current_user_can( 'edit_post', $product->get_id() ) ) ) {
+      ob_end_clean();
+      wp_send_json( false );
+    }
+
     $title    = $product->get_name();
 
     if( 'variable' == $product->get_type() ) {
@@ -233,8 +298,9 @@ class WFS_AJAX {
       'special_note'  => $special_note,
     ) );
 
-    echo wp_send_json( $response );
+    wp_send_json( $response );
     wp_die();
+    // phpcs:enable WordPress.Security.NonceVerification.Missing
   }
 
   /***
@@ -245,16 +311,15 @@ class WFS_AJAX {
    */
   public static function add_to_cart() {
 
-    // if ( ! wp_verify_nonce( $_REQUEST['security'], 'add-to-cart' ) ){
-    //   die( __( 'Security check', 'food-store' ) );
-    // }
+    self::verify_ajax_nonce( 'add-to-cart' );
+    // phpcs:disable WordPress.Security.NonceVerification.Missing -- Nonce verified in self::verify_ajax_nonce().
 
     global $woocommerce;
 
     $product_id   = isset( $_POST['product_id'] ) ? absint( $_POST['product_id'] ) : '';
     $quantity     = isset( $_POST['quantity'] ) ? absint( $_POST['quantity']  ) : 1;
-    $addon_data   = isset( $_POST['addon_data'] ) ? $_POST['addon_data'] : array();
-    $special_note = isset( $_POST['special_note'] ) ? sanitize_text_field( $_POST['special_note'] ) : '';
+    $addon_data   = isset( $_POST['addon_data'] ) ? map_deep( wp_unslash( $_POST['addon_data'] ), 'sanitize_text_field' ) : array();
+    $special_note = isset( $_POST['special_note'] ) ? sanitize_text_field( wp_unslash( $_POST['special_note'] ) ) : '';
 
     $addon_data   = apply_filters( 'wfs_addons_before_add_to_cart', $addon_data );
     
@@ -265,7 +330,7 @@ class WFS_AJAX {
     if ( !empty( $product_id ) && 'product' == get_post_type( $product_id ) ) {
 
       //Let developers use this hook to validate the product before adding to cart
-      $validate_cart = apply_filters( 'wfs_before_add_to_cart', $_POST );
+      $validate_cart = apply_filters( 'wfs_before_add_to_cart', $_POST ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Raw request passed to the filter for backward compatibility; consumers sanitize what they use.
       $product = wc_get_product( $product_id );
       $product_name = $product->get_name();
 
@@ -277,7 +342,7 @@ class WFS_AJAX {
           'cart_content'    => isset( $validate_cart['cart_content'] ) ? $validate_cart['cart_content'] : '',
         );
 
-        echo wp_send_json( $response );
+        self::send_json_with_nonces( $response );
         wp_die();
       }
 
@@ -303,7 +368,7 @@ class WFS_AJAX {
 
       if ( 'variable' == $product->get_type() ) {
 
-        $variation_data = isset( $_POST['postdata'] ) ? $_POST['postdata'] : array();
+        $variation_data = isset( $_POST['postdata'] ) ? map_deep( wp_unslash( $_POST['postdata'] ), 'sanitize_text_field' ) : array();
         $variation_id = isset( $_POST['variation_id'] ) ? absint( $_POST['variation_id'] ) : '';
 
         if ( ! empty( $variation_id ) ) {
@@ -360,8 +425,9 @@ class WFS_AJAX {
       'cart_content'    => $cart_contents,
     );
 
-    echo wp_send_json( $response );
+    self::send_json_with_nonces( $response );
     wp_die();
+    // phpcs:enable WordPress.Security.NonceVerification.Missing
   }
 
   /**
@@ -372,18 +438,17 @@ class WFS_AJAX {
    */
   public static function product_update_cart() {
 
-    // if ( ! wp_verify_nonce( $_REQUEST['security'], 'update-cart-item' ) ){
-    //   die( __( 'Security check', 'food-store' ) );
-    // }
+    self::verify_ajax_nonce( 'update-cart-item' );
+    // phpcs:disable WordPress.Security.NonceVerification.Missing -- Nonce verified in self::verify_ajax_nonce().
 
     global $woocommerce;
 
     $product_id   = isset( $_POST['product_id'] ) ? absint($_POST['product_id']) : '';
     $quantity     = isset( $_POST['quantity'] ) ? absint( $_POST['quantity'] ) : 1;
     $item_key     = isset( $_POST['item_key'] ) ? sanitize_key( $_POST['item_key'] ) : '';
-    $addon_data   = isset( $_POST['addon_data'] ) ? $_POST['addon_data'] : array();
+    $addon_data   = isset( $_POST['addon_data'] ) ? map_deep( wp_unslash( $_POST['addon_data'] ), 'sanitize_text_field' ) : array();
     $variation_id = isset( $_POST['variation_id'] ) ? absint($_POST['variation_id']) : '';
-    $special_note = isset( $_POST['special_note'] ) ? sanitize_text_field( $_POST['special_note'] ) : '';
+    $special_note = isset( $_POST['special_note'] ) ? sanitize_text_field( wp_unslash( $_POST['special_note'] ) ) : '';
 
     $cart = WC()->cart->cart_contents;
 
@@ -393,13 +458,15 @@ class WFS_AJAX {
     $status         = '';
     $status_message = '';
 
-    if ( !empty( $product_id ) && !empty( $item_key ) ) {
+    $cart_response = false;
+
+    if ( !empty( $product_id ) && !empty( $item_key ) && wc_get_product( $product_id ) ) {
 
       $product = wc_get_product( $product_id );
       $product_name = $product->get_name();
 
       //Let developers use this hook to validate the product before adding to cart
-      $validate_cart = apply_filters( 'wfs_before_add_to_cart', $_POST );
+      $validate_cart = apply_filters( 'wfs_before_add_to_cart', $_POST ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Raw request passed to the filter for backward compatibility; consumers sanitize what they use.
 
       if( is_array( $validate_cart ) && $validate_cart['status'] == 'error' ) {
         $response = array(
@@ -409,7 +476,7 @@ class WFS_AJAX {
           'cart_content'    => isset( $validate_cart['cart_content'] ) ? $validate_cart['cart_content'] : '',
         );
 
-        echo wp_send_json( $response );
+        self::send_json_with_nonces( $response );
         wp_die();
       }
 
@@ -445,7 +512,7 @@ class WFS_AJAX {
 
       if ( 'variable' == $product->get_type() ) {
 
-        $variation_data = isset( $_POST['postdata'] ) ? $_POST['postdata'] : array();
+        $variation_data = isset( $_POST['postdata'] ) ? map_deep( wp_unslash( $_POST['postdata'] ), 'sanitize_text_field' ) : array();
         $cart_variation_id = $cart[$item_key]['variation_id'];
 
         if ( ! empty( $variation_id ) ) {
@@ -489,15 +556,18 @@ class WFS_AJAX {
                 $selected_variations = array();
 
                 foreach( $variation_data as $key => $variation_attr ) {
-                  if( strpos( $variation_attr['name'], 'attribute' ) !== false ) {
-                    $selected_variations[ $variation_attr['name'] ] = $variation_attr['value'];
+                  if( isset( $variation_attr['name'], $variation_attr['value'] ) && strpos( $variation_attr['name'], 'attribute' ) !== false ) {
+                    $selected_variations[ sanitize_title( $variation_attr['name'] ) ] = sanitize_text_field( $variation_attr['value'] );
                   }
                 }
+
+                $cart_response = WC()->cart->add_to_cart( $product_id, $quantity, $variation_id, $selected_variations, $addon_items );
+
+                // Remove the original item only once the new one has been added.
+                if ( ! empty( $cart_response ) ) {
+                  WC()->cart->remove_cart_item( $item_key );
+                }
               }
-              
-              $cart_response = WC()->cart->add_to_cart( $product_id, $quantity, $variation_id, $selected_variations, $addon_items );
-               // Lets delete the item first
-              WC()->cart->remove_cart_item( $item_key );
             }
           }
         }
@@ -525,8 +595,9 @@ class WFS_AJAX {
       'new_cart_key'    => $cart_response,
     );
 
-    echo wp_send_json( $response );
+    self::send_json_with_nonces( $response );
     wp_die();
+    // phpcs:enable WordPress.Security.NonceVerification.Missing
   }
 
   /**
@@ -537,20 +608,20 @@ class WFS_AJAX {
    */
   public static function product_remove_cart() {
 
-    // if ( ! wp_verify_nonce( $_REQUEST['security'], 'product-remove-cart' ) ){
-    //   die( __( 'Security check', 'food-store' ) );
-    // }
+    self::verify_ajax_nonce( 'product-remove-cart' );
+    // phpcs:disable WordPress.Security.NonceVerification.Missing -- Nonce verified in self::verify_ajax_nonce().
 
     global $woocommerce;
 
     $product_id = isset( $_POST['product_id'] ) ? absint( $_POST['product_id'] ) : '';
     $cart_key = isset( $_POST['cart_key'] ) ? sanitize_key( $_POST['cart_key'] ) : '';
 
-    $status = 'error';
+    $status       = 'error';
+    $product_name = '';
+    $product      = ! empty( $product_id ) ? wc_get_product( $product_id ) : false;
 
-    if ( !empty( $product_id ) && !empty( $cart_key ) ) {
+    if ( $product && !empty( $cart_key ) ) {
 
-      $product = wc_get_product( $product_id );
       $product_name = $product->get_name();
       WC()->cart->remove_cart_item( $cart_key );
 
@@ -566,8 +637,9 @@ class WFS_AJAX {
       'message'      =>  sprintf( __( '%s has been removed from cart', 'food-store' ), $product_name ),
     );
 
-    echo wp_send_json( $response );
+    self::send_json_with_nonces( $response );
     wp_die();
+    // phpcs:enable WordPress.Security.NonceVerification.Missing
   }
 
   /**
@@ -578,9 +650,8 @@ class WFS_AJAX {
    */
   public static function empty_cart() {
 
-    // if ( ! wp_verify_nonce( $_REQUEST['security'], 'empty-cart' ) ){
-    //   die( __( 'Security check', 'food-store' ) );
-    // }
+    self::verify_ajax_nonce( 'empty-cart' );
+    // phpcs:disable WordPress.Security.NonceVerification.Missing -- Nonce verified in self::verify_ajax_nonce().
 
     ob_start();
 
@@ -604,8 +675,9 @@ class WFS_AJAX {
       'cart_content' => $cart_contents,
     );
 
-    echo wp_send_json( $response );
+    self::send_json_with_nonces( $response );
     wp_die();
+    // phpcs:enable WordPress.Security.NonceVerification.Missing
   }
 
   /**
@@ -615,11 +687,19 @@ class WFS_AJAX {
    * @since 1.1
    */
   public static function update_service_time() {
-    
-    $service_type = ! empty( $_POST['selected_service'] ) ? sanitize_text_field( $_POST['selected_service'] ) : wfs_get_default_service_type();
-    $service_time = ! empty( $_POST['selected_time'] ) ? sanitize_text_field( $_POST['selected_time'] ) : '';
 
-    if ( ! empty( $service_type ) && ! empty( $service_time ) ) {
+    self::verify_ajax_nonce( 'update-service-time' );
+    // phpcs:disable WordPress.Security.NonceVerification.Missing -- Nonce verified in self::verify_ajax_nonce().
+
+    $service_type = ! empty( $_POST['selected_service'] ) ? wfs_sanitize_service_type( wp_unslash( $_POST['selected_service'] ), wfs_get_default_service_type() ) : wfs_get_default_service_type(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Validated against service allowlist.
+    $service_time = ! empty( $_POST['selected_time'] ) ? sanitize_text_field( wp_unslash( $_POST['selected_time'] ) ) : '';
+
+    if ( ! wfs_is_service_type_available( $service_type ) ) {
+
+      $status  = 'error';
+      $message = __( 'The selected service is not available. Please choose another service.', 'food-store' );
+
+    } elseif ( ! empty( $service_type ) && ! empty( $service_time ) ) {
       
       setcookie( 'service_type', $service_type, time() + 1800, COOKIEPATH, COOKIE_DOMAIN );
       setcookie( 'service_time', $service_time, time() + 1800, COOKIEPATH, COOKIE_DOMAIN );
@@ -639,10 +719,11 @@ class WFS_AJAX {
       'message'       => $message
     );
 
-    $response = apply_filters( 'wfs_service_details', $response, $_POST );
+    $response = apply_filters( 'wfs_service_details', $response, $_POST ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Raw request passed to the filter for backward compatibility; consumers sanitize what they use.
 
-    echo wp_send_json( $response );
+    self::send_json_with_nonces( $response );
     wp_die();
+    // phpcs:enable WordPress.Security.NonceVerification.Missing
   }
 
   /**
@@ -652,6 +733,8 @@ class WFS_AJAX {
    * @since 1.0.10
    */
   public static function validate_proceed_checkout() {
+
+    self::verify_ajax_nonce( 'proceed-checkout' );
 
     $response = wfs_pre_validate_order();
     $response = apply_filters( 'wfs_validate_proceed_checkout', $response );
@@ -667,7 +750,15 @@ class WFS_AJAX {
    * @since 1.1.4
    */
   public static function render_service_options() {
-    $get_response = apply_filters( 'wfs_service_options', $_POST );
+
+    self::verify_ajax_nonce( 'service-options' );
+
+    // Only extensions build service options; don't echo the request back when none is hooked.
+    if ( ! has_filter( 'wfs_service_options' ) ) {
+      wp_send_json( array() );
+    }
+
+    $get_response = apply_filters( 'wfs_service_options', $_POST ); // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Nonce verified in self::verify_ajax_nonce(); raw request passed to the filter for backward compatibility; consumers sanitize what they use.
     
     wp_send_json( $get_response );
     wp_die();
@@ -681,6 +772,8 @@ class WFS_AJAX {
    * @since 1.4
    */
   public static function add_addon_category() {
+
+    check_ajax_referer( 'wfs-admin-addons', 'security' );
 
     ob_start();
 
@@ -702,6 +795,8 @@ class WFS_AJAX {
    */
   public static function add_addon_row() {
 
+    check_ajax_referer( 'wfs-admin-addons', 'security' );
+
     ob_start();
 
     if ( !current_user_can( 'edit_products' ) || !isset( $_POST['product_id'] ) ) {
@@ -722,6 +817,8 @@ class WFS_AJAX {
    * @since 1.4
    */
   public static function load_addon_child() {
+
+    check_ajax_referer( 'wfs-admin-addons', 'security' );
 
     ob_start();
 

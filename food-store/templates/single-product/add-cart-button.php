@@ -23,12 +23,12 @@ global $shortcode_args;
 
 	<?php elseif( ! $product->is_in_stock() ) : ?>
 
-		<span class="wfs-text-out-of-stock"><?php echo apply_filters( 'wfs_empty_stock_button_text', __( 'Out of Stock', 'food-store' ) ); ?></span>
+		<span class="wfs-text-out-of-stock"><?php echo esc_html( apply_filters( 'wfs_empty_stock_button_text', __( 'Out of Stock', 'food-store' ) ) ); ?></span>
 	
 	<?php else : ?>
 
-		<button class="fs-btn fs-btn-primary button-add-to-cart wfs-product-modal" data-product-id="<?php echo $product->get_id(); ?>" data-loading-text="<?php echo _e( 'Wait...', 'food-store' ); ?>">
-    		<span class="wfs_btn_txt"><?php echo wfs_add_to_cart_text(); ?></span>
+		<button class="fs-btn fs-btn-primary button-add-to-cart wfs-product-modal" data-product-id="<?php echo esc_attr( $product->get_id() ); ?>" data-loading-text="<?php esc_attr_e( 'Wait...', 'food-store' ); ?>">
+    		<span class="wfs_btn_txt"><?php echo wp_kses_post( wfs_add_to_cart_text() ); ?></span>
     		<i class="wfs-icon-plus"></i>
   		</button>
 

@@ -68,6 +68,11 @@ defined( 'ABSPATH' ) || exit;
 			  return;
 		  }
 
+      // Addon fields are part of the WooCommerce product data meta box, which carries this nonce.
+      if ( empty( $_POST['woocommerce_meta_nonce'] ) || ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST['woocommerce_meta_nonce'] ) ), 'woocommerce_save_data' ) ) {
+        return;
+      }
+
       // Check the post being saved == the $post_id to prevent triggering this call for other save_post events.
 		  if ( empty( $_POST['post_ID'] ) || absint( $_POST['post_ID'] ) !== $post_id ) {
 			  return;
@@ -99,7 +104,7 @@ defined( 'ABSPATH' ) || exit;
      */
     public function save_addons_category( $post_id, $post ) {
       
-      $addon_categories = isset( $_POST['addon_category'] ) ? $_POST['addon_category'] : [];
+      $addon_categories = isset( $_POST['addon_category'] ) ? map_deep( wp_unslash( $_POST['addon_category'] ), 'sanitize_text_field' ) : []; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified in save_meta_boxes().
       $product_addon_data = [];
 
       if( is_array( $addon_categories ) && !empty( $addon_categories ) ) {
@@ -169,7 +174,7 @@ defined( 'ABSPATH' ) || exit;
      */
     public function save_selected_addons( $post_id, $post ) {
       
-      $selected_items = isset( $_POST['_wfs_addons'] ) ? $_POST['_wfs_addons'] : [];
+      $selected_items = isset( $_POST['_wfs_addons'] ) ? map_deep( wp_unslash( $_POST['_wfs_addons'] ), 'sanitize_text_field' ) : []; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified in save_meta_boxes().
       $formatted_addons_array = [];
       $unique_addons_array = [];
       $saved_addons = [];
@@ -214,7 +219,7 @@ defined( 'ABSPATH' ) || exit;
         }
 
         //Let other developer use this hook to save custom data
-        $formatted_addons_array = apply_filters( 'wfs_before_save_selected_addons', $formatted_addons_array, $post_id, $_POST );
+        $formatted_addons_array = apply_filters( 'wfs_before_save_selected_addons', $formatted_addons_array, $post_id, $_POST ); // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Raw request passed to the filter for backward compatibility; consumers sanitize what they use.
 
         update_post_meta( $post_id, '_wfs_product_addon', $formatted_addons_array );
         wp_set_post_terms( $post_id, $saved_addons, 'product_addon', true );

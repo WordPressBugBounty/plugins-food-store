@@ -29,28 +29,28 @@ if( is_array( $product_addons ) && !empty( $product_addons ) ) :
   <!-- Saved Product Addon Starts -->
   <div class="wfs-addon">
     <h3>
-      <strong><?php echo $category_name; ?></strong>
+      <strong><?php echo esc_html( $category_name ); ?></strong>
       <a href="#" class="remove_row delete alignright"><span class="dashicons dashicons-remove"></span></a>
     </h3>
 
     <div class="wfs-addon-metabox">
       <div class="wfs-addon-category">
         <div class="wfs-addons-selection">
-          <select name="_wfs_addons[<?php echo $key; ?>][category]" class="_wfs_addon_select">
-            <option value=""><?php _e( 'Select Addon', 'food-store' ); ?></option>
+          <select name="_wfs_addons[<?php echo esc_attr( $key ); ?>][category]" class="_wfs_addon_select">
+            <option value=""><?php esc_html_e( 'Select Addon', 'food-store' ); ?></option>
           
             <?php
               $get_addons = wfs_get_all_addons();
               $fooditem_id = get_the_ID();
               foreach( $get_addons as $get_addon ) {
                 if( $get_addon->parent == 0 ) {
-                  echo '<option value="' . $get_addon->term_id . '" '. selected( $addon_category_id, $get_addon->term_id ) .' >' . $get_addon->name . '</option>';
+                  echo '<option value="' . esc_attr( $get_addon->term_id ) . '" ' . selected( $addon_category_id, $get_addon->term_id, false ) . ' >' . esc_html( $get_addon->name ) . '</option>';
                 }
               }
             ?>
           </select>
           
-          <button type="button" class="button load-wfs-addon" data-uuid="<?php echo $key; ?>" >
+          <button type="button" class="button load-wfs-addon" data-uuid="<?php echo esc_attr( $key ); ?>" >
             <?php esc_html_e( 'Add', 'food-store' ); ?>
           </button>
 
@@ -83,21 +83,21 @@ else :
     <div class="wfs-addon-metabox">
       <div class="wfs-addon-category">
         <div class="wfs-addons-selection">
-          <select name="_wfs_addons[<?php echo $uuid; ?>][category]" class="_wfs_addon_select">
-            <option value=""><?php _e( 'Select Addon', 'food-store' ); ?></option>
+          <select name="_wfs_addons[<?php echo esc_attr( $uuid ); ?>][category]" class="_wfs_addon_select">
+            <option value=""><?php esc_html_e( 'Select Addon', 'food-store' ); ?></option>
           
             <?php
               $get_addons = wfs_get_all_addons();
               $fooditem_id = get_the_ID();
               foreach( $get_addons as $get_addon ) {
                 if( $get_addon->parent == 0 ) {
-                  echo '<option value="' . $get_addon->term_id . '">' . $get_addon->name . '</option>';
+                  echo '<option value="' . esc_attr( $get_addon->term_id ) . '">' . esc_html( $get_addon->name ) . '</option>';
                 }
               }
             ?>
           </select>
           
-          <button type="button" class="button load-wfs-addon" data-uuid="<?php echo $uuid; ?>"  >
+          <button type="button" class="button load-wfs-addon" data-uuid="<?php echo esc_attr( $uuid ); ?>"  >
             <?php esc_html_e( 'Add', 'food-store' ); ?>
           </button>
         </div>

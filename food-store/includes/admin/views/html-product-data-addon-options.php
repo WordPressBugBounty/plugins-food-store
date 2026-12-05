@@ -17,7 +17,7 @@ ob_start();
     
   <!-- Create new addon -->
   <p class="form-field">
-    <button type="button" class="button add-new-addon-category alignright"><span class="dashicons dashicons-plus-alt addon-icons"></span><?php _e( 'Create New Addon', 'wfs' ); ?></button>
+    <button type="button" class="button add-new-addon-category alignright"><span class="dashicons dashicons-plus-alt addon-icons"></span><?php esc_html_e( 'Create New Addon', 'food-store' ); ?></button>
   </p>
   <!-- Create new addon -->
 
@@ -31,7 +31,8 @@ ob_start();
   <p class="form-field">
     <button type="button" data-item-id="32" class="button button-primary add-new-addon alignright">
         <span class="dashicons dashicons-plus addon-icons"></span>
-				Add New			</button>
+				<?php esc_html_e( 'Add New', 'food-store' ); ?>
+    </button>
   </p>
   <!-- Add new addon ends here -->
 
@@ -39,4 +40,4 @@ ob_start();
 
 <?php
 $html = ob_get_clean();
-echo $html;
+echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Buffered markup is escaped above.

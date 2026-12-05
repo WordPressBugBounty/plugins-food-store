@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 ?>
 
-<li class="wfs-category-menu-li <?php echo $category->slug ?>">
+<li class="wfs-category-menu-li <?php echo esc_attr( $category->slug ); ?>">
   
   <?php
   

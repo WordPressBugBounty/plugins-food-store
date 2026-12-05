@@ -31,7 +31,7 @@ if( 'small' === $image_option ) {
 
 	<div class="wfs-food-item-image-container">
 		<?php if( !empty( $product_food_type ) ) : ?>
-			<div class="wfs-food-item-type <?php echo $product_food_type; ?>">
+			<div class="wfs-food-item-type <?php echo esc_attr( $product_food_type ); ?>">
 		        <div></div>
 		    </div>
 		<?php endif; ?>
@@ -43,15 +43,15 @@ if( 'small' === $image_option ) {
 			$lazy_loading = get_option( '_wfs_enable_lazy_loading', 'yes' );
 			if( 'yes' === $lazy_loading ) {
 				$lazy_load_class = 'wfs-lazy-load';
-				$image_attr = 'data-src="' . $thumbnail_src . '"';
+				$image_attr = 'data-src';
 			} else {
 				$lazy_load_class = '';
-				$image_attr = 'src="' . $thumbnail_src . '"';
+				$image_attr = 'src';
 			}
 
 			?>
 	  		
-	  		<img class="<?php echo $lazy_load_class; ?>" alt="<?php echo $product->get_name(); ?>" <?php echo $image_attr; ?> style="width: <?php echo $height_n_width . 'px'; ?>;" />
+	  		<img class="<?php echo esc_attr( $lazy_load_class ); ?>" alt="<?php echo esc_attr( $product->get_name() ); ?>" <?php echo esc_attr( $image_attr ); ?>="<?php echo esc_url( $thumbnail_src ); ?>" style="width: <?php echo esc_attr( $height_n_width . 'px' ); ?>;" />
 	  	
 	  	<?php endif; ?>
 	</div>

@@ -68,12 +68,12 @@ if ( !empty( $product_id ) ) {
 
       if( !empty( $parent_category_name ) && !empty( $addon_items ) ) : ?>
         <div class="wfs-addons-element-block">
-          <h6 class="wfs-addon-category-title"><?php echo $parent_category_name; ?></h6>
+          <h6 class="wfs-addon-category-title"><?php echo esc_html( $parent_category_name ); ?></h6>
       <?php endif;
 
       do_action( 'wfs_after_addon_category_title', $product_id, $key, $parent_category );
 
-      $child_categories = get_terms( 'product_addon', array( 'parent' => $parent_id, 'orderby' => 'slug', 'hide_empty' => false ) );
+      $child_categories = get_terms( array( 'taxonomy' => 'product_addon', 'parent' => $parent_id, 'orderby' => 'slug', 'hide_empty' => false ) );
 
       if( is_array( $child_categories ) && !empty( $child_categories ) ) {
         
@@ -97,11 +97,11 @@ if ( !empty( $product_id ) ) {
 
           ?>
           <div class="wfs-addon-category">
-            <label for="<?php echo $category_slug; ?>">
-              <input class="wfs-addon-type" id="<?php echo $category_slug; ?>" class="wfs-addon-field" name="<?php echo $field_name; ?>" <?php echo $selected; ?> type="<?php echo $choice; ?>" value="<?php echo $category_slug; ?>" data-attrs="<?php echo $addon_category->term_id . '|' . $category_price . '|' . $choice; ?>" >
-              <span><?php echo $category_name; ?></span>
+            <label for="<?php echo esc_attr( $category_slug ); ?>">
+              <input class="wfs-addon-type" id="<?php echo esc_attr( $category_slug ); ?>" class="wfs-addon-field" name="<?php echo esc_attr( $field_name ); ?>" <?php echo esc_attr( $selected ); ?> type="<?php echo esc_attr( $choice ); ?>" value="<?php echo esc_attr( $category_slug ); ?>" data-attrs="<?php echo esc_attr( $addon_category->term_id . '|' . $category_price . '|' . $choice ); ?>" >
+              <span><?php echo esc_html( $category_name ); ?></span>
             </label>
-            <span><?php echo '&nbsp;+&nbsp;' . wc_price( $category_price ); ?></span>
+            <span><?php echo '&nbsp;+&nbsp;' . wp_kses_post( wc_price( $category_price ) ); ?></span>
           </div><!-- wfs-addon-category -->
           <?php
           }
@@ -116,13 +116,13 @@ if ( !empty( $product_id ) ) {
     echo '</div><!-- /wfs-item-addons-container -->';
   }
 
-  echo apply_filters( 'wfs_before_products_note', '', $product_id );
+  echo wp_kses_post( apply_filters( 'wfs_before_products_note', '', $product_id ) );
 
   if ( ! $product_disable_notes && $global_enable_notes ) { ?>
 
     <div class="wfs-special-instruction-wrapper">
-      <p class="wfs-special-note-label"><?php _e( 'Special Note', 'food-store' ); ?></p>
-      <textarea id="special_note" name="special_note" rows="3" cols="10" placeholder="<?php echo apply_filters( 'wfs_special_note_placeholder', __( 'Special notes if any.. eg: Need extra sauce..', 'food-store' ) ); ?>"></textarea>
+      <p class="wfs-special-note-label"><?php esc_html_e( 'Special Note', 'food-store' ); ?></p>
+      <textarea id="special_note" name="special_note" rows="3" cols="10" placeholder="<?php echo esc_attr( apply_filters( 'wfs_special_note_placeholder', __( 'Special notes if any.. eg: Need extra sauce..', 'food-store' ) ) ); ?>"></textarea>
     </div>
 
   <?php }

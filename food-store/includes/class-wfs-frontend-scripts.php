@@ -286,6 +286,7 @@ class WFS_Frontend_Scripts {
           'checkout_url'          => wc_get_checkout_url(),
           'asap_label'            => get_option( '_wfs_asap_label', true ),
           'default_service_type'  => wfs_get_default_service_type(),
+          'update_service_nonce'  => wp_create_nonce( 'update-service-time' ),
         );
 
         wp_localize_script( 'wfs-checkout', 'wfsCheckoutParams', $params );
@@ -341,13 +342,6 @@ class WFS_Frontend_Scripts {
       'enable_asap_option'    => get_option( '_wfs_enable_asap', true ),
       'asap_label'            => wfs_get_asap_label(),
       
-      // Create Nonce
-      'product_modal_nonce'   => wp_create_nonce( 'product-modal' ),
-      'add_to_cart_nonce'     => wp_create_nonce( 'add-to-cart' ),
-      'update_cart_nonce'     => wp_create_nonce( 'update-cart-item' ),
-      'empty_cart_nonce'      => wp_create_nonce( 'empty-cart' ),
-      'remove_item_nonce'     => wp_create_nonce( 'product-remove-cart' ),
-
       // Messages
       'cart_success_message'  => esc_html__( 'Item added to cart', 'food-store' ),
       'cart_empty_message'    => esc_html__( 'Cart has been cleared', 'food-store' ),
@@ -359,8 +353,8 @@ class WFS_Frontend_Scripts {
       'invalid_number_error'  => esc_html__( 'Please enter a valid number', 'food-store' ),
 
       // Service Options
-      'service_type'          => isset( $_COOKIE['service_type'] ) ? sanitize_text_field( $_COOKIE['service_type'] ) : '',
-      'service_time'          => isset( $_COOKIE['service_time'] ) ? sanitize_text_field( $_COOKIE['service_time'] ) : '',
+      'service_type'          => isset( $_COOKIE['service_type'] ) ? wfs_sanitize_service_type( wp_unslash( $_COOKIE['service_type'] ) ) : '', // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Validated against service allowlist.
+      'service_time'          => isset( $_COOKIE['service_time'] ) ? sanitize_text_field( wp_unslash( $_COOKIE['service_time'] ) ) : '',
 
       // Other Values
       'scroll_offset'         => apply_filters( 'wfs_scroll_top_offset', 0 ),
@@ -371,6 +365,9 @@ class WFS_Frontend_Scripts {
       // Check for modal filters
       'open_default_modal'   => apply_filters( 'wfs_apply_default_modal', 'yes' ),
     );
+
+    // AJAX nonces
+    $params = array_merge( $params, wfs_get_ajax_nonces() );
 
     
 

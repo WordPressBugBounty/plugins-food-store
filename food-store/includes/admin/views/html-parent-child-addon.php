@@ -11,9 +11,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 ob_start();
 
-$parent_addon_id = isset( $_POST['parent_addon_id'] ) ? absint( $_POST['parent_addon_id'] ) : NULL;
-$product_id = isset( $_POST['product_id'] ) ? absint( $_POST['product_id'] ) : NULL;
-$uuid = isset( $_POST['uuid'] ) ? absint( $_POST['uuid'] ) : NULL;
+$parent_addon_id = isset( $_POST['parent_addon_id'] ) ? absint( $_POST['parent_addon_id'] ) : NULL; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce is verified by the WFS_AJAX handler that includes this view.
+$product_id = isset( $_POST['product_id'] ) ? absint( $_POST['product_id'] ) : NULL; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce is verified by the WFS_AJAX handler that includes this view.
+$uuid = isset( $_POST['uuid'] ) ? absint( $_POST['uuid'] ) : NULL; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce is verified by the WFS_AJAX handler that includes this view.
 
 if( is_null( $parent_addon_id ) || is_null( $product_id ) ) {
   return;
@@ -46,13 +46,13 @@ if( is_null( $parent_addon_id ) || is_null( $product_id ) ) {
         ?>
         <tr>
           <td class="select_addon">
-            <input type="checkbox" class="wfs-addon-item" name="_wfs_addons[<?php echo $uuid ?>][items][]" value="<?php echo esc_attr( $addon_item_id ); ?>" <?php checked( true, true ); ?>>
+            <input type="checkbox" class="wfs-addon-item" name="_wfs_addons[<?php echo esc_attr( $uuid ); ?>][items][]" value="<?php echo esc_attr( $addon_item_id ); ?>" <?php checked( true, true ); ?>>
           </td>
           <td class="addon_name">
             <?php echo esc_html( $addon_item_name ); ?>
           </td>
           <td class="addon_price">
-            <?php echo wc_price( $addon_price ); ?>
+            <?php echo wp_kses_post( wc_price( $addon_price ) ); ?>
           </td>
         <?php
         endforeach;
@@ -62,4 +62,4 @@ if( is_null( $parent_addon_id ) || is_null( $product_id ) ) {
 </table>
 <?php
 $html = ob_get_clean();
-echo $html;
+echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Buffered markup is escaped above.

@@ -2,22 +2,43 @@
 Contributors: wpscripts
 Donate link: https://www.buymeacoffee.com/wpscripts
 Tags: restaurant, restaurant menu, food ordering, food delivery, food pickup
-Requires PHP: 7.1
-Requires at least: 4.0
-Tested up to: 7.0
-Stable tag: 1.5.5
+Requires PHP: 7.4
+Requires at least: 4.5.0
+Tested up to: 7.1
+Stable tag: 1.5.6.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Food Store is complete online food ordering platform with all your favourite WooCommerce functionalities.
+Turn WooCommerce into an online food ordering and restaurant delivery system with pick-up/delivery time slots, add-on options, and live order alerts.
 
 == Description ==
 
-Food Store is created by extending the core functionalities of WordPress and WooCommerce, which makes it very minimal, clutter free and very familiar to use. All your WooCommerce Categories, Settings and ease of setting up store and moving around the settings panel is still there.
+Food Store transforms your standard WooCommerce shop into a complete online food ordering and restaurant delivery system. Built specifically for restaurants, cafes, cloud kitchens, bakeries, and takeaway outlets, it replaces traditional e-commerce product grids with a fast, single-page restaurant menu that lets customers browse, customize, and order food in seconds.
 
-Food Store gives you the option to convert your restaurant into instant food ordering hub. You can open it for customers to show your available menu online and let them pickup at a suitable time they prefer.
+By combining WooCommerce's payment gateways and order management with restaurant-specific workflows, Food Store gives you full control over your online orders without paying third-party marketplace commissions.
 
-This plugin helps you with all your restaurant related options, and uses WooCommerce core features to setup the cart and checkout with various payment gateways.
+= Why Choose Food Store for Your Restaurant? =
+
+* Commission-Free Online Ordering: Accept orders directly on your WordPress site and keep 100% of your revenue.
+* Seamless WooCommerce Integration: Leverage WooCommerce's robust features for payments, shipping, and order management.
+* Fast, App-Like Menu Experience: Customers add items, select toppings or portion sizes, and review their cart on one responsive screen without constant page reloads.
+
+= Key Features =
+* **Delivery & Takeaway (Pickup) Management:** Enable delivery, pickup, or both, with independent rules and availability for each service type.
+* **Custom Time Slots & Prep Times:** Set store operating hours, opening/closing cutoffs, order preparation buffers, and selectable delivery or pickup time slots (Available as addon).
+* **Food Add-ons & Item Modifiers:** Create unlimited add-on categories (e.g., extra cheese, spice levels, crust types, beverages) with single-choice (radio) or multi-choice (checkbox) pricing.
+* **Menu Customization & Categorization:** Display food items in a clean, collapsible category layout with veg/non-veg dietary tags, item descriptions, and quick-search filtering.
+* **Flexible Minimum Order & Delivery Fees:** Set minimum cart values for delivery or pickup and configure conditional delivery charges.
+* **Shortcode Ready:** Embed your restaurant menu anywhere on your site using simple shortcodes ([foodstore]), compatible with Elementor, Gutenberg, Divi, and WPBakery.
+* **Mobile-First Design:** Responsive layout optimized for smartphones, tablets, and desktops.
+
+= Who Is It For? =
+* Restaurants & Bistros
+* Cafes & Coffee Shops
+* Cloud Kitchens & Ghost Restaurants
+* Pizzerias & Burger Joints
+* Bakeries, Sweet Shops & Catering Services
+* Grocery & Local Food Delivery Stores
 
 = Premium Addons are available now =
 
@@ -35,6 +56,7 @@ Premium addons can be browsed and purchased from Food Store > Addons submenu fro
 Checkout [Food Store Demo](http://food-store.wpscripts.in/our-menu/)
 Checkout [Food Store Premium Demo](http://food-store-premium.wpscripts.in/our-menu/)
 Checkout [Knowledge Base](http://food-store.wpscripts.in/knowledge-base/)
+
 
 = Support =
 
@@ -58,18 +80,6 @@ Do you have any queries on Food Store? Or do you need Paid Support? Create a tic
 * [foodstore items_per_category="4"]
 * [foodstore orderby="title" order="asc"]
 * [foodstore product_service_type="pickup"]
-
-= Pros of Food Store =
-
-* Food Store works with complete WooCommerce settings.
-* Setup your food items using WooCommerce with ease.
-* Enable Catalog Mode / Restaurant Menu with ease.
-* Tag your items with Veg or Non-Veg markings.
-* Selecting variable prices have never been this easy before.
-* Display unlimited item addons to your customers.
-* No !important css in order to respect theme design.
-* Fully responsive and optimized for mobile devices.
-* Hooks for everything. Make it yours.
 
 = Quick Fixes =
 
@@ -132,16 +142,47 @@ You can purchase the paid extension from[here](https://checkout.freemius.com/mod
 
 == Changelog ==
 
-= 1.5.5 - 21-08-2026 =
-* Fixed: issue related to addons not showing in mobile application
-* Fixed: issue related to checkout when multiple same addons present
-* Added: extensions settings page in the admin menu
-* minor code enhancement
+= 1.5.6.2 - 03-12-2026 =
+* Security: Added nonce verification to the product popup, service options and proceed to checkout AJAX requests
+* Security: Add-on changes to a cart item are now only applied through the verified cart update request
+* Security: Added nonce verification when saving add-on options, product food options, product add-ons, the Food Store order status and settings
+* Security: Request input is now unslashed before it is sanitized
+
+= 1.5.6.1 - 16-11-2026 =
+* Security: Fixed a minimum order amount and delivery fee bypass where an order could be validated as one service type and saved as another
+* Security: Service date and time are now validated on the server against the available slots before an order is placed
+* Security: Settings import now only accepts Food Store settings and blocks serialized PHP objects
+* Security: Added nonce, capability and allowed-value checks when saving the Food Store order status
+* Security: Product popup no longer returns draft or private products to visitors
+* Security: Only add-ons assigned to a product can be added to the cart with it
+* Security: Added the missing nonce check to the admin add-on AJAX request
+* Security: Disabled service types can no longer be selected through the service time request
+* Security: Variation data is now sanitized when updating cart items
+* Security: The service options AJAX request no longer echoes back the submitted data
+* Fixed: Service type, date and time not saved or shown on orders when WooCommerce High-Performance Order Storage (HPOS) is enabled
+* Fixed: Food Store order status not saving, and order list columns missing, when HPOS is enabled
+* Fixed: Order status reset to "Pending" when the customer reloaded the thank you page
+* Fixed: "Order updated" email sent when the order was saved without a status change
+* Fixed: Editing a cart item to an unavailable variation removed the item from the cart
+* Fixed: PHP errors when an invalid product or add-on was sent to the cart requests
+* Fixed: "Special Note", "Add New" and other strings that could not be translated
+* Fixed: Order status label missing in the order list on translated sites
+* Fixed: Order update email showing the internal status key instead of the translated status name
+* Translation: Updated the POT file with all current strings
+* Translation: Completed the Spanish (es_ES) translation and fixed an invalid entry in the Spanish PO file
+
+= 1.5.6 - 01-11-2026 =
+* Fixed security issue reported by WordPress
+* Security: Fixed unauthenticated stored Cross-Site Scripting via the 'service_type' cookie (CVE-2026-96669). Service type is now validated against an allowlist before it is saved to a cookie or order meta.
+* Security: Fixed reflected Cross-Site Scripting via the 'type' parameter on the checkout page
+* Security: Restored nonce verification for cart and service time AJAX requests
+* Fixed issue related to textDomainMismatch and translation
+* Code enhancement and optimization
 
 [See changelog for all versions](https://raw.githubusercontent.com/wpscripts/food-store/main/changelog).
 
 
 == Upgrade Notice ==
 
-= 1.5.5
+= 1.5.6.2 =
 New version is available. Thank you for trying out our new features. Reach us anytime to report any bug or getting support.

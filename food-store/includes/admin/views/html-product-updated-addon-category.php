@@ -42,13 +42,13 @@ if ( is_array( $get_all_addons ) && !empty( $get_all_addons ) ) :
           ?>
           <tr>
               <td class="select_addon">
-                <input type="checkbox" class="wfs-addon-item" name="_wfs_addons[<?php echo $key; ?>][items][]"  value="<?php echo esc_attr( $addon_item_id ); ?>" <?php checked( $is_selected, $addon_item_id ); ?>>
+                <input type="checkbox" class="wfs-addon-item" name="_wfs_addons[<?php echo esc_attr( $key ); ?>][items][]"  value="<?php echo esc_attr( $addon_item_id ); ?>" <?php checked( $is_selected, $addon_item_id ); ?>>
               </td>
               <td class="addon_name">
                 <?php echo esc_html( $addon_item_name ); ?>
               </td>
               <td class="addon_price">
-                <?php echo wc_price( $addon_price ); ?>
+                <?php echo wp_kses_post( wc_price( $addon_price ) ); ?>
               </td>
             </tr>
           <?php

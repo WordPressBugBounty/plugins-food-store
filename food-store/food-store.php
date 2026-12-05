@@ -9,12 +9,12 @@
  * @wordpress-plugin
  * Plugin Name: Food Store - Online Food Delivery & Pickup
  * Description: Food Store is complete online food ordering platform with all your favourite WooCommerce functionalities.
- * Version: 1.5.5
+ * Version: 1.5.6.2
  * Author: WP Scripts
  * Text Domain: food-store
  * Domain Path: /languages/
  *
- * WC requires at least: 4.0
+ * WC requires at least: 4.5.0
  *
  * Copyright: 2020 Automatic | 2020 WP Scripts
  * License: GPL v2 or later

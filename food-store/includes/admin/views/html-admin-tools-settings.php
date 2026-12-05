@@ -43,7 +43,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<p>
 			  <input type="hidden" name="wfs_action" value="import_settings" />
 				<?php wp_nonce_field( 'wfs_import_nonce', 'wfs_import_nonce' ); ?>
-				<?php submit_button( __( 'Import', 'food-stote' ), 'secondary', 'wfs_import_settings', false ); ?>
+				<?php submit_button( __( 'Import', 'food-store' ), 'secondary', 'wfs_import_settings', false ); ?>
 			</p>
     </div>
   </div>

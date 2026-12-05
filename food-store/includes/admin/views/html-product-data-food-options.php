@@ -38,7 +38,7 @@ if( 'yes' == $enable_instructions ) {
 		'id'			=> '_wfs_disable_instruction',
 		'value'			=> get_post_meta( get_the_ID(), '_wfs_disable_instruction', true ),
 		'label'			=> __( 'Disable Instructions', 'food-store' ),
-		'description'   => __( 'Hide special instructions textarea for this item.', 'woocommerce' ),
+		'description'   => __( 'Hide special instructions textarea for this item.', 'food-store' ),
 	) );
 }
 

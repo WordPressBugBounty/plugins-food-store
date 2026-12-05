@@ -17,6 +17,6 @@ $classes = apply_filters( 'wfs_sidebar_start_classes', '' );
 
 ?>
 
-<div id="wfs-sticky-sidebar" class="<?php echo $classes; ?>">
+<div id="wfs-sticky-sidebar" class="<?php echo esc_attr( $classes ); ?>">
   <div class="wfs-sidebar-menu">
     <ul>

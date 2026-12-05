@@ -265,7 +265,7 @@ if ( ! class_exists( 'WFS_Admin_Settings', false ) ) :
             ?>
             <tr valign="top">
               <th scope="row" class="titledesc">
-                <label for="<?php echo esc_attr( $value['id'] ); ?>"><?php echo esc_html( $value['title'] ); ?> <?php echo $tooltip_html; // WPCS: XSS ok. ?></label>
+                <label for="<?php echo esc_attr( $value['id'] ); ?>"><?php echo esc_html( $value['title'] ); ?> <?php echo wp_kses_post( $tooltip_html ); ?></label>
               </th>
               <td class="forminp forminp-<?php echo esc_attr( sanitize_title( $value['type'] ) ); ?>">
                 <input
@@ -276,8 +276,8 @@ if ( ! class_exists( 'WFS_Admin_Settings', false ) ) :
                   value="<?php echo esc_attr( $option_value ); ?>"
                   class="<?php echo esc_attr( $value['class'] ); ?>"
                   placeholder="<?php echo esc_attr( $value['placeholder'] ); ?>"
-                  <?php echo implode( ' ', $custom_attributes ); // WPCS: XSS ok. ?>
-                  /><?php echo esc_html( $value['suffix'] ); ?> <?php echo $description; // WPCS: XSS ok. ?>
+                  <?php echo implode( ' ', $custom_attributes ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Attributes are escaped when built. ?>
+                  /><?php echo esc_html( $value['suffix'] ); ?> <?php echo wp_kses_post( $description ); ?>
               </td>
             </tr>
             <?php
@@ -299,7 +299,7 @@ if ( ! class_exists( 'WFS_Admin_Settings', false ) ) :
 
             ?><tr valign="top">
               <th scope="row" class="titledesc">
-                <label for="<?php echo esc_attr( $value['id'] ); ?>"><?php echo esc_html( $value['title'] ); ?> <?php echo $tooltip_html; // WPCS: XSS ok. ?></label>
+                <label for="<?php echo esc_attr( $value['id'] ); ?>"><?php echo esc_html( $value['title'] ); ?> <?php echo wp_kses_post( $tooltip_html ); ?></label>
               </th>
               <td class="forminp forminp-<?php echo esc_attr( sanitize_title( $value['type'] ) ); ?>">
                 <input
@@ -310,8 +310,8 @@ if ( ! class_exists( 'WFS_Admin_Settings', false ) ) :
                   value="<?php echo esc_attr( $option_value ); ?>"
                   class="<?php echo esc_attr( $value['class'] ); ?>"
                   placeholder="<?php echo esc_attr( $value['placeholder'] ); ?>"
-                  <?php echo implode( ' ', $custom_attributes ); // WPCS: XSS ok. ?>
-                  /><?php echo esc_html( $value['suffix'] ); ?> <?php echo $description; // WPCS: XSS ok. ?>
+                  <?php echo implode( ' ', $custom_attributes ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Attributes are escaped when built. ?>
+                  /><?php echo esc_html( $value['suffix'] ); ?> <?php echo wp_kses_post( $description ); ?>
               </td>
             </tr>
             <?php
@@ -324,10 +324,10 @@ if ( ! class_exists( 'WFS_Admin_Settings', false ) ) :
             ?>
             <tr valign="top">
               <th scope="row" class="titledesc">
-                <label for="<?php echo esc_attr( $value['id'] ); ?>"><?php echo esc_html( $value['title'] ); ?> <?php echo $tooltip_html; // WPCS: XSS ok. ?></label>
+                <label for="<?php echo esc_attr( $value['id'] ); ?>"><?php echo esc_html( $value['title'] ); ?> <?php echo wp_kses_post( $tooltip_html ); ?></label>
               </th>
               <td class="forminp forminp-<?php echo esc_attr( sanitize_title( $value['type'] ) ); ?>">
-                <?php echo $description; // WPCS: XSS ok. ?>
+                <?php echo wp_kses_post( $description ); ?>
 
                 <textarea
                   name="<?php echo esc_attr( $value['id'] ); ?>"
@@ -335,8 +335,8 @@ if ( ! class_exists( 'WFS_Admin_Settings', false ) ) :
                   style="<?php echo esc_attr( $value['css'] ); ?>"
                   class="<?php echo esc_attr( $value['class'] ); ?>"
                   placeholder="<?php echo esc_attr( $value['placeholder'] ); ?>"
-                  <?php echo implode( ' ', $custom_attributes ); // WPCS: XSS ok. ?>
-                  ><?php echo esc_textarea( $option_value ); // WPCS: XSS ok. ?></textarea>
+                  <?php echo implode( ' ', $custom_attributes ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Attributes are escaped when built. ?>
+                  ><?php echo esc_textarea( $option_value ); ?></textarea>
               </td>
             </tr>
             <?php
@@ -350,7 +350,7 @@ if ( ! class_exists( 'WFS_Admin_Settings', false ) ) :
             ?>
             <tr valign="top">
               <th scope="row" class="titledesc">
-                <label for="<?php echo esc_attr( $value['id'] ); ?>"><?php echo esc_html( $value['title'] ); ?> <?php echo $tooltip_html; // WPCS: XSS ok. ?></label>
+                <label for="<?php echo esc_attr( $value['id'] ); ?>"><?php echo esc_html( $value['title'] ); ?> <?php echo wp_kses_post( $tooltip_html ); ?></label>
               </th>
               <td class="forminp forminp-<?php echo esc_attr( sanitize_title( $value['type'] ) ); ?>">
                 <select
@@ -358,7 +358,7 @@ if ( ! class_exists( 'WFS_Admin_Settings', false ) ) :
                   id="<?php echo esc_attr( $value['id'] ); ?>"
                   style="<?php echo esc_attr( $value['css'] ); ?>"
                   class="<?php echo esc_attr( $value['class'] ); ?>"
-                  <?php echo implode( ' ', $custom_attributes ); // WPCS: XSS ok. ?>
+                  <?php echo implode( ' ', $custom_attributes ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Attributes are escaped when built. ?>
                   <?php echo 'multiselect' === $value['type'] ? 'multiple="multiple"' : ''; ?>
                   >
                   <?php
@@ -378,7 +378,7 @@ if ( ! class_exists( 'WFS_Admin_Settings', false ) ) :
                     <?php
                   }
                   ?>
-                </select> <?php echo $description; // WPCS: XSS ok. ?>
+                </select> <?php echo wp_kses_post( $description ); ?>
               </td>
             </tr>
             <?php
@@ -391,11 +391,11 @@ if ( ! class_exists( 'WFS_Admin_Settings', false ) ) :
             ?>
             <tr valign="top">
               <th scope="row" class="titledesc">
-                <label for="<?php echo esc_attr( $value['id'] ); ?>"><?php echo esc_html( $value['title'] ); ?> <?php echo $tooltip_html; // WPCS: XSS ok. ?></label>
+                <label for="<?php echo esc_attr( $value['id'] ); ?>"><?php echo esc_html( $value['title'] ); ?> <?php echo wp_kses_post( $tooltip_html ); ?></label>
               </th>
               <td class="forminp forminp-<?php echo esc_attr( sanitize_title( $value['type'] ) ); ?>">
                 <fieldset>
-                  <?php echo $description; // WPCS: XSS ok. ?>
+                  <?php echo wp_kses_post( $description ); ?>
                   <ul>
                   <?php
                   foreach ( $value['options'] as $key => $val ) {
@@ -407,7 +407,7 @@ if ( ! class_exists( 'WFS_Admin_Settings', false ) ) :
                         type="radio"
                         style="<?php echo esc_attr( $value['css'] ); ?>"
                         class="<?php echo esc_attr( $value['class'] ); ?>"
-                        <?php echo implode( ' ', $custom_attributes ); // WPCS: XSS ok. ?>
+                        <?php echo implode( ' ', $custom_attributes ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Attributes are escaped when built. ?>
                         <?php checked( $key, $option_value ); ?>
                         /> <?php echo esc_html( $val ); ?></label>
                     </li>
@@ -425,7 +425,7 @@ if ( ! class_exists( 'WFS_Admin_Settings', false ) ) :
             ?>
             <tr valign="top">
               <th scope="row" class="titledesc">
-                <label for="<?php echo esc_attr( $value['id'] ); ?>"><?php echo esc_html( $value['title'] ); ?> <?php echo $tooltip_html; // WPCS: XSS ok. ?></label>
+                <label for="<?php echo esc_attr( $value['id'] ); ?>"><?php echo esc_html( $value['title'] ); ?> <?php echo wp_kses_post( $tooltip_html ); ?></label>
               </th>
               <td class="forminp forminp-<?php echo esc_attr( sanitize_title( $value['type'] ) ); ?>">
                 <?php 
@@ -441,7 +441,7 @@ if ( ! class_exists( 'WFS_Admin_Settings', false ) ) :
                     foreach( $options as $key => $val ) :
                       ?>
                       <label for="<?php echo esc_attr( $val ); ?>">
-                        <input id="<?php echo esc_attr( $val ); ?>" type="checkbox" name="<?php echo $option_name; ?>" value="<?php echo $key; ?>" 
+                        <input id="<?php echo esc_attr( $val ); ?>" type="checkbox" name="<?php echo esc_attr( $option_name ); ?>" value="<?php echo esc_attr( $key ); ?>" 
                         <?php 
                         if ( is_array( $option_value ) ) {
                           checked( in_array( (string) $key, $option_value, true ), true );
@@ -449,7 +449,7 @@ if ( ! class_exists( 'WFS_Admin_Settings', false ) ) :
                         else {
                           checked( $option_value, (string) $key );
                         } 
-                        ?>><?php echo $val; ?></label>
+                        ?>><?php echo esc_html( $val ); ?></label>
                       <?php
                     endforeach;
                   endif;
@@ -508,9 +508,9 @@ if ( ! class_exists( 'WFS_Admin_Settings', false ) ) :
                   class="<?php echo esc_attr( isset( $value['class'] ) ? $value['class'] : '' ); ?>"
                   value="1"
                   <?php checked( $option_value, 'yes' ); ?>
-                  <?php echo implode( ' ', $custom_attributes ); // WPCS: XSS ok. ?>
-                /> <?php echo $description; // WPCS: XSS ok. ?>
-              </label> <?php echo $tooltip_html; // WPCS: XSS ok. ?>
+                  <?php echo implode( ' ', $custom_attributes ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Attributes are escaped when built. ?>
+                /> <?php echo wp_kses_post( $description ); ?>
+              </label> <?php echo wp_kses_post( $tooltip_html ); ?>
             <?php
 
             if ( ! isset( $value['checkboxgroup'] ) || 'end' === $value['checkboxgroup'] ) {
@@ -548,10 +548,10 @@ if ( ! class_exists( 'WFS_Admin_Settings', false ) ) :
             ?>
             <tr valign="top" class="single_select_page">
               <th scope="row" class="titledesc">
-                <label><?php echo esc_html( $value['title'] ); ?> <?php echo $tooltip_html; // WPCS: XSS ok. ?></label>
+                <label><?php echo esc_html( $value['title'] ); ?> <?php echo wp_kses_post( $tooltip_html ); ?></label>
               </th>
               <td class="forminp">
-                <?php echo str_replace( ' id=', " data-placeholder='" . esc_attr__( 'Select a page&hellip;', 'food-store' ) . "' style='" . $value['css'] . "' class='" . $value['class'] . "' id=", wp_dropdown_pages( $args ) ); // WPCS: XSS ok. ?> <?php echo $description; // WPCS: XSS ok. ?>
+                <?php echo str_replace( ' id=', " data-placeholder='" . esc_attr__( 'Select a page&hellip;', 'food-store' ) . "' style='" . esc_attr( $value['css'] ) . "' class='" . esc_attr( $value['class'] ) . "' id=", wp_dropdown_pages( $args ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core page dropdown markup with escaped attributes. ?> <?php echo wp_kses_post( $description ); ?>
               </td>
             </tr>
             <?php
@@ -617,7 +617,12 @@ if ( ! class_exists( 'WFS_Admin_Settings', false ) ) :
      */
     public static function save_fields( $options, $data = null ) {
       if ( is_null( $data ) ) {
-        $data = $_POST; // WPCS: input var okay, CSRF ok.
+        // Only save posted values submitted from the Food Store settings form.
+        if ( empty( $_POST['_wpnonce'] ) || ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST['_wpnonce'] ) ), 'foodstore-settings' ) ) {
+          return false;
+        }
+
+        $data = $_POST; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Each field is sanitized by type below and unslashed.
       }
       if ( empty( $data ) ) {
         return false;

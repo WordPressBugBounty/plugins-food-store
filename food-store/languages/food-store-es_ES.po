@@ -2,364 +2,500 @@
 # This file is distributed under the same license as the Food Store - Online Food Delivery & Pickup plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Food Store - Online Food Delivery & Pickup 1.1.1\n"
+"Project-Id-Version: Food Store - Online Food Delivery & Pickup 1.5.6\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/food-store\n"
+"POT-Creation-Date: 2026-11-16T12:00:00+00:00\n"
+"PO-Revision-Date: 2026-11-16 12:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: Español\n"
+"Language: es_ES\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2020-08-06T14:38:22+00:00\n"
-"PO-Revision-Date: 2020-08-08 10:26+0000\n"
 "X-Generator: Loco https://localise.biz/\n"
 "X-Domain: food-store\n"
-"Language: es_ES\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Loco-Version: 2.4.1; wp-5.4.2"
+"X-Loco-Version: 2.4.1; wp-5.4.2\n"
 
 #. Plugin Name of the plugin
 msgid "Food Store - Online Food Delivery & Pickup"
 msgstr "Tienda de comidas: entrega y recogida de alimentos en línea"
 
 #. Description of the plugin
-msgid ""
-"Food Store is complete online food ordering platform with all your favourite "
-"WooCommerce functionalities."
-msgstr ""
-"Food Store es una plataforma completa de pedidos de alimentos en línea con "
-"todas sus funcionalidades favoritas de WooCommerce."
+msgid "Food Store is complete online food ordering platform with all your favourite WooCommerce functionalities."
+msgstr "Food Store es una plataforma completa de pedidos de alimentos en línea con todas sus funcionalidades favoritas de WooCommerce."
 
 #. Author of the plugin
 msgid "WP Scripts"
 msgstr "WP Scripts"
 
-#: includes/class-wfs-services.php:114 includes/class-wfs-services.php:129
-#: includes/class-wfs-services.php:143 includes/class-wfs-services.php:272
-#: includes/class-wfs-services.php:282 includes/class-wfs-services.php:293
-#: includes/admin/class-wfs-admin.php:81
-msgid "Service Type"
-msgstr "Tipo de servicio"
+#: includes/admin/class-wfs-admin-assets.php:106
+msgid "FoodStore"
+msgstr "Tienda de comidas"
 
-#: includes/class-wfs-services.php:157 includes/class-wfs-services.php:270
-#: includes/class-wfs-services.php:280 includes/class-wfs-services.php:291
-msgid "Date"
-msgstr "Fecha"
+#: includes/admin/class-wfs-admin-assets.php:129
+msgid "Are you sure to remove this row?"
+msgstr "¿Seguro que quieres eliminar esta fila?"
 
-#: includes/class-wfs-services.php:167 includes/class-wfs-services.php:271
-#: includes/class-wfs-services.php:281 includes/class-wfs-services.php:292
-msgid "Time"
-msgstr "Tiempo"
+#: includes/admin/class-wfs-admin-assets.php:130
+msgid "Please select addon first"
+msgstr "Selecciona primero un complemento"
 
-#: includes/class-wfs-services.php:235
-msgid "Please choose service date for your Order."
-msgstr "Elija la fecha de servicio para su pedido."
+#: includes/admin/class-wfs-admin-assets.php:131
+msgid "Fetching addons."
+msgstr "Obteniendo complementos."
 
-#: includes/class-wfs-services.php:238
-msgid "Please choose service time for your Order."
-msgstr "Elija el tiempo de servicio para su pedido."
+#: includes/admin/class-wfs-admin-assets.php:132
+#: includes/admin/views/html-product-new-addon.php:54
+#: includes/admin/views/html-product-new-addon.php:101
+#: includes/wfs-core-functions.php:150
+msgid "Add"
+msgstr "Añadir"
 
-#: includes/class-food-store.php:248
-msgid "Food Store requires <a href=\""
-msgstr "La tienda de alimentos requiere <a href = \""
+#: includes/admin/class-wfs-admin-assets.php:133
+#: includes/admin/views/html-product-new-addon-category.php:22
+msgid "Create New Addon Category"
+msgstr "Crear nueva categoría de complementos"
 
-#: includes/class-wfs-ajax.php:269
-msgid "%s added to cart"
-msgstr "%s añadido al carrito"
+#: includes/admin/class-wfs-admin-assets.php:134
+#: includes/admin/views/html-product-new-addon.php:40
+#: includes/admin/views/html-product-new-addon.php:79
+#: includes/admin/views/html-product-new-addon.php:87
+msgid "Select Addon"
+msgstr "Seleccionar complemento"
 
-#: includes/class-wfs-ajax.php:385
-msgid "%s updated in cart"
-msgstr "%s actualizado en el carrito"
+#: includes/admin/class-wfs-admin-assets.php:135
+msgid "This category is already selected"
+msgstr "Esta categoría ya está seleccionada"
 
-#: includes/class-wfs-ajax.php:421
-msgid "%s has been removed from cart"
-msgstr "%s ha sido eliminado del carrito"
+#: includes/admin/class-wfs-admin-assets.php:148
+#: includes/class-wfs-order.php:57
+msgid "Payment Status"
+msgstr "Estado del pago"
 
-#: includes/class-wfs-metaboxes.php:53
-msgid "Selection Choice"
-msgstr "Elección"
-
-#: includes/class-wfs-metaboxes.php:58
-msgid "Single"
-msgstr "único"
-
-#: includes/class-wfs-metaboxes.php:59
-msgid "Multiple"
-msgstr "Múltiple"
-
-#: includes/class-wfs-metaboxes.php:61
-msgid ""
-"Please choose how you want this addon to be associated with the food item."
-msgstr "Elija cómo desea que este complemento se asocie con el plato."
-
-#: includes/class-wfs-metaboxes.php:82
-msgid "Price"
-msgstr "Precio"
-
-#: includes/class-wfs-metaboxes.php:86
-msgid "Add a Price for this addon item."
-msgstr "Agregue un precio para este artículo adicional."
-
-#: includes/class-wfs-metaboxes.php:120
-msgid "Food Options"
-msgstr "Opciones de comida"
-
-#: includes/admin/class-wfs-admin-menus.php:37
+#: includes/admin/class-wfs-admin-menus.php:40
 msgid "Food Store"
 msgstr "Tienda de comidas"
 
-#: includes/admin/class-wfs-admin-menus.php:39
-#: includes/admin/settings/class-wfs-settings-services.php:38
+#: includes/admin/class-wfs-admin-menus.php:42
 #: includes/admin/settings/class-wfs-settings-general.php:25
+#: includes/admin/settings/class-wfs-settings-general.php:38
+#: includes/admin/settings/class-wfs-settings-services.php:38
+#: includes/admin/settings/extensions/class-wfs-settings-delivery-zones-fees.php:46
+#: includes/admin/settings/extensions/class-wfs-settings-whatsapp-cart.php:46
 msgid "General"
 msgstr "General"
 
-#: includes/admin/class-wfs-admin-menus.php:41
+#: includes/admin/class-wfs-admin-menus.php:44
 #: includes/admin/settings/class-wfs-settings-services.php:25
 msgid "Services"
 msgstr "Servicios"
 
-#: includes/admin/class-wfs-admin-menus.php:43
+#: includes/admin/class-wfs-admin-menus.php:46
 #: includes/admin/settings/class-wfs-settings-styling.php:25
 msgid "Layout & Styling"
 msgstr "Diseño y estilo"
 
-#: includes/admin/class-wfs-admin-menus.php:45
+#: includes/admin/class-wfs-admin-menus.php:48
+#: includes/admin/settings/extensions/class-wfs-settings-tips.php:25
+#: includes/admin/settings/extensions/class-wfs-settings-tips.php:49
+#: includes/admin/settings/extensions/class-wfs-settings-tips.php:132
+#: includes/admin/settings/extensions/class-wfs-settings-tips.php:150
+msgid "Tips"
+msgstr "Propinas"
+
+#: includes/admin/class-wfs-admin-menus.php:50
+msgid "Whatsapp Cart"
+msgstr "Carrito de WhatsApp"
+
+#: includes/admin/class-wfs-admin-menus.php:52
+#: includes/admin/settings/extensions/class-wfs-settings-delivery-zones-fees.php:22
+msgid "Delivery Zones Fees"
+msgstr "Tarifas por zonas de entrega"
+
+#: includes/admin/class-wfs-admin-menus.php:54
 #: includes/admin/settings/class-wfs-settings-advanced.php:25
+#: includes/admin/settings/class-wfs-settings-advanced.php:44
 msgid "Advanced"
 msgstr "Avanzado"
 
+#: includes/admin/class-wfs-admin-menus.php:119
+msgid "Visit Order Online"
+msgstr "Ver pedidos en línea"
+
+#. translators: %s: admin.php?page=wfs-settings settings page url
+#: includes/admin/class-wfs-admin-notices.php:29
+#, php-format
+msgid "Food Store data imported successfully. %s"
+msgstr "Datos de Food Store importados correctamente. %s"
+
+#: includes/admin/class-wfs-admin-notices.php:29
+msgid "View Settings"
+msgstr "Ver ajustes"
+
+#: includes/admin/class-wfs-admin-settings.php:78
+msgid "Your settings have been saved."
+msgstr "Su configuración ha sido guardada."
+
+#: includes/admin/class-wfs-admin-settings.php:554
+msgid "Select a page&hellip;"
+msgstr "Seleccione una página&hellip;"
+
+#. translators: %s: special note added by the customer
+#: includes/admin/class-wfs-admin.php:75 includes/class-wfs-frontend.php:268
+#, php-format
+msgid "Special Note: %s"
+msgstr "Nota especial: %s"
+
+#: includes/admin/class-wfs-admin.php:90 includes/class-wfs-frontend.php:201
+#: includes/class-wfs-frontend.php:239
+#: templates/single-product/add-to-cart/addons.php:124
+msgid "Special Note"
+msgstr "Nota especial"
+
+#: includes/admin/settings/class-wfs-settings-advanced.php:45
+#: includes/admin/settings/class-wfs-settings-advanced.php:67
+msgid "Tools"
+msgstr "Herramientas"
+
+#: includes/admin/settings/class-wfs-settings-advanced.php:93
+msgid "Advanced Settings"
+msgstr "Ajustes avanzados"
+
+#: includes/admin/settings/class-wfs-settings-advanced.php:99
+msgid "Other Product Types"
+msgstr "Otro tipo de productos"
+
+#: includes/admin/settings/class-wfs-settings-advanced.php:100
+msgid "Keep other product options like <i>Grouped</i>, <i>External</i>, <i>Virtual</i> etc."
+msgstr "Mantenga otras opciones de productos como <i>Grouped</i>, <i>External</i>, <i>Virtual</i> etc."
+
+#: includes/admin/settings/class-wfs-settings-advanced.php:107
+msgid "Purge Settings !!"
+msgstr "Configuración de purga !!"
+
+#: includes/admin/settings/class-wfs-settings-advanced.php:108
+msgid "Remove Food Store data when plugin is deactivated."
+msgstr "Elimina los datos de la tienda de alimentos cuando el complemento está desactivado."
+
+#: includes/admin/settings/class-wfs-settings-advanced.php:201
+msgid "Please upload a valid json file to import"
+msgstr "Sube un archivo JSON válido para importar"
+
+#: includes/admin/settings/class-wfs-settings-general.php:57
+msgid "General Options"
+msgstr "Opciones generales"
+
+#: includes/admin/settings/class-wfs-settings-general.php:64
+msgid "Enable Catalog Mode"
+msgstr "Habilitar el modo de catálogo"
+
+#: includes/admin/settings/class-wfs-settings-general.php:65
+msgid "Present your Restaurant Menu without the Add to Cart button."
+msgstr "Presenta tu menú de restaurante sin el botón Agregar al carrito."
+
+#: includes/admin/settings/class-wfs-settings-general.php:72
+msgid "Exclude Categories"
+msgstr "Excluir categorías"
+
+#: includes/admin/settings/class-wfs-settings-general.php:73
+msgid "This would exclude the categories from the frontend categories menu and items under those."
+msgstr "Esto excluiría las categorías del menú de categorías de la interfaz y los elementos debajo de ellas."
+
+#: includes/admin/settings/class-wfs-settings-general.php:82
+msgid "Enable Special Instructions"
+msgstr "Habilitar instrucciones especiales"
+
+#: includes/admin/settings/class-wfs-settings-general.php:83
+msgid "Allow customers to add notes for each item during order."
+msgstr "Permita que los clientes agreguen notas para cada artículo durante el pedido."
+
+#: includes/admin/settings/class-wfs-settings-general.php:90
+msgid "Purchase Button Redirect"
+msgstr "Redireccionamiento del botón de compra"
+
+#: includes/admin/settings/class-wfs-settings-general.php:91
+msgid "Redirect page when customer clicks on Purchase from Food Store Cart."
+msgstr "Redirigir la página cuando el cliente haga clic en Comprar en el carrito de la tienda de alimentos."
+
+#: includes/admin/settings/class-wfs-settings-general.php:96
+msgid "Cart"
+msgstr "Pedido"
+
+#: includes/admin/settings/class-wfs-settings-general.php:97
+#: includes/admin/settings/extensions/class-wfs-settings-whatsapp-cart.php:47
+msgid "Checkout"
+msgstr "Finalizar y pagar"
+
+#: includes/admin/settings/class-wfs-settings-general.php:103
+msgid "Trigger Email When Order Update"
+msgstr "Enviar correo cuando se actualice el pedido"
+
+#: includes/admin/settings/class-wfs-settings-general.php:104
+msgid "Send email to customers when their order status changes"
+msgstr "Enviar un correo a los clientes cuando cambie el estado de su pedido"
+
+#. translators: %1$s: get page permalink
+#. translators: %2$s: get page title
+#: includes/admin/settings/class-wfs-settings-general.php:133
+#, php-format
+msgid "Check <a target=\"_blank\" href=\"%1$s\">%2$s</a> page on frontend or use shortcode <b><i>[foodstore]</i></b> to create custom shop page for your food items."
+msgstr "Consulta la página <a target=\"_blank\" href=\"%1$s\">%2$s</a> en la web o usa el shortcode <b><i>[foodstore]</i></b> para crear una página de tienda personalizada para tus platos."
+
+#: includes/admin/settings/class-wfs-settings-general.php:135
+msgid "Use shortcode <b><i>[foodstore]</i></b> in your custom shop page to list your food items."
+msgstr "Usa el shortcode <b><i>[foodstore]</i></b> en tu página de tienda personalizada para mostrar tus platos."
+
 #: includes/admin/settings/class-wfs-settings-services.php:39
-#: includes/admin/settings/class-wfs-settings-services.php:89
+#: includes/admin/settings/class-wfs-settings-services.php:70
 msgid "Pickup Service"
 msgstr "Servicio de Recogida"
 
 #: includes/admin/settings/class-wfs-settings-services.php:40
-#: includes/admin/settings/class-wfs-settings-services.php:170
+#: includes/admin/settings/class-wfs-settings-services.php:143
 msgid "Delivery Service"
-msgstr "Delivery Service"
+msgstr "Servicio de entrega"
 
-#: includes/admin/settings/class-wfs-settings-services.php:92
+#: includes/admin/settings/class-wfs-settings-services.php:59
 msgid "Pickup Service is <b><i>Enabled</i></b> by default."
-msgstr ""
-"\n"
-"El Servicio de recogida está <b><i> Habilitado</i> </b> de forma "
-"predeterminada."
+msgstr "El Servicio de recogida está <b><i>Habilitado</i></b> de forma predeterminada."
 
-#: includes/admin/settings/class-wfs-settings-services.php:96
+#: includes/admin/settings/class-wfs-settings-services.php:77
 msgid "Enable Pickup"
 msgstr "Habilitar recogida"
 
-#: includes/admin/settings/class-wfs-settings-services.php:99
+#: includes/admin/settings/class-wfs-settings-services.php:80
 msgid "Enable Pickup Service"
 msgstr "Habilitar servicio de recogida"
 
-#: includes/admin/settings/class-wfs-settings-services.php:104
+#: includes/admin/settings/class-wfs-settings-services.php:85
 msgid "Pickup Label"
 msgstr "Etiqueta recogida"
 
-#: includes/admin/settings/class-wfs-settings-services.php:107
-#: includes/wfs-core-functions.php:551
+#: includes/admin/settings/class-wfs-settings-services.php:88
+#: includes/admin/settings/class-wfs-settings-services.php:237
+#: includes/admin/views/html-product-data-food-options.php:53
+#: includes/wfs-core-functions.php:854
 msgid "Pickup"
 msgstr "Recogida"
 
-#: includes/admin/settings/class-wfs-settings-services.php:111
-msgid "Preparation Time"
-msgstr "Tiempo de preparación"
-
-#: includes/admin/settings/class-wfs-settings-services.php:114
-msgid "Set food preparation time"
-msgstr "Establecer el tiempo de preparación de los platos"
-
-#: includes/admin/settings/class-wfs-settings-services.php:125
+#: includes/admin/settings/class-wfs-settings-services.php:92
 msgid "Pickup Time Interval"
 msgstr "Intervalo de tiempo de recogida"
 
-#: includes/admin/settings/class-wfs-settings-services.php:129
-msgid "Enter pickup time interval in mins"
-msgstr "Ingrese el intervalo de tiempo de recogida en minutos"
+#: includes/admin/settings/class-wfs-settings-services.php:96
+msgid "Enter pickup time interval in minutes."
+msgstr "Introduce el intervalo de tiempo de recogida en minutos."
 
-#: includes/admin/settings/class-wfs-settings-services.php:138
-#: includes/admin/settings/class-wfs-settings-services.php:203
-msgid "Minimum Order Amount"
-msgstr "Importe mínimo de pedido"
+#: includes/admin/settings/class-wfs-settings-services.php:105
+#: includes/admin/settings/class-wfs-settings-services.php:178
+msgid "Min Order Amount"
+msgstr "Importe mínimo del pedido"
 
-#: includes/admin/settings/class-wfs-settings-services.php:141
+#: includes/admin/settings/class-wfs-settings-services.php:109
 msgid "Minimum order amount for pickup service."
 msgstr "Importe mínimo de pedido para servicio de recogida."
 
-#: includes/admin/settings/class-wfs-settings-services.php:145
-#: includes/admin/settings/class-wfs-settings-services.php:212
-msgid "Minimum Order Amount Error"
-msgstr "Error de importe mínimo de pedido"
+#: includes/admin/settings/class-wfs-settings-services.php:113
+#: includes/admin/settings/class-wfs-settings-services.php:187
+msgid "Min Order Amount Error"
+msgstr "Error de importe mínimo del pedido"
 
-#: includes/admin/settings/class-wfs-settings-services.php:149
-#: includes/admin/settings/class-wfs-settings-services.php:216
+#: includes/admin/settings/class-wfs-settings-services.php:117
+#: includes/admin/settings/class-wfs-settings-services.php:191
 msgid "Minimum order price for {service_type} is {min_order_amount}"
 msgstr "El precio mínimo de pedido para {service_type} es {min_order_amount}"
 
-#: includes/admin/settings/class-wfs-settings-services.php:150
-#: includes/admin/settings/class-wfs-settings-services.php:217
-msgid ""
-"Error message for minimum order amount. You can use variable {service_type} "
-"and {min_order_amount}"
-msgstr ""
-"Mensaje de error por el importe mínimo del pedido. Puede utilizar la "
-"variable {service_type} y {min_order_amount}"
+#: includes/admin/settings/class-wfs-settings-services.php:118
+msgid "Error message for minimum order amount. You can use variable {service_type} and {min_order_amount}"
+msgstr "Mensaje de error por el importe mínimo del pedido. Puede utilizar la variable {service_type} y {min_order_amount}"
 
-#: includes/admin/settings/class-wfs-settings-services.php:176
+#: includes/admin/settings/class-wfs-settings-services.php:132
+msgid "Delivery Service is <b><i>Enabled</i></b> by default."
+msgstr "El servicio de entrega está <b><i>habilitado</i></b> de forma predeterminada."
+
+#: includes/admin/settings/class-wfs-settings-services.php:150
 msgid "Enable Delivery"
 msgstr "Habilitar entrega"
 
-#: includes/admin/settings/class-wfs-settings-services.php:179
+#: includes/admin/settings/class-wfs-settings-services.php:153
 msgid "Enable Delivery Service"
 msgstr "Habilitar servicio de entrega"
 
-#: includes/admin/settings/class-wfs-settings-services.php:183
+#: includes/admin/settings/class-wfs-settings-services.php:158
 msgid "Delivery Label"
 msgstr "Etiqueta de entrega"
 
-#: includes/admin/settings/class-wfs-settings-services.php:186
-#: includes/wfs-core-functions.php:552
+#: includes/admin/settings/class-wfs-settings-services.php:161
+#: includes/admin/settings/class-wfs-settings-services.php:238
+#: includes/admin/views/html-product-data-food-options.php:54
+#: includes/wfs-core-functions.php:855
 msgid "Delivery"
 msgstr "Servicio a domicilio"
 
-#: includes/admin/settings/class-wfs-settings-services.php:190
+#: includes/admin/settings/class-wfs-settings-services.php:165
 msgid "Delivery Time Interval"
 msgstr "Intervalo de tiempo de entrega"
 
-#: includes/admin/settings/class-wfs-settings-services.php:194
-msgid "Enter delivery time interval in mins"
-msgstr "Ingrese el intervalo de tiempo de entrega en minutos"
+#: includes/admin/settings/class-wfs-settings-services.php:169
+msgid "Enter delivery time interval in minutes."
+msgstr "Introduce el intervalo de tiempo de entrega en minutos."
 
-#: includes/admin/settings/class-wfs-settings-services.php:208
-msgid "Enter order amount for delivery service"
-msgstr "Ingrese el importe mínimo del pedido para el servicio de entrega"
+#: includes/admin/settings/class-wfs-settings-services.php:183
+msgid "Enter order amount for delivery service."
+msgstr "Introduce el importe del pedido para el servicio de entrega."
 
-#: includes/admin/settings/class-wfs-settings-services.php:234
+#: includes/admin/settings/class-wfs-settings-services.php:192
+msgid "Error message for minimum order amount. You can use variable {service_type} and {min_order_amount}."
+msgstr "Mensaje de error para el importe mínimo del pedido. Puedes usar las variables {service_type} y {min_order_amount}."
+
+#: includes/admin/settings/class-wfs-settings-services.php:211
 msgid "Service Settings"
 msgstr "Configuración de servicio"
 
-#: includes/admin/settings/class-wfs-settings-services.php:240
-msgid "Store Open Time"
-msgstr "Hora de apertura de la tienda"
+#: includes/admin/settings/class-wfs-settings-services.php:217
+msgid "Enable Pickup/Delivery Service"
+msgstr "Habilitar servicio de recogida/entrega"
 
-#: includes/admin/settings/class-wfs-settings-services.php:246
-msgid "Set store open time."
-msgstr "Establecer la hora de apertura de la tienda"
+#: includes/admin/settings/class-wfs-settings-services.php:220
+msgid "Enable Service"
+msgstr "Habilitar servicio"
 
-#: includes/admin/settings/class-wfs-settings-services.php:250
-msgid "Store Close Time"
-msgstr "Hora de cierre de la tienda"
+#: includes/admin/settings/class-wfs-settings-services.php:225
+msgid "Enable Checkout Service Fields"
+msgstr "Habilitar campos de servicio en el pago"
 
-#: includes/admin/settings/class-wfs-settings-services.php:256
-msgid "Set store close time."
-msgstr "Establecer la hora de cierre de la tienda."
+#: includes/admin/settings/class-wfs-settings-services.php:228
+msgid "Enable Service Fields on Checkout"
+msgstr "Habilitar los campos de servicio en la página de pago"
 
-#: includes/admin/settings/class-wfs-settings-services.php:260
-msgid "Store Time Format"
-msgstr "Formato de hora de la tienda"
+#: includes/admin/settings/class-wfs-settings-services.php:233
+msgid "Default Service"
+msgstr "Servicio predeterminado"
 
-#: includes/admin/settings/class-wfs-settings-services.php:264
-msgid "24 Hrs"
-msgstr "24 Hrs"
+#: includes/admin/settings/class-wfs-settings-services.php:241
+msgid "Set default service type which will act as fallback in case both delivery and pickup are disabled."
+msgstr "Establece el tipo de servicio predeterminado que se usará si la entrega y la recogida están deshabilitadas."
+
+#: includes/admin/settings/class-wfs-settings-services.php:245
+msgid "Enable ASAP option"
+msgstr "Habilitar la opción «Lo antes posible»"
+
+#: includes/admin/settings/class-wfs-settings-services.php:248
+msgid "Enable this option to show ASAP on your store service time"
+msgstr "Habilita esta opción para mostrar «Lo antes posible» en la hora de servicio de tu tienda"
+
+#: includes/admin/settings/class-wfs-settings-services.php:253
+msgid "ASAP Label"
+msgstr "Etiqueta de «Lo antes posible»"
+
+#: includes/admin/settings/class-wfs-settings-services.php:255
+#: includes/wfs-core-functions.php:1274
+msgid "ASAP"
+msgstr "Lo antes posible"
+
+#: includes/admin/settings/class-wfs-settings-services.php:257
+msgid "Use this text as ASAP on your service time modal"
+msgstr "Usa este texto como «Lo antes posible» en la ventana de hora de servicio"
+
+#: includes/admin/settings/class-wfs-settings-services.php:261
+msgid "Order Later Label"
+msgstr "Etiqueta de «Pedir para más tarde»"
+
+#: includes/admin/settings/class-wfs-settings-services.php:263
+#: includes/wfs-core-functions.php:1284
+msgid "Later"
+msgstr "Más tarde"
 
 #: includes/admin/settings/class-wfs-settings-services.php:265
-msgid "12 Hrs"
-msgstr "12 Hrs"
+msgid "Use this text to show order later options"
+msgstr "Usa este texto para mostrar las opciones de pedir para más tarde"
 
-#: includes/admin/settings/class-wfs-settings-services.php:268
-msgid "Set store time format."
-msgstr "Establecer formato de hora"
+#: includes/admin/settings/class-wfs-settings-services.php:269
+msgid "Auto Update Shipping Method"
+msgstr "Actualizar automáticamente el método de envío"
 
 #: includes/admin/settings/class-wfs-settings-services.php:272
+msgid "Choose best suited Shipping method based on the service chosen."
+msgstr "Elige el método de envío más adecuado según el servicio seleccionado."
+
+#: includes/admin/settings/class-wfs-settings-services.php:277
+msgid "Keep Store Always Open"
+msgstr "Mantener la tienda siempre abierta"
+
+#: includes/admin/settings/class-wfs-settings-services.php:280
+msgid "This will make your store open always. Disable this option if you want to set your store open and close hours."
+msgstr "Tu tienda estará siempre abierta. Deshabilita esta opción si quieres establecer el horario de apertura y cierre."
+
+#: includes/admin/settings/class-wfs-settings-services.php:285
+msgid "Store/Service Start Time"
+msgstr "Hora de apertura de la tienda/servicio"
+
+#: includes/admin/settings/class-wfs-settings-services.php:291
+msgid "Set the time from when you can provide service."
+msgstr "Establece la hora a partir de la cual puedes ofrecer el servicio."
+
+#: includes/admin/settings/class-wfs-settings-services.php:295
+msgid "Store/Service Close Time"
+msgstr "Hora de cierre de la tienda/servicio"
+
+#: includes/admin/settings/class-wfs-settings-services.php:301
+msgid "Set closing time of store or service."
+msgstr "Establece la hora de cierre de la tienda o del servicio."
+
+#: includes/admin/settings/class-wfs-settings-services.php:305
+msgid "Preparation Time"
+msgstr "Tiempo de preparación"
+
+#: includes/admin/settings/class-wfs-settings-services.php:308
+msgid "Set food preparation time in minutes."
+msgstr "Establece el tiempo de preparación de la comida en minutos."
+
+#: includes/admin/settings/class-wfs-settings-services.php:319
 msgid "Store Closed Message"
 msgstr "Mensaje de tienda cerrada"
 
-#: includes/admin/settings/class-wfs-settings-services.php:274
+#: includes/admin/settings/class-wfs-settings-services.php:321
+#: includes/wfs-core-functions.php:1233
 msgid "Sorry, we are closed now."
 msgstr "Lo sentimos, estamos cerrados ahora."
 
-#: includes/admin/settings/class-wfs-settings-services.php:277
+#: includes/admin/settings/class-wfs-settings-services.php:323
 msgid "Set message for users to see when your store is closed."
-msgstr ""
-"Configure un mensaje para que los usuarios vean cuándo su tienda está "
-"cerrada."
+msgstr "Configure un mensaje para que los usuarios vean cuándo su tienda está cerrada."
 
-#: includes/admin/settings/class-wfs-settings-services.php:281
+#: includes/admin/settings/class-wfs-settings-services.php:327
+msgid "Slots Unavailable Message"
+msgstr "Mensaje de franjas no disponibles"
+
+#: includes/admin/settings/class-wfs-settings-services.php:329
+#: includes/class-wfs-services.php:220
+msgid "Slots unavailable for selected Date!"
+msgstr "¡No hay franjas disponibles para la fecha seleccionada!"
+
+#: includes/admin/settings/class-wfs-settings-services.php:331
+msgid "Set message for users to see when there are not time slots available for a particular day."
+msgstr "Establece el mensaje que verán los usuarios cuando no haya franjas horarias disponibles para un día concreto."
+
+#: includes/admin/settings/class-wfs-settings-services.php:335
 msgid "Service Modal Settings"
 msgstr "Configuración modal de servicio"
 
-#: includes/admin/settings/class-wfs-settings-services.php:285
-msgid "Hide completely on items page."
-msgstr "Ocultar completamente en la página de artículos."
+#: includes/admin/settings/class-wfs-settings-services.php:339
+msgid "Set available service type and time by default."
+msgstr "Establecer por defecto el tipo y la hora de servicio disponibles."
 
-#: includes/admin/settings/class-wfs-settings-services.php:286
-msgid "Set available service type and time."
-msgstr "Configure el tipo de servicio disponible y la hora."
+#: includes/admin/settings/class-wfs-settings-services.php:340
+msgid "Open service modal when menu page is ready."
+msgstr "Abrir la ventana de servicio cuando la página del menú esté lista."
 
-#: includes/admin/settings/class-wfs-settings-services.php:287
-msgid "Open modal once items page is loaded."
-msgstr "Abrir modal una vez que se carga la página de artículos."
+#: includes/admin/settings/class-wfs-settings-services.php:341
+msgid "Open service modal when add to cart is clicked."
+msgstr "Abrir la ventana de servicio al hacer clic en añadir al carrito."
 
-#: includes/admin/settings/class-wfs-settings-services.php:288
-msgid "Open modal when add to cart is clicked."
-msgstr "Abrir modal cuando se hace clic en Agregar al carrito."
-
-#: includes/admin/settings/class-wfs-settings-services.php:291
+#: includes/admin/settings/class-wfs-settings-services.php:344
 msgid "Choose how you want your customers to select the Service Settings."
-msgstr ""
-"Elija cómo desea que sus clientes seleccionen la Configuración del servicio."
-
-#: includes/admin/settings/class-wfs-settings-general.php:42
-msgid "General Options"
-msgstr "Opciones generales"
-
-#: includes/admin/settings/class-wfs-settings-general.php:57
-msgid "Enable Catalog Mode"
-msgstr "Habilitar el modo de catálogo"
-
-#: includes/admin/settings/class-wfs-settings-general.php:58
-msgid "Present your Restaurant Menu without the Add to Cart button."
-msgstr "Presenta tu menú de restaurante sin el botón Agregar al carrito."
-
-#: includes/admin/settings/class-wfs-settings-general.php:65
-msgid "Exclude Categories"
-msgstr "Excluir categorías"
-
-#: includes/admin/settings/class-wfs-settings-general.php:66
-msgid ""
-"This would exclude the categories from the frontend categories menu and "
-"items under those."
-msgstr ""
-"Esto excluiría las categorías del menú de categorías de la interfaz y los "
-"elementos debajo de ellas."
-
-#: includes/admin/settings/class-wfs-settings-general.php:75
-msgid "Enable Special Instructions"
-msgstr "Habilitar instrucciones especiales"
-
-#: includes/admin/settings/class-wfs-settings-general.php:76
-msgid "Allow customers to add notes for each item during order."
-msgstr ""
-"Permita que los clientes agreguen notas para cada artículo durante el pedido."
-
-#: includes/admin/settings/class-wfs-settings-general.php:83
-msgid "Purchase Button Redirect"
-msgstr "Redireccionamiento del botón de compra"
-
-#: includes/admin/settings/class-wfs-settings-general.php:84
-msgid "Redirect page when customer clicks on Purchase from Food Store Cart."
-msgstr ""
-"Redirigir la página cuando el cliente haga clic en Comprar en el carrito de "
-"la tienda de alimentos."
-
-#: includes/admin/settings/class-wfs-settings-general.php:89
-msgid "Cart"
-msgstr "Pedido"
-
-#: includes/admin/settings/class-wfs-settings-general.php:90
-msgid "Checkout"
-msgstr "Finalizar y pagar"
+msgstr "Elija cómo desea que sus clientes seleccionen la Configuración del servicio."
 
 #: includes/admin/settings/class-wfs-settings-styling.php:38
 msgid "Layouts"
@@ -369,195 +505,598 @@ msgstr "Diseños"
 msgid "Customize"
 msgstr "Personalizar"
 
-#: includes/admin/settings/class-wfs-settings-styling.php:87
+#: includes/admin/settings/class-wfs-settings-styling.php:61
 msgid "Styling Settings"
 msgstr "Configuración de estilo"
 
-#: includes/admin/settings/class-wfs-settings-styling.php:93
+#: includes/admin/settings/class-wfs-settings-styling.php:67
 msgid "Primary Color Scheme"
 msgstr "Esquema de colores primarios"
 
-#: includes/admin/settings/class-wfs-settings-styling.php:94
+#: includes/admin/settings/class-wfs-settings-styling.php:68
 msgid "Selected color will be used for Links, Buttons and Active Classes etc."
-msgstr ""
-"El color seleccionado se utilizará para enlaces, botones y clases activas, "
-"etc."
+msgstr "El color seleccionado se utilizará para enlaces, botones y clases activas, etc."
 
-#: includes/admin/settings/class-wfs-settings-styling.php:102
+#: includes/admin/settings/class-wfs-settings-styling.php:76
 msgid "Secondary Color Scheme"
 msgstr "Esquema de color secundario"
 
-#: includes/admin/settings/class-wfs-settings-styling.php:103
+#: includes/admin/settings/class-wfs-settings-styling.php:77
 msgid "This will be mostly used with Button/Link Hovers, Borders etc."
-msgstr ""
-"Esto se utilizará principalmente con botones / enlaces flotantes, bordes, "
-"etc."
+msgstr "Esto se utilizará principalmente con botones / enlaces flotantes, bordes, etc."
 
-#: includes/admin/settings/class-wfs-settings-styling.php:111
+#: includes/admin/settings/class-wfs-settings-styling.php:85
 msgid "Add your own CSS"
 msgstr "Agrega tu propio CSS"
 
-#: includes/admin/settings/class-wfs-settings-styling.php:112
-msgid ""
-"Add your css to override any styling option given by theme or plugin as per "
-"your need."
-msgstr ""
-"Agregue su CSS para anular cualquier opción de estilo dada por tema o "
-"complemento según sus necesidades."
+#: includes/admin/settings/class-wfs-settings-styling.php:86
+msgid "Add your css to override any styling option given by theme or plugin as per your need."
+msgstr "Agregue su CSS para anular cualquier opción de estilo dada por tema o complemento según sus necesidades."
 
-#: includes/admin/settings/class-wfs-settings-styling.php:134
+#: includes/admin/settings/class-wfs-settings-styling.php:88
+msgid "Add your stylesheet here.."
+msgstr "Añade tu hoja de estilos aquí..."
+
+#: includes/admin/settings/class-wfs-settings-styling.php:109
 msgid "Layout Settings"
 msgstr "Opciones de diseño"
 
-#: includes/admin/settings/class-wfs-settings-styling.php:140
+#: includes/admin/settings/class-wfs-settings-styling.php:115
 msgid "Number of Columns"
 msgstr "Número de columnas"
 
-#: includes/admin/settings/class-wfs-settings-styling.php:141
-msgid ""
-"Please select number of columns for Food Items. Suitable for desktop view."
-msgstr ""
-"Seleccione el número de columnas para Alimentos. Adecuado para vista de "
-"escritorio."
+#: includes/admin/settings/class-wfs-settings-styling.php:116
+msgid "Please select number of columns for Food Items. Suitable for desktop view."
+msgstr "Seleccione el número de columnas para Alimentos. Adecuado para vista de escritorio."
 
-#: includes/admin/settings/class-wfs-settings-styling.php:146
+#: includes/admin/settings/class-wfs-settings-styling.php:121
 msgid "One"
 msgstr "Una"
 
-#: includes/admin/settings/class-wfs-settings-styling.php:147
+#: includes/admin/settings/class-wfs-settings-styling.php:122
 msgid "Two"
 msgstr "Dos"
 
-#: includes/admin/settings/class-wfs-settings-styling.php:148
-msgid "Three"
-msgstr "Tres"
-
-#: includes/admin/settings/class-wfs-settings-styling.php:155
+#: includes/admin/settings/class-wfs-settings-styling.php:129
 msgid "Hide Bottom Cart"
 msgstr "Ocultar botón del carrito"
 
-#: includes/admin/settings/class-wfs-settings-styling.php:156
-msgid ""
-"Disable bottom cart on items page. Users can manage items using WooCommerce "
-"mini cart."
-msgstr ""
-"Desactivar el carrito inferior en la página de artículos. Los usuarios "
-"pueden administrar artículos usando el mini carrito de WooCommerce."
+#: includes/admin/settings/class-wfs-settings-styling.php:130
+msgid "Disable bottom cart on items page."
+msgstr "Deshabilitar el carrito inferior en la página de productos."
 
-#: includes/admin/settings/class-wfs-settings-styling.php:168
+#: includes/admin/settings/class-wfs-settings-styling.php:142
 msgid "Usability Tweaks"
 msgstr "Ajustes de usabilidad"
 
-#: includes/admin/settings/class-wfs-settings-styling.php:174
+#: includes/admin/settings/class-wfs-settings-styling.php:148
 msgid "Sticky Categories"
 msgstr "Fijar categorias"
 
-#: includes/admin/settings/class-wfs-settings-styling.php:175
+#: includes/admin/settings/class-wfs-settings-styling.php:149
 msgid "Make the categories area stick to its position while scrolling."
-msgstr ""
-"Haga que el área de categorías se mantenga en su posición mientras se "
-"desplaza."
+msgstr "Haga que el área de categorías se mantenga en su posición mientras se desplaza."
 
-#: includes/admin/settings/class-wfs-settings-styling.php:182
+#: includes/admin/settings/class-wfs-settings-styling.php:156
 msgid "Show Items Count"
 msgstr "Mostrar recuento de artículos"
 
-#: includes/admin/settings/class-wfs-settings-styling.php:183
+#: includes/admin/settings/class-wfs-settings-styling.php:157
 msgid "Displays the number of items available for the category."
 msgstr "Muestra el número de elementos disponibles para la categoría."
 
-#: includes/admin/settings/class-wfs-settings-styling.php:190
+#: includes/admin/settings/class-wfs-settings-styling.php:164
 msgid "Food Item Image"
 msgstr "Imagen de artículo alimenticio"
 
-#: includes/admin/settings/class-wfs-settings-styling.php:191
+#: includes/admin/settings/class-wfs-settings-styling.php:165
 msgid "Please select how would you like to show the item images on frontend."
-msgstr ""
-"Seleccione cómo le gustaría mostrar las imágenes del artículo en la interfaz."
+msgstr "Seleccione cómo le gustaría mostrar las imágenes del artículo en la interfaz."
 
-#: includes/admin/settings/class-wfs-settings-styling.php:196
+#: includes/admin/settings/class-wfs-settings-styling.php:170
 msgid "Medium Image"
 msgstr "Imagen mediana"
 
-#: includes/admin/settings/class-wfs-settings-styling.php:197
+#: includes/admin/settings/class-wfs-settings-styling.php:171
 msgid "Small Image"
 msgstr "Imagen pequeña"
 
-#: includes/admin/settings/class-wfs-settings-styling.php:198
+#: includes/admin/settings/class-wfs-settings-styling.php:172
 msgid "Hide Image Completely"
 msgstr "Ocultar imagen completamente"
 
-#: includes/admin/settings/class-wfs-settings-styling.php:205
+#: includes/admin/settings/class-wfs-settings-styling.php:179
 msgid "Enable Lazy Load"
 msgstr "Habilitar carga diferida"
 
-#: includes/admin/settings/class-wfs-settings-styling.php:206
-msgid ""
-"Item image will be loaded once you scroll to it. Loads your items page "
-"faster."
-msgstr ""
-"La imagen del artículo se cargará una vez que se desplace hasta ella. Carga "
-"su página de artículos más rápido."
+#: includes/admin/settings/class-wfs-settings-styling.php:180
+msgid "Item image will be loaded once you scroll to it. Loads your items page faster."
+msgstr "La imagen del artículo se cargará una vez que se desplace hasta ella. Carga su página de artículos más rápido."
 
-#: includes/admin/settings/class-wfs-settings-styling.php:213
+#: includes/admin/settings/class-wfs-settings-styling.php:187
 msgid "Enable Popup from Title"
 msgstr "Habilitar ventana emergente desde el título"
 
-#: includes/admin/settings/class-wfs-settings-styling.php:214
+#: includes/admin/settings/class-wfs-settings-styling.php:188
 msgid "If enabled popup can be opened by clicking on item title or image."
-msgstr ""
-"Si está habilitado, la ventana emergente se puede abrir haciendo clic en el "
-"título o la imagen del elemento."
+msgstr "Si está habilitado, la ventana emergente se puede abrir haciendo clic en el título o la imagen del elemento."
 
-#: includes/admin/settings/class-wfs-settings-styling.php:221
+#: includes/admin/settings/class-wfs-settings-styling.php:195
 msgid "Show Image in Popup"
 msgstr "Mostrar imagen en ventana emergente"
 
-#: includes/admin/settings/class-wfs-settings-styling.php:222
+#: includes/admin/settings/class-wfs-settings-styling.php:196
 msgid "Display item image/gallery in popup."
 msgstr "Muestra la imagen / galería del elemento en una ventana emergente."
 
-#: includes/admin/settings/class-wfs-settings-advanced.php:71
-msgid "Advanced Settings"
-msgstr "Ajustes avanzados"
+#: includes/admin/settings/class-wfs-settings-styling.php:203
+msgid "Show Confirmation Message Before Cart Empty"
+msgstr "Mostrar mensaje de confirmación antes de vaciar el carrito"
 
-#: includes/admin/settings/class-wfs-settings-advanced.php:77
-msgid "Other Product Types"
-msgstr "Otro tipo de productos"
+#: includes/admin/settings/class-wfs-settings-styling.php:204
+msgid "Display confirmation message in the modal before clearing the cart"
+msgstr "Mostrar un mensaje de confirmación en una ventana antes de vaciar el carrito"
 
-#: includes/admin/settings/class-wfs-settings-advanced.php:78
+#: includes/admin/settings/class-wfs-settings-styling.php:211
+msgid "Cart Empty Confirmation Message"
+msgstr "Mensaje de confirmación para vaciar el carrito"
+
+#: includes/admin/settings/class-wfs-settings-styling.php:213
+msgid "Are you sure to make the cart empty?"
+msgstr "¿Seguro que quieres vaciar el carrito?"
+
+#: includes/admin/settings/class-wfs-settings-styling.php:215
+msgid "Set confirmation message for users when they will make the cart empty."
+msgstr "Establece el mensaje de confirmación que verán los usuarios al vaciar el carrito."
+
+#: includes/admin/settings/class-wfs-settings-styling.php:219
+msgid "Show confirmation message on"
+msgstr "Mostrar mensaje de confirmación en"
+
+#: includes/admin/settings/class-wfs-settings-styling.php:220
+msgid "Select on which device you want to show the confirmation message"
+msgstr "Selecciona en qué dispositivo quieres mostrar el mensaje de confirmación"
+
+#: includes/admin/settings/class-wfs-settings-styling.php:225
+msgid "Mobile"
+msgstr "Móvil"
+
+#: includes/admin/settings/class-wfs-settings-styling.php:226
+msgid "Desktop"
+msgstr "Escritorio"
+
+#: includes/admin/settings/class-wfs-settings-styling.php:227
+msgid "Both"
+msgstr "Ambos"
+
+#: includes/admin/settings/class-wfs-settings-styling.php:234
+msgid "Desktop Cart Style "
+msgstr "Estilo del carrito en escritorio "
+
+#: includes/admin/settings/class-wfs-settings-styling.php:235
+msgid "Select cart style that you want to show on desktop."
+msgstr "Selecciona el estilo de carrito que quieres mostrar en escritorio."
+
+#: includes/admin/settings/class-wfs-settings-styling.php:240
+#: includes/admin/settings/class-wfs-settings-styling.php:254
+msgid "Bottom Cart"
+msgstr "Carrito inferior"
+
+#: includes/admin/settings/class-wfs-settings-styling.php:241
+#: includes/admin/settings/class-wfs-settings-styling.php:255
+msgid "Mini Cart"
+msgstr "Minicarrito"
+
+#: includes/admin/settings/class-wfs-settings-styling.php:248
+msgid "Mobile Cart Style "
+msgstr "Estilo del carrito en móvil "
+
+#: includes/admin/settings/class-wfs-settings-styling.php:249
+msgid "Select cart style that you want to show on mobile devices."
+msgstr "Selecciona el estilo de carrito que quieres mostrar en dispositivos móviles."
+
+#: includes/admin/settings/extensions/class-wfs-settings-delivery-zones-fees.php:35
+msgid "Enable Delivery Zones Fees"
+msgstr "Habilitar tarifas por zonas de entrega"
+
+#: includes/admin/settings/extensions/class-wfs-settings-delivery-zones-fees.php:47
+msgid "Zip Based"
+msgstr "Por código postal"
+
+#: includes/admin/settings/extensions/class-wfs-settings-delivery-zones-fees.php:48
+#: includes/admin/settings/extensions/class-wfs-settings-delivery-zones-fees.php:243
+msgid "Location Based"
+msgstr "Por ubicación"
+
+#: includes/admin/settings/extensions/class-wfs-settings-delivery-zones-fees.php:119
+msgid "ZIP Based Delivery Method"
+msgstr "Método de entrega por código postal"
+
+#: includes/admin/settings/extensions/class-wfs-settings-delivery-zones-fees.php:121
+msgid "Add delivery fee, ZIP / Postal Codes, Minimum order amount for which the fee would be calculated."
+msgstr "Añade la tarifa de entrega, los códigos postales y el importe mínimo del pedido con los que se calculará la tarifa."
+
+#: includes/admin/settings/extensions/class-wfs-settings-delivery-zones-fees.php:126
+msgid "Store Open / Close Settings"
+msgstr "Ajustes de apertura/cierre de la tienda"
+
+#: includes/admin/settings/extensions/class-wfs-settings-delivery-zones-fees.php:127
+msgid "Enable Store Timing."
+msgstr "Habilitar horario de la tienda."
+
+#: includes/admin/settings/extensions/class-wfs-settings-delivery-zones-fees.php:151
+msgid "Location Based Settings"
+msgstr "Ajustes por ubicación"
+
+#: includes/admin/settings/extensions/class-wfs-settings-delivery-zones-fees.php:153
+msgid "Set location based settings"
+msgstr "Configura los ajustes por ubicación"
+
+#: includes/admin/settings/extensions/class-wfs-settings-delivery-zones-fees.php:158
+msgid "Google Map API Key"
+msgstr "Clave API de Google Maps"
+
+#: includes/admin/settings/extensions/class-wfs-settings-delivery-zones-fees.php:160
+msgid "Enter google map api key. You can get your google map api from <a href=\"https://developers.google.com/maps/documentation/javascript/get-api-key\" target=\"_blank\">here</a>"
+msgstr "Introduce la clave API de Google Maps. Puedes obtener tu clave API de Google Maps <a href=\"https://developers.google.com/maps/documentation/javascript/get-api-key\" target=\"_blank\">aquí</a>"
+
+#: includes/admin/settings/extensions/class-wfs-settings-delivery-zones-fees.php:165
+msgid "Store Location"
+msgstr "Ubicación de la tienda"
+
+#: includes/admin/settings/extensions/class-wfs-settings-delivery-zones-fees.php:166
+msgid "Store location settings."
+msgstr "Ajustes de ubicación de la tienda."
+
+#: includes/admin/settings/extensions/class-wfs-settings-delivery-zones-fees.php:172
+msgid "Distance Unit"
+msgstr "Unidad de distancia"
+
+#: includes/admin/settings/extensions/class-wfs-settings-delivery-zones-fees.php:175
+msgid "Select distance unit what you want to use for distance units."
+msgstr "Selecciona la unidad que quieres usar para las distancias."
+
+#: includes/admin/settings/extensions/class-wfs-settings-delivery-zones-fees.php:181
+msgid "Delivery Settings"
+msgstr "Ajustes de entrega"
+
+#: includes/admin/settings/extensions/class-wfs-settings-delivery-zones-fees.php:182
+msgid "Delivery fee settings."
+msgstr "Ajustes de la tarifa de entrega."
+
+#: includes/admin/settings/extensions/class-wfs-settings-delivery-zones-fees.php:203
+#: includes/admin/settings/extensions/class-wfs-settings-whatsapp-cart.php:206
+msgid "General Settings"
+msgstr "Ajustes generales"
+
+#: includes/admin/settings/extensions/class-wfs-settings-delivery-zones-fees.php:215
+msgid "Placeholder Text"
+msgstr "Texto de marcador de posición"
+
+#: includes/admin/settings/extensions/class-wfs-settings-delivery-zones-fees.php:218
 msgid ""
-"Keep other product options like <i>Grouped</i>, <i>External</i>, <i>"
-"Virtual</i> etc."
+"Enter the placeholder text that would appear for the input field of zip/postal code.\n"
+"              "
 msgstr ""
-"Mantenga otras opciones de productos como <i>Grouped</i>, <i>External</i>, "
-"<i>Virtual</i> etc."
+"Introduce el texto de marcador de posición que aparecerá en el campo del código postal.\n"
+"              "
 
-#: includes/admin/settings/class-wfs-settings-advanced.php:85
-msgid "Purge Settings !!"
-msgstr "Configuración de purga !!"
+#: includes/admin/settings/extensions/class-wfs-settings-delivery-zones-fees.php:224
+msgid "Error Message"
+msgstr "Mensaje de error"
 
-#: includes/admin/settings/class-wfs-settings-advanced.php:86
-msgid "Remove Food Store data when plugin is deactivated."
-msgstr ""
-"Elimina los datos de la tienda de alimentos cuando el complemento está "
-"desactivado."
+#: includes/admin/settings/extensions/class-wfs-settings-delivery-zones-fees.php:226
+msgid "Error message to be shown when no zip/location has been entere by user"
+msgstr "Mensaje de error que se mostrará cuando el usuario no haya introducido un código postal o una ubicación"
 
-#: includes/admin/class-wfs-admin-assets.php:74
-msgid "FoodStore"
-msgstr "Tienda de comidas"
+#: includes/admin/settings/extensions/class-wfs-settings-delivery-zones-fees.php:231
+msgid "Unavailable Error Message"
+msgstr "Mensaje de error de no disponibilidad"
 
-#: includes/admin/class-wfs-admin-settings.php:74
-msgid "Your settings have been saved."
-msgstr "Su configuración ha sido guardada."
+#: includes/admin/settings/extensions/class-wfs-settings-delivery-zones-fees.php:233
+msgid "Error Message For Unavailable ZIP / Postal Code / Distance"
+msgstr "Mensaje de error para código postal o distancia no disponible"
 
-#: includes/admin/class-wfs-admin-settings.php:513
-msgid "Select a page&hellip;"
-msgstr "Seleccione una página&hellip;"
+#: includes/admin/settings/extensions/class-wfs-settings-delivery-zones-fees.php:238
+msgid "Set Delivery Fee Method"
+msgstr "Establecer método de tarifa de entrega"
 
-#: includes/admin/class-wfs-admin.php:82
-msgid "Service Time"
-msgstr "Tiempo de servicio"
+#: includes/admin/settings/extensions/class-wfs-settings-delivery-zones-fees.php:242
+msgid "ZIP Based"
+msgstr "Por código postal"
+
+#: includes/admin/settings/extensions/class-wfs-settings-delivery-zones-fees.php:246
+msgid "Choose how you want to add fee on the service."
+msgstr "Elige cómo quieres añadir la tarifa al servicio."
+
+#: includes/admin/settings/extensions/class-wfs-settings-delivery-zones-fees.php:250
+msgid "Autocomplete Address On Checkout Page"
+msgstr "Autocompletar la dirección en la página de pago"
+
+#: includes/admin/settings/extensions/class-wfs-settings-delivery-zones-fees.php:253
+msgid "This option will make autocomplete address on checkout page based on user delivery location."
+msgstr "Esta opción autocompletará la dirección en la página de pago según la ubicación de entrega del usuario."
+
+#: includes/admin/settings/extensions/class-wfs-settings-delivery-zones-fees.php:257
+msgid "Apply Autocomplete Address "
+msgstr "Aplicar autocompletado de dirección "
+
+#: includes/admin/settings/extensions/class-wfs-settings-delivery-zones-fees.php:261
+msgid "On billing address"
+msgstr "En la dirección de facturación"
+
+#: includes/admin/settings/extensions/class-wfs-settings-delivery-zones-fees.php:262
+msgid "On shipping address"
+msgstr "En la dirección de envío"
+
+#: includes/admin/settings/extensions/class-wfs-settings-delivery-zones-fees.php:263
+msgid "Both billing and shipping address"
+msgstr "En la dirección de facturación y en la de envío"
+
+#: includes/admin/settings/extensions/class-wfs-settings-delivery-zones-fees.php:266
+msgid "Choose on which address the autocomplete will be applied."
+msgstr "Elige en qué dirección se aplicará el autocompletado."
+
+#: includes/admin/settings/extensions/class-wfs-settings-extension-helper.php:46
+msgid "Available in Pro"
+msgstr "Disponible en Pro"
+
+#: includes/admin/settings/extensions/class-wfs-settings-tips.php:38
+msgid "Enable Tips"
+msgstr "Habilitar propinas"
+
+#: includes/admin/settings/extensions/class-wfs-settings-tips.php:101
+msgid "Tips Settings"
+msgstr "Ajustes de propinas"
+
+#: includes/admin/settings/extensions/class-wfs-settings-tips.php:112
+msgid "Display Location"
+msgstr "Ubicación de visualización"
+
+#: includes/admin/settings/extensions/class-wfs-settings-tips.php:113
+msgid "Choose where you would want to display Tips option."
+msgstr "Elige dónde quieres mostrar la opción de propinas."
+
+#: includes/admin/settings/extensions/class-wfs-settings-tips.php:118
+msgid "On Cart Page"
+msgstr "En la página del carrito"
+
+#: includes/admin/settings/extensions/class-wfs-settings-tips.php:119
+msgid "On Checkout Page"
+msgstr "En la página de pago"
+
+#: includes/admin/settings/extensions/class-wfs-settings-tips.php:120
+msgid "On Both Pages"
+msgstr "En ambas páginas"
+
+#: includes/admin/settings/extensions/class-wfs-settings-tips.php:125
+msgid "Tips Form Heading"
+msgstr "Encabezado del formulario de propinas"
+
+#: includes/admin/settings/extensions/class-wfs-settings-tips.php:130
+msgid "Tips Button Text"
+msgstr "Texto del botón de propinas"
+
+#: includes/admin/settings/extensions/class-wfs-settings-tips.php:136
+msgid "Allow Remove Tips Option"
+msgstr "Permitir la opción de quitar la propina"
+
+#: includes/admin/settings/extensions/class-wfs-settings-tips.php:142
+msgid "Remove Tips Text"
+msgstr "Texto para quitar la propina"
+
+#: includes/admin/settings/extensions/class-wfs-settings-tips.php:144
+#: includes/admin/views/html-product-new-addon-category.php:24
+msgid "Remove"
+msgstr "Quitar"
+
+#: includes/admin/settings/extensions/class-wfs-settings-tips.php:148
+msgid "Tips Fee Title"
+msgstr "Título del cargo por propina"
+
+#: includes/admin/settings/extensions/class-wfs-settings-tips.php:154
+msgid "Is Taxable?"
+msgstr "¿Sujeto a impuestos?"
+
+#: includes/admin/settings/extensions/class-wfs-settings-whatsapp-cart.php:22
+msgid "WhatsApp Cart"
+msgstr "Carrito de WhatsApp"
+
+#: includes/admin/settings/extensions/class-wfs-settings-whatsapp-cart.php:35
+msgid "Enable Whatsapp Cart"
+msgstr "Habilitar carrito de WhatsApp"
+
+#: includes/admin/settings/extensions/class-wfs-settings-whatsapp-cart.php:116
+msgid "Enable Whatsapp button on Order Receipt Page"
+msgstr "Habilitar el botón de WhatsApp en la página de confirmación del pedido"
+
+#: includes/admin/settings/extensions/class-wfs-settings-whatsapp-cart.php:127
+#: includes/admin/settings/extensions/class-wfs-settings-whatsapp-cart.php:217
+msgid "Whatsapp Number"
+msgstr "Número de WhatsApp"
+
+#: includes/admin/settings/extensions/class-wfs-settings-whatsapp-cart.php:129
+#: includes/admin/settings/extensions/class-wfs-settings-whatsapp-cart.php:219
+msgid "Enter your WhatsApp business number to receive orders."
+msgstr "Introduce tu número de WhatsApp Business para recibir pedidos."
+
+#: includes/admin/settings/extensions/class-wfs-settings-whatsapp-cart.php:134
+#: includes/admin/settings/extensions/class-wfs-settings-whatsapp-cart.php:224
+msgid "WhatsApp Text Prefix"
+msgstr "Prefijo del texto de WhatsApp"
+
+#: includes/admin/settings/extensions/class-wfs-settings-whatsapp-cart.php:138
+msgid "Hello, here are my order details,"
+msgstr "Hola, estos son los detalles de mi pedido:"
+
+#: includes/admin/settings/extensions/class-wfs-settings-whatsapp-cart.php:142
+#: includes/admin/settings/extensions/class-wfs-settings-whatsapp-cart.php:232
+msgid "WhatsApp Cart Elements"
+msgstr "Elementos del carrito de WhatsApp"
+
+#: includes/admin/settings/extensions/class-wfs-settings-whatsapp-cart.php:145
+#: includes/admin/settings/extensions/class-wfs-settings-whatsapp-cart.php:235
+msgid "Select elements that you want to include in WhatsApp text."
+msgstr "Selecciona los elementos que quieres incluir en el texto de WhatsApp."
+
+#: includes/admin/settings/extensions/class-wfs-settings-whatsapp-cart.php:147
+msgid "Order ID"
+msgstr "ID del pedido"
+
+#: includes/admin/settings/extensions/class-wfs-settings-whatsapp-cart.php:148
+#: includes/admin/settings/extensions/class-wfs-settings-whatsapp-cart.php:237
+msgid "Quantity"
+msgstr "Cantidad"
+
+#: includes/admin/settings/extensions/class-wfs-settings-whatsapp-cart.php:149
+#: includes/admin/settings/extensions/class-wfs-settings-whatsapp-cart.php:238
+msgid "Item Name"
+msgstr "Nombre del producto"
+
+#: includes/admin/settings/extensions/class-wfs-settings-whatsapp-cart.php:150
+#: includes/admin/settings/extensions/class-wfs-settings-whatsapp-cart.php:239
+msgid "Item Addons"
+msgstr "Complementos del producto"
+
+#: includes/admin/settings/extensions/class-wfs-settings-whatsapp-cart.php:151
+#: includes/admin/settings/extensions/class-wfs-settings-whatsapp-cart.php:240
+msgid "Item Note"
+msgstr "Nota del producto"
+
+#: includes/admin/settings/extensions/class-wfs-settings-whatsapp-cart.php:152
+#: includes/admin/settings/extensions/class-wfs-settings-whatsapp-cart.php:241
+msgid "Item Total"
+msgstr "Total del producto"
+
+#: includes/admin/settings/extensions/class-wfs-settings-whatsapp-cart.php:153
+#: includes/admin/settings/extensions/class-wfs-settings-whatsapp-cart.php:242
+msgid "Service Details"
+msgstr "Detalles del servicio"
+
+#: includes/admin/settings/extensions/class-wfs-settings-whatsapp-cart.php:154
+#: includes/admin/settings/extensions/class-wfs-settings-whatsapp-cart.php:243
+msgid "Cart Total"
+msgstr "Total del carrito"
+
+#: includes/admin/settings/extensions/class-wfs-settings-whatsapp-cart.php:155
+msgid "Customer Details"
+msgstr "Datos del cliente"
+
+#: includes/admin/settings/extensions/class-wfs-settings-whatsapp-cart.php:156
+msgid "Order Date"
+msgstr "Fecha del pedido"
+
+#: includes/admin/settings/extensions/class-wfs-settings-whatsapp-cart.php:162
+#: includes/admin/settings/extensions/class-wfs-settings-whatsapp-cart.php:249
+msgid "WhatsApp Text Suffix"
+msgstr "Sufijo del texto de WhatsApp"
+
+#: includes/admin/settings/extensions/class-wfs-settings-whatsapp-cart.php:166
+#: includes/admin/settings/extensions/class-wfs-settings-whatsapp-cart.php:253
+msgid "Thank You!"
+msgstr "¡Gracias!"
+
+#: includes/admin/settings/extensions/class-wfs-settings-whatsapp-cart.php:170
+#: includes/admin/settings/extensions/class-wfs-settings-whatsapp-cart.php:257
+msgid "Button Text"
+msgstr "Texto del botón"
+
+#: includes/admin/settings/extensions/class-wfs-settings-whatsapp-cart.php:173
+msgid "Send Order Details"
+msgstr "Enviar detalles del pedido"
+
+#: includes/admin/settings/extensions/class-wfs-settings-whatsapp-cart.php:177
+msgid "Custom Title"
+msgstr "Título personalizado"
+
+#: includes/admin/settings/extensions/class-wfs-settings-whatsapp-cart.php:180
+msgid "Thanks and You're Awesome!"
+msgstr "¡Gracias, eres genial!"
+
+#: includes/admin/settings/extensions/class-wfs-settings-whatsapp-cart.php:184
+msgid "Custom Subtitle"
+msgstr "Subtítulo personalizado"
+
+#: includes/admin/settings/extensions/class-wfs-settings-whatsapp-cart.php:187
+msgid "For faster response, send your order details by clicking below button."
+msgstr "Para una respuesta más rápida, envía los detalles de tu pedido con el botón de abajo."
+
+#: includes/admin/settings/extensions/class-wfs-settings-whatsapp-cart.php:228
+msgid "Hi, I would like to buy the following products."
+msgstr "Hola, me gustaría comprar los siguientes productos."
+
+#: includes/admin/settings/extensions/class-wfs-settings-whatsapp-cart.php:260
+msgid "Order on WhatsApp"
+msgstr "Pedir por WhatsApp"
+
+#: includes/admin/settings/extensions/class-wfs-settings-whatsapp-cart.php:264
+msgid "Disable Checkout Button"
+msgstr "Deshabilitar el botón de pago"
+
+#: includes/admin/settings/extensions/class-wfs-settings-whatsapp-cart.php:266
+msgid "This will disable the Proceed to Checkout button."
+msgstr "Se deshabilitará el botón «Finalizar compra»."
+
+#: includes/admin/settings/extensions/class-wfs-settings-whatsapp-cart.php:272
+msgid "Empty Cart?"
+msgstr "¿Vaciar el carrito?"
+
+#: includes/admin/settings/extensions/class-wfs-settings-whatsapp-cart.php:274
+msgid "Cart will be cleared once user clicks on WhatsApp button."
+msgstr "El carrito se vaciará cuando el usuario haga clic en el botón de WhatsApp."
+
+#: includes/admin/views/html-admin-settings.php:46
+msgid "Save changes"
+msgstr "Guardar cambios"
+
+#: includes/admin/views/html-admin-tools-settings.php:21
+msgid "Export Settings"
+msgstr "Exportar ajustes"
+
+#: includes/admin/views/html-admin-tools-settings.php:24
+msgid "Export the Food Store settings for this site as a .json file. This allows you to easily import the configuration into another site."
+msgstr "Exporta los ajustes de Food Store de este sitio como un archivo .json. Así podrás importar fácilmente la configuración en otro sitio."
+
+#: includes/admin/views/html-admin-tools-settings.php:28
+msgid "Export"
+msgstr "Exportar"
+
+#: includes/admin/views/html-admin-tools-settings.php:36
+msgid "Import Settings"
+msgstr "Importar ajustes"
+
+#: includes/admin/views/html-admin-tools-settings.php:39
+msgid "Import all Food Store settings from a .json file. This file can be obtained by exporting the settings on another site using the form above."
+msgstr "Importa todos los ajustes de Food Store desde un archivo .json. Puedes obtener este archivo exportando los ajustes de otro sitio con el formulario anterior."
+
+#: includes/admin/views/html-admin-tools-settings.php:46
+msgid "Import"
+msgstr "Importar"
+
+#: includes/admin/views/html-parent-child-addon.php:27
+#: includes/admin/views/html-product-updated-addon-category.php:19
+msgid "Enable"
+msgstr "Habilitar"
+
+#: includes/admin/views/html-parent-child-addon.php:30
+#: includes/admin/views/html-product-updated-addon-category.php:22
+msgid "Addon Name"
+msgstr "Nombre del complemento"
+
+#: includes/admin/views/html-parent-child-addon.php:33
+#: includes/admin/views/html-product-updated-addon-category.php:25
+#: includes/class-wfs-metaboxes.php:82
+msgid "Price"
+msgstr "Precio"
+
+#: includes/admin/views/html-product-data-addon-options.php:20
+msgid "Create New Addon"
+msgstr "Crear nuevo complemento"
+
+#: includes/admin/views/html-product-data-addon-options.php:34
+#: includes/admin/views/html-product-new-addon-category.php:92
+msgid "Add New"
+msgstr "Añadir nuevo"
 
 #: includes/admin/views/html-product-data-food-options.php:17
 msgid "Variation Pricing Label"
@@ -565,8 +1104,7 @@ msgstr "Etiqueta de precio de variación"
 
 #: includes/admin/views/html-product-data-food-options.php:20
 msgid "Customized text to display on price selection label."
-msgstr ""
-"Texto personalizado para mostrar en la etiqueta de selección de precios."
+msgstr "Texto personalizado para mostrar en la etiqueta de selección de precios."
 
 #: includes/admin/views/html-product-data-food-options.php:26
 msgid "Food Type"
@@ -588,57 +1126,295 @@ msgstr "No vegetariano"
 msgid "Disable Instructions"
 msgstr "Desactivar instrucciones"
 
-#: includes/admin/views/html-admin-settings.php:46
-msgid "Save changes"
-msgstr "Guardar cambios"
+#: includes/admin/views/html-product-data-food-options.php:41
+msgid "Hide special instructions textarea for this item."
+msgstr "Ocultar el campo de instrucciones especiales para este producto."
 
-#: includes/class-wfs-frontend.php:206
-msgid "Special Note"
-msgstr "Nota especial"
+#: includes/admin/views/html-product-data-food-options.php:50
+msgid "Allowed Service Type"
+msgstr "Tipo de servicio permitido"
 
-#: includes/class-wfs-frontend.php:283
-msgid "Choose Price Option"
-msgstr "Elija la opción de precio"
+#: includes/admin/views/html-product-data-food-options.php:52
+msgid "Both Pickup and Delivery"
+msgstr "Recogida y entrega"
 
-#: includes/wfs-core-functions.php:98
-msgid "Add"
-msgstr "Añadir"
+#: includes/admin/views/html-product-data-food-options.php:57
+msgid "Select the service type by which the product is available."
+msgstr "Selecciona el tipo de servicio con el que está disponible el producto."
 
-#: includes/wfs-core-functions.php:108
-msgid "Add To Cart"
-msgstr "Añadir al carrito"
+#: includes/admin/views/html-product-new-addon-category.php:20
+msgid "Drag Drop to reorder the addon categories."
+msgstr "Arrastra y suelta para reordenar las categorías de complementos."
 
-#: includes/wfs-core-functions.php:118
-msgid "Update Cart"
-msgstr "Actualizar carrito"
+#: includes/admin/views/html-product-new-addon-category.php:35
+msgid "Addon Category:"
+msgstr "Categoría de complementos:"
 
-#: includes/wfs-core-functions.php:128
-msgid "Please wait"
-msgstr "Porfavor espere"
+#: includes/admin/views/html-product-new-addon-category.php:38
+msgid "Type:"
+msgstr "Tipo:"
 
-#: includes/wfs-core-functions.php:138
-msgid "Clear all"
-msgstr "Limpiar todo"
+#: includes/admin/views/html-product-new-addon-category.php:44
+msgid "Addon Category Name"
+msgstr "Nombre de la categoría de complementos"
 
-#: includes/wfs-core-functions.php:147
-msgid "Your cart is empty"
-msgstr "Tu carrito está vacío"
+#: includes/admin/views/html-product-new-addon-category.php:62
+msgid "Addon Items:"
+msgstr "Complementos:"
 
-#: includes/wfs-core-functions.php:175
-msgid ""
-"<span class=\"wfs-service-type\">%1s</span> at <span class=\"wfs-service-"
-"time\">%2s</span> <a class=\"wfs-change-service\" href=\"%3s\">Change?</a>"
-msgstr ""
-"<span class=\"wfs-service-type\">%1s</span> at <span class=\"wfs-service-"
-"time\">%2s</span> <a class=\"wfs-change-service\" href=\"%3s\">Cambiar?</a>"
+#. translators: %s: get_woocommerce_currency_symbol() get price symbol
+#: includes/admin/views/html-product-new-addon-category.php:67
+#, php-format
+msgid "Price (%s)"
+msgstr "Precio (%s)"
 
-#: includes/class-wfs-install.php:73
+#: includes/admin/views/html-product-new-addon-category.php:75
+msgid "Addon Item Name"
+msgstr "Nombre del complemento"
+
+#: includes/admin/views/html-product-new-addon.php:110
+msgid "Please select a addon first!"
+msgstr "¡Selecciona primero un complemento!"
+
+#: includes/class-food-store.php:264
+msgid "Settings"
+msgstr "Conifguraciones"
+
+#: includes/class-food-store.php:264
 msgid "View FoodStore settings"
 msgstr "Ver configuración de la tienda"
 
-#: includes/class-wfs-install.php:73
-msgid "Settings"
-msgstr "Conifguraciones"
+#: includes/class-food-store.php:282
+msgid "Support"
+msgstr "Soporte"
+
+#: includes/class-food-store.php:283
+msgid "Knowledge Base"
+msgstr "Base de conocimientos"
+
+#: includes/class-food-store.php:284
+msgid "Rate Our Plugin ★★★★★"
+msgstr "Valora nuestro plugin ★★★★★"
+
+#: includes/class-food-store.php:284
+msgid "Rate Plugin"
+msgstr "Valorar plugin"
+
+#: includes/class-food-store.php:285
+msgid "Buy Us a Coffee ☕"
+msgstr "Invítanos a un café ☕"
+
+#: includes/class-food-store.php:285
+msgid "Donation"
+msgstr "Donación"
+
+#. translators: %s WC download URL link.
+#: includes/class-food-store.php:317
+#, php-format
+msgid "Food Store requires %s to be installed &amp; active!"
+msgstr "¡Food Store necesita que %s esté instalado y activo!"
+
+#: includes/class-wfs-ajax.php:156
+msgid "Your session has expired. Please try again."
+msgstr "Tu sesión ha caducado. Inténtalo de nuevo."
+
+#. translators: %s: $product_name could not be added. Item is out of stock.
+#: includes/class-wfs-ajax.php:360
+#, php-format
+msgid "%s could not be added. Item is out of stock."
+msgstr "No se ha podido añadir %s. El producto está agotado."
+
+#. translators: %s: $product_name could not be added. Item variation is out of stock.
+#: includes/class-wfs-ajax.php:399
+#, php-format
+msgid "%s could not be added. Item variation is out of stock."
+msgstr "No se ha podido añadir %s. La variación del producto está agotada."
+
+#. translators: %s: $product_name added to cart
+#: includes/class-wfs-ajax.php:412
+#, php-format
+msgid "%s added to cart"
+msgstr "%s añadido al carrito"
+
+#. translators: %s: $product_name could not be updated. Item is low in stock.
+#: includes/class-wfs-ajax.php:492
+#, php-format
+msgid "%s could not be updated. Item is low in stock."
+msgstr "No se ha podido actualizar %s. Quedan pocas existencias del producto."
+
+#. translators: %s: $product_name could not be updated. Item variation is low in stock.
+#: includes/class-wfs-ajax.php:523
+#, php-format
+msgid "%s could not be updated. Item variation is low in stock."
+msgstr "No se ha podido actualizar %s. Quedan pocas existencias de la variación."
+
+#. translators: %s: $product_name updated in cart
+#: includes/class-wfs-ajax.php:576
+#, php-format
+msgid "%s updated in cart."
+msgstr "%s se ha actualizado en el carrito."
+
+#. translators: %s: $product_name removed from cart
+#: includes/class-wfs-ajax.php:632
+#, php-format
+msgid "%s has been removed from cart"
+msgstr "%s ha sido eliminado del carrito"
+
+#: includes/class-wfs-ajax.php:691
+msgid "The selected service is not available. Please choose another service."
+msgstr "El servicio seleccionado no está disponible. Elige otro servicio."
+
+#: includes/class-wfs-ajax.php:703
+msgid "Please select a service time."
+msgstr "Selecciona una hora de servicio."
+
+#: includes/class-wfs-frontend-scripts.php:346
+msgid "Item added to cart"
+msgstr "Producto añadido al carrito"
+
+#: includes/class-wfs-frontend-scripts.php:347
+msgid "Cart has been cleared"
+msgstr "Se ha vaciado el carrito"
+
+#: includes/class-wfs-frontend-scripts.php:350
+#: templates/services/service-modal.php:32
+msgid "Update"
+msgstr "Actualizar"
+
+#: includes/class-wfs-frontend-scripts.php:351
+msgid "Wait.."
+msgstr "Espera..."
+
+#: includes/class-wfs-frontend-scripts.php:353
+msgid "Please enter a valid number"
+msgstr "Introduce un número válido"
+
+#: includes/class-wfs-frontend.php:308
+msgid "Choose Price Option"
+msgstr "Elija la opción de precio"
+
+#: includes/class-wfs-install.php:88
+msgctxt "Page slug"
+msgid "Order Online"
+msgstr "pedir-en-linea"
+
+#: includes/class-wfs-install.php:89
+msgctxt "Page title"
+msgid "Order Online"
+msgstr "Pedir en línea"
+
+#: includes/class-wfs-metaboxes.php:53
+msgid "Selection Choice"
+msgstr "Elección"
+
+#: includes/class-wfs-metaboxes.php:58 includes/wfs-core-functions.php:1195
+msgid "Single"
+msgstr "único"
+
+#: includes/class-wfs-metaboxes.php:59 includes/wfs-core-functions.php:1196
+msgid "Multiple"
+msgstr "Múltiple"
+
+#: includes/class-wfs-metaboxes.php:61
+msgid "Please choose how you want this addon to be associated with the food item."
+msgstr "Elija cómo desea que este complemento se asocie con el plato."
+
+#: includes/class-wfs-metaboxes.php:86
+msgid "Add a Price for this addon item."
+msgstr "Agregue un precio para este artículo adicional."
+
+#: includes/class-wfs-metaboxes.php:120
+msgid "Food Options"
+msgstr "Opciones de comida"
+
+#: includes/class-wfs-metaboxes.php:128 includes/class-wfs-taxonomies.php:45
+msgid "Addons"
+msgstr "Complementos"
+
+#: includes/class-wfs-order.php:58
+msgid "Order Status"
+msgstr "Estado del pedido"
+
+#: includes/class-wfs-order.php:99
+msgid "Order status"
+msgstr "Estado del pedido"
+
+#. translators: %1$s: customer first name, %2$s: customer last name, %3$s: order ID, %4$s: order status
+#: includes/class-wfs-order.php:278
+#, php-format
+msgid "Hello %1$s %2$s, your order #%3$s in our store is now %4$s."
+msgstr "Hola, %1$s %2$s: tu pedido n.º %3$s en nuestra tienda ahora está en estado «%4$s»."
+
+#: includes/class-wfs-order.php:284 includes/class-wfs-order.php:287
+msgid "Your Order has been updated"
+msgstr "Tu pedido se ha actualizado"
+
+#. translators: %1$s: $page_permalink foodstore page url.
+#. translators: %2$s: $page_title foodstore page title.
+#: includes/class-wfs-order.php:371
+#, php-format
+msgid "Please select service type for your order from <a href=\"%1$s\">%2$s</a> page."
+msgstr "Selecciona el tipo de servicio de tu pedido en la página <a href=\"%1$s\">%2$s</a>."
+
+#: includes/class-wfs-order.php:374
+msgid "Please select service type for your order."
+msgstr "Selecciona el tipo de servicio de tu pedido."
+
+#. translators: %1$s: $page_permalink foodstore page url.
+#. translators: %2$s: $page_title foodstore page title.
+#: includes/class-wfs-order.php:383
+#, php-format
+msgid "Please choose a time for your order from <a href=\"%1$s\">%2$s</a> page"
+msgstr "Elige una hora para tu pedido en la página <a href=\"%1$s\">%2$s</a>"
+
+#: includes/class-wfs-order.php:386
+msgid "Please choose a time for your order."
+msgstr "Elige una hora para tu pedido."
+
+#: includes/class-wfs-services.php:178 includes/class-wfs-services.php:193
+#: includes/class-wfs-services.php:207 includes/class-wfs-services.php:701
+msgid "Service Type"
+msgstr "Tipo de servicio"
+
+#: includes/class-wfs-services.php:234 includes/class-wfs-services.php:252
+#: includes/class-wfs-services.php:275
+msgid "Date"
+msgstr "Fecha"
+
+#: includes/class-wfs-services.php:261 includes/class-wfs-services.php:285
+msgid "Time"
+msgstr "Tiempo"
+
+#: includes/class-wfs-services.php:471
+msgid "The selected service date or time is no longer available. Please choose another time for your order."
+msgstr "La fecha u hora de servicio seleccionada ya no está disponible. Elige otra hora para tu pedido."
+
+#: includes/class-wfs-services.php:539
+msgid "Please choose a date for your Order."
+msgstr "Elige una fecha para tu pedido."
+
+#: includes/class-wfs-services.php:542
+msgid "Please choose a time for your Order."
+msgstr "Elige una hora para tu pedido."
+
+#: includes/class-wfs-services.php:601 includes/class-wfs-services.php:635
+#: includes/class-wfs-services.php:645 includes/class-wfs-services.php:681
+msgid "Service Type:"
+msgstr "Tipo de servicio:"
+
+#: includes/class-wfs-services.php:605 includes/class-wfs-services.php:636
+#: includes/class-wfs-services.php:649 includes/class-wfs-services.php:682
+msgid "Date:"
+msgstr "Fecha:"
+
+#: includes/class-wfs-services.php:609 includes/class-wfs-services.php:637
+#: includes/class-wfs-services.php:653 includes/class-wfs-services.php:683
+msgid "Time:"
+msgstr "Hora:"
+
+#: includes/class-wfs-services.php:702
+msgid "Service Time"
+msgstr "Tiempo de servicio"
 
 #: includes/class-wfs-taxonomies.php:43
 msgctxt "Taxonomy General Name"
@@ -649,10 +1425,6 @@ msgstr "Complement"
 msgctxt "Taxonomy Singular Name"
 msgid "Addon"
 msgstr "Añadir"
-
-#: includes/class-wfs-taxonomies.php:45
-msgid "Addons"
-msgstr "Complementos"
 
 #: includes/class-wfs-taxonomies.php:46
 msgid "All Addons"
@@ -722,45 +1494,155 @@ msgstr "Lista de complementos"
 msgid "Addons list navigation"
 msgstr "Navegación de la lista de complementos"
 
-#: templates/content-listing-details.php:38
-#: templates/single-product/add-cart-button.php:25
-msgid "Wait..."
-msgstr "Espere..."
+#: includes/wfs-core-functions.php:160
+msgid "Add To Cart"
+msgstr "Añadir al carrito"
 
-#: templates/content-search.php:22
-msgid "Search dishes.."
-msgstr "Buscar platos .."
+#: includes/wfs-core-functions.php:170
+msgid "Update Cart"
+msgstr "Actualizar carrito"
 
-#: templates/cart/cart-contents.php:69
+#: includes/wfs-core-functions.php:180
+msgid "Please wait"
+msgstr "Porfavor espere"
+
+#: includes/wfs-core-functions.php:190
+msgid "Clear all"
+msgstr "Limpiar todo"
+
+#: includes/wfs-core-functions.php:199
+msgid "Your cart is empty."
+msgstr "Tu carrito está vacío."
+
+#. translators: %1$s: get service label
+#. translators: %2$s: get service time
+#. translators: %3$s: javascript void URL
+#: includes/wfs-core-functions.php:257
+#, php-format
+msgid "<span class=\"wfs-service-type\">%1$s</span> at <span class=\"wfs-service-time\">%2$s</span> <a class=\"wfs-change-service\" href=\"%3$s\">Change?</a>"
+msgstr "<span class=\"wfs-service-type\">%1$s</span> a las <span class=\"wfs-service-time\">%2$s</span> <a class=\"wfs-change-service\" href=\"%3$s\">¿Cambiar?</a>"
+
+#: includes/wfs-core-functions.php:970
+msgid "Please select service type and time"
+msgstr "Selecciona el tipo y la hora de servicio"
+
+#: includes/wfs-core-functions.php:1005
+msgid "Your cart is empty!"
+msgstr "¡Tu carrito está vacío!"
+
+#: includes/wfs-core-functions.php:1266
+msgid "When would you like your order?"
+msgstr "¿Cuándo quieres tu pedido?"
+
+#: includes/wfs-order-functions.php:21
+msgid "Pending"
+msgstr "Pendiente"
+
+#: includes/wfs-order-functions.php:22
+msgid "Accepted"
+msgstr "Aceptado"
+
+#: includes/wfs-order-functions.php:23
+msgid "Processing"
+msgstr "En preparación"
+
+#: includes/wfs-order-functions.php:24
+msgid "Ready"
+msgstr "Listo"
+
+#: includes/wfs-order-functions.php:25
+msgid "In Transit"
+msgstr "En camino"
+
+#: includes/wfs-order-functions.php:26
+msgid "Cancelled"
+msgstr "Cancelado"
+
+#: includes/wfs-order-functions.php:27
+msgid "Completed"
+msgstr "Completado"
+
+#. translators: %s: special note
+#: templates/cart/bottom/cart-contents.php:71
+#: templates/cart/mini/cart-contents.php:71
+#, php-format
 msgid "Special Note : %s"
 msgstr "Nota especial : %s"
 
-#: templates/cart/wfs-cart.php:40
+#: templates/cart/bottom/cart-totals.php:20
+#: templates/cart/bottom/cart-totals.php:21
+#: templates/cart/mini/cart-totals.php:20
+#: templates/cart/mini/cart-totals.php:21
+msgid "Subtotal"
+msgstr "Subtotal"
+
+#. translators: %s location.
+#: templates/cart/bottom/cart-totals.php:38
+#: templates/cart/mini/cart-totals.php:38
+#, php-format
+msgid "(estimated for %s)"
+msgstr "(estimado para %s)"
+
+#: templates/cart/bottom/cart-totals.php:66
+#: templates/cart/bottom/cart-totals.php:67
+#: templates/cart/mini/cart-totals.php:66
+#: templates/cart/mini/cart-totals.php:67
+msgid "Total"
+msgstr "Total"
+
+#: templates/cart/bottom/wfs-cart.php:40
 msgid "Order Details"
 msgstr "Detalles del pedido"
 
-#: templates/cart/wfs-cart.php:81
+#. translators: %s: cart items count
+#: templates/cart/bottom/wfs-cart.php:82
+#, php-format
 msgid "Your Orders (%s)"
 msgstr "Tus pedidos (%s)"
 
-#: templates/cart/wfs-cart.php:83
+#: templates/cart/bottom/wfs-cart.php:84
 msgid "Your Order"
 msgstr "Tu pedido"
 
-#: templates/cart/wfs-cart.php:93 templates/cart/wfs-cart.php:104
+#: templates/cart/bottom/wfs-cart.php:94 templates/cart/bottom/wfs-cart.php:108
+#: templates/cart/mini/wfs-cart.php:79
 msgid "Total:&nbsp;"
 msgstr "Total:"
 
-#: templates/cart/wfs-cart.php:98
+#: templates/cart/bottom/wfs-cart.php:100 templates/cart/mini/wfs-cart.php:89
 msgid "Continue"
 msgstr "Continuar"
 
-#: templates/single-product/add-to-cart/addons.php:85
-msgid "Special notes if any.. eg: Need extra sauce.."
-msgstr "Algún comentario sobre tu pedido?"
+#: templates/cart/cart-empty-confirmation.php:23
+msgid "Confirmation"
+msgstr "Confirmación"
 
-#: templates/services/service-types.php:42
-#: templates/services/service-types.php:56
+#: templates/cart/cart-empty-confirmation.php:31
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: templates/cart/cart-empty-confirmation.php:32
+msgid "Yes"
+msgstr "Sí"
+
+#: templates/content-listing-details.php:32
+#: templates/single-product/add-cart-button.php:26
+msgid "Out of Stock"
+msgstr "Agotado"
+
+#: templates/content-listing-details.php:36
+#: templates/single-product/add-cart-button.php:30
+msgid "Wait..."
+msgstr "Espere..."
+
+#: templates/content-search.php:17
+msgid "Search dishes.."
+msgstr "Buscar platos .."
+
+#. translators: %1s: get service label
+#: templates/services/schedule-delivery-order.php:21
+#: templates/services/schedule-pickup-order.php:20
+#, php-format
 msgid "Select %1s Time"
 msgstr "Seleccione %1s tiempo"
 
@@ -768,6 +1650,84 @@ msgstr "Seleccione %1s tiempo"
 msgid "Your Order Settings"
 msgstr "Configuración de su pedido"
 
-#: templates/services/service-modal.php:38
-msgid "Update"
-msgstr "Actualizar"
+#: templates/single-product/add-to-cart/addons.php:125
+msgid "Special notes if any.. eg: Need extra sauce.."
+msgstr "Algún comentario sobre tu pedido?"
+
+#~ msgid "Please choose service date for your Order."
+#~ msgstr "Elija la fecha de servicio para su pedido."
+
+#~ msgid "Please choose service time for your Order."
+#~ msgstr "Elija el tiempo de servicio para su pedido."
+
+#~ msgid "Food Store requires <a href=\""
+#~ msgstr "La tienda de alimentos requiere <a href = \""
+
+#~ msgid "%s updated in cart"
+#~ msgstr "%s actualizado en el carrito"
+
+#~ msgid "Set food preparation time"
+#~ msgstr "Establecer el tiempo de preparación de los platos"
+
+#~ msgid "Enter pickup time interval in mins"
+#~ msgstr "Ingrese el intervalo de tiempo de recogida en minutos"
+
+#~ msgid "Minimum Order Amount"
+#~ msgstr "Importe mínimo de pedido"
+
+#~ msgid "Minimum Order Amount Error"
+#~ msgstr "Error de importe mínimo de pedido"
+
+#~ msgid "Enter delivery time interval in mins"
+#~ msgstr "Ingrese el intervalo de tiempo de entrega en minutos"
+
+#~ msgid "Enter order amount for delivery service"
+#~ msgstr "Ingrese el importe mínimo del pedido para el servicio de entrega"
+
+#~ msgid "Store Open Time"
+#~ msgstr "Hora de apertura de la tienda"
+
+#~ msgid "Set store open time."
+#~ msgstr "Establecer la hora de apertura de la tienda"
+
+#~ msgid "Store Close Time"
+#~ msgstr "Hora de cierre de la tienda"
+
+#~ msgid "Set store close time."
+#~ msgstr "Establecer la hora de cierre de la tienda."
+
+#~ msgid "Store Time Format"
+#~ msgstr "Formato de hora de la tienda"
+
+#~ msgid "24 Hrs"
+#~ msgstr "24 Hrs"
+
+#~ msgid "12 Hrs"
+#~ msgstr "12 Hrs"
+
+#~ msgid "Set store time format."
+#~ msgstr "Establecer formato de hora"
+
+#~ msgid "Hide completely on items page."
+#~ msgstr "Ocultar completamente en la página de artículos."
+
+#~ msgid "Set available service type and time."
+#~ msgstr "Configure el tipo de servicio disponible y la hora."
+
+#~ msgid "Open modal once items page is loaded."
+#~ msgstr "Abrir modal una vez que se carga la página de artículos."
+
+#~ msgid "Open modal when add to cart is clicked."
+#~ msgstr "Abrir modal cuando se hace clic en Agregar al carrito."
+
+#~ msgid "Three"
+#~ msgstr "Tres"
+
+#~ msgid "Disable bottom cart on items page. Users can manage items using WooCommerce mini cart."
+#~ msgstr "Desactivar el carrito inferior en la página de artículos. Los usuarios pueden administrar artículos usando el mini carrito de WooCommerce."
+
+#~ msgid "Your cart is empty"
+#~ msgstr "Tu carrito está vacío"
+
+#~ msgid "<span class=\"wfs-service-type\">%1s</span> at <span class=\"wfs-service-time\">%2s</span> <a class=\"wfs-change-service\" href=\"%3s\">Change?</a>"
+#~ msgstr "<span class=\"wfs-service-type\">%1s</span> at <span class=\"wfs-service-time\">%2s</span> <a class=\"wfs-change-service\" href=\"%3s\">Cambiar?</a>"

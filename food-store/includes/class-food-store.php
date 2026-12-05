@@ -20,7 +20,7 @@ final class FoodStore {
 	 *
 	 * @var string
 	 */
-	public $version = '1.5.5';
+	public $version = '1.5.6.2';
 
 	/**
 	 * The single instance of the class.
@@ -206,6 +206,7 @@ final class FoodStore {
 	 * Note: the first-loaded translation file overrides any following ones if the same translation is present.
 	 */
 	public function load_plugin_textdomain() {
+		// phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- Loads the translations bundled in /languages, which WordPress does not load automatically.
 		load_plugin_textdomain(
 			'food-store',
 			false,
@@ -314,6 +315,6 @@ final class FoodStore {
 	public function admin_notices() {
 
 		/* translators: %s WC download URL link. */
-		echo '<div class="error"><p><strong>' . sprintf( esc_html__( 'Food Store requires %s to be installed &amp; active!', 'food-store' ), '<a href="'.admin_url( 'plugin-install.php?s=WooCommerce&tab=search&type=term', 'admin' ).'">WooCommerce</a>' ) . '</strong></p></div>';
+		echo wp_kses_post( '<div class="error"><p><strong>' . sprintf( esc_html__( 'Food Store requires %s to be installed &amp; active!', 'food-store' ), '<a href="' . esc_url( admin_url( 'plugin-install.php?s=WooCommerce&tab=search&type=term', 'admin' ) ) . '">WooCommerce</a>' ) . '</strong></p></div>' );
 	}
 }

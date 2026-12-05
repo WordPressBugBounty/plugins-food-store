@@ -33,7 +33,7 @@ $cart_style = wfs_get_cart_style();
   <div class="wfs-body-fade"></div>
   
   <!-- Complete Cart View -->
-  <div class="wfs-cart-expanded <?php echo $cart_class; ?>">
+  <div class="wfs-cart-expanded <?php echo esc_attr( $cart_class ); ?>">
     <div class="fs-container">
 
       <div class="wfs-cart-expanded-header">
@@ -79,25 +79,25 @@ $cart_style = wfs_get_cart_style();
           <p><?php 
             if ( !empty( $cart_count ) ) :
               /* translators: %s: cart items count */
-              echo sprintf( __( 'Your Orders (%s)', 'food-store' ), $cart_count ); 
+              echo esc_html( sprintf( __( 'Your Orders (%s)', 'food-store' ), $cart_count ) );
             else :
-              echo sprintf( __( 'Your Order', 'food-store' ), $cart_count );
+              esc_html_e( 'Your Order', 'food-store' );
             endif;
             ?></p>
         </div>
 
         <?php if ( wfs_is_service_enabled() ) : ?>
-          <?php echo wfs_service_time(); ?>
+          <?php echo wfs_service_time(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Values are escaped in wfs_service_time(). ?>
         <?php endif; ?>
         
         <div class="fs-text-right wfs-cart-purchase-actions">
-          <span class="wfs-cart-subtotal"><?php echo __( 'Total:&nbsp;', 'food-store' ); ?><?php wc_cart_totals_order_total_html(); ?></span>
+          <span class="wfs-cart-subtotal"><?php esc_html_e( 'Total:&nbsp;', 'food-store' ); ?><?php wc_cart_totals_order_total_html(); ?></span>
           <button class="fs-hidden fs-btn-md fs-btn-secondary wfs-clear-cart">
-            <?php echo wfs_empty_cart(); ?>
+            <?php echo wp_kses_post( wfs_empty_cart() ); ?>
           </button>
           <?php if( apply_filters( 'wfs_allow_proceed_to_checkout', true ) ) : ?>
             <button class="fs-btn-md fs-btn-primary wfs-proceed-to-checkout">
-              <?php echo __( 'Continue' , 'food-store' ); ?>
+              <?php esc_html_e( 'Continue', 'food-store' ); ?>
             </button>
           <?php endif; ?>
           <?php apply_filters( 'wfs_after_proceed_to_checkout', '' ); ?>
@@ -105,7 +105,7 @@ $cart_style = wfs_get_cart_style();
 
         <div class="fs-text-right wfs-cart-purchase-actions-mobile">
           
-          <span class="wfs-cart-subtotal"><?php echo __( 'Total:&nbsp;', 'food-store' ); ?><?php wc_cart_totals_order_total_html(); ?></span>
+          <span class="wfs-cart-subtotal"><?php esc_html_e( 'Total:&nbsp;', 'food-store' ); ?><?php wc_cart_totals_order_total_html(); ?></span>
 
           <?php if( wfs_is_service_enabled() && ! wfs_check_store_closed() ) { ?>
             <a href="javascript:void(0);" class="wfs-change-service-mobile"><i class="wfs-icon-access_time"></i></a>

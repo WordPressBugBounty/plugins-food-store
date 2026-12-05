@@ -21,5 +21,5 @@ if ( ! $short_description ) {
 
 ?>
 <div class="wfs-food-item-description">
-  	<?php echo $short_description; ?>
+  	<?php echo wp_kses_post( $short_description ); ?>
 </div>

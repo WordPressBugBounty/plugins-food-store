@@ -248,13 +248,13 @@ function wfs_is_service_enabled() {
  */
 function wfs_service_time() {
 
-  $service_type = isset( $_COOKIE['service_type'] ) ? sanitize_text_field( $_COOKIE['service_type'] ) : '';
-  $service_time = isset( $_COOKIE['service_time'] ) ? sanitize_text_field( $_COOKIE['service_time'] ) : '';
-  
+  $service_type = isset( $_COOKIE['service_type'] ) ? wfs_sanitize_service_type( wp_unslash( $_COOKIE['service_type'] ) ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Validated against service allowlist.
+  $service_time = isset( $_COOKIE['service_time'] ) ? sanitize_text_field( wp_unslash( $_COOKIE['service_time'] ) ) : '';
+
   /* translators: %1$s: get service label */
   /* translators: %2$s: get service time */
   /* translators: %3$s: javascript void URL */
-  $output = sprintf( __( '<span class="wfs-service-type">%1$s</span> at <span class="wfs-service-time">%2$s</span> <a class="wfs-change-service" href="%3$s">Change?</a>', 'food-store' ), wfs_get_service_label( $service_type ), $service_time, 'javascript:void(0)' );
+  $output = sprintf( __( '<span class="wfs-service-type">%1$s</span> at <span class="wfs-service-time">%2$s</span> <a class="wfs-change-service" href="%3$s">Change?</a>', 'food-store' ), esc_html( wfs_get_service_label( $service_type ) ), esc_html( $service_time ), 'javascript:void(0)' );
 
   $output = apply_filters( 'wfs_service_details_text', $output );
 
@@ -290,13 +290,13 @@ function wfs_store_message() {
 
     <div class="wfs-store-close-msg">
       <span>
-        <?php echo $store_message; ?>
+        <?php echo wp_kses_post( $store_message ); ?>
       </span>
     </div>
     
     <?php
     
-    echo ob_get_clean();
+    echo ob_get_clean(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Buffered markup is escaped above.
   }
 }
 
@@ -410,11 +410,19 @@ function wfs_format_addons( $addons, $quantity, $product ) {
   $addons_array = array(); 
   
   if ( !empty( $addons ) && is_array( $addons ) ) {
-    
+
+    $allowed_addon_ids = $product instanceof WC_Product ? wfs_get_product_addon_item_ids( $product->get_id() ) : array();
+
     foreach( $addons as $key => $addon ) {
 
-      $addon_slug = isset( $addon['value'] ) ? sanitize_text_field( $addon['value'] ) : '';
-      $addon_data = get_term_by( 'slug', $addon_slug, 'product_addon' );
+      $addon_slug = is_array( $addon ) && isset( $addon['value'] ) ? sanitize_text_field( $addon['value'] ) : '';
+      $addon_data = '' !== $addon_slug ? get_term_by( 'slug', $addon_slug, 'product_addon' ) : false;
+
+      // Skip unknown add-ons and add-ons that aren't offered for this product.
+      if ( ! $addon_data || ! in_array( (int) $addon_data->term_id, $allowed_addon_ids, true ) ) {
+        continue;
+      }
+
       $addon_id   = $addon_data->term_id;
       $price      = get_term_meta( $addon_id, '_wfs_addon_item_price', true );
       $price      = !empty( $price ) ? floatval( $price ) : '0.00';
@@ -428,6 +436,66 @@ function wfs_format_addons( $addons, $quantity, $product ) {
     }
   }
   return apply_filters( 'wfs_addon_items', $addons_array );
+}
+
+/**
+ * Get the add-on item term IDs offered for a product
+ *
+ * Matches the add-ons rendered in the product modal, which come from the
+ * `_wfs_product_addon` product meta.
+ *
+ * @access public
+ * @since 1.5.6
+ * @param int $product_id Product ID.
+ * @return int[] Add-on item term IDs.
+ */
+function wfs_get_product_addon_item_ids( $product_id ) {
+
+  $selected_addons = get_post_meta( $product_id, '_wfs_product_addon', true );
+  $addon_ids       = array();
+
+  if ( is_array( $selected_addons ) ) {
+    foreach ( $selected_addons as $selected_addon ) {
+      if ( ! empty( $selected_addon['items'] ) && is_array( $selected_addon['items'] ) ) {
+        foreach ( $selected_addon['items'] as $item_id ) {
+          $addon_ids[] = absint( $item_id );
+        }
+      }
+    }
+  }
+
+  /**
+   * Filters the add-on item term IDs a product accepts in the cart.
+   *
+   * @since 1.5.6
+   * @param int[] $addon_ids  Add-on item term IDs.
+   * @param int   $product_id Product ID.
+   */
+  $addon_ids = apply_filters( 'wfs_product_addon_item_ids', array_values( array_unique( $addon_ids ) ), $product_id );
+
+  return array_map( 'intval', (array) $addon_ids );
+}
+
+/**
+ * Check whether a service type is enabled in the store settings
+ *
+ * Service types added through the `wfs_active_servicea` filter are not
+ * controlled by the pickup/delivery toggles, so they are always allowed.
+ *
+ * @access public
+ * @since 1.5.6
+ * @param string $service_type Validated service type key.
+ * @return bool
+ */
+function wfs_is_service_type_available( $service_type ) {
+
+  $available = wfs_get_available_services();
+
+  if ( 'all' === $available || ! in_array( $service_type, array( 'pickup', 'delivery' ), true ) ) {
+    return true;
+  }
+
+  return $available === $service_type;
 }
 
 /**
@@ -730,26 +798,26 @@ function wfs_render_service_hours( $service_type ) {
 
   <?php if ( ! empty( $store_hours ) && is_array( $store_hours ) ) : ?>
     
-    <select class="wfs-service-hours" id="wfs-<?php echo $service_type; ?>-service" >
+    <select class="wfs-service-hours" id="wfs-<?php echo esc_attr( $service_type ); ?>-service" >
       <?php foreach( $store_hours as $key => $store_time ) : 
-        $store_time = date( $time_format, $store_time ); ?>
-        <option value="<?php echo $store_time; ?>">
-          <?php echo $store_time; ?>    
+        $store_time = gmdate( $time_format, $store_time ); ?>
+        <option value="<?php echo esc_attr( $store_time ); ?>">
+          <?php echo esc_html( $store_time ); ?>    
         </option>
       <?php endforeach; ?>
     </select>
 
   <?php else: ?>
 
-    <select class="wfs-service-hours" style="display:none;" id="wfs-<?php echo $service_type; ?>-service" >
+    <select class="wfs-service-hours" style="display:none;" id="wfs-<?php echo esc_attr( $service_type ); ?>-service" >
     </select>
     <div class="wfs-no-service-time-message">
-      <?php echo apply_filters( 'wfs_no_service_hours_message', $store_closed_message ); ?>
+      <?php echo wp_kses_post( apply_filters( 'wfs_no_service_hours_message', $store_closed_message ) ); ?>
     </div>
 
   <?php endif; ?>
   
-  <?php echo ob_get_clean();
+  <?php echo ob_get_clean(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Buffered markup is escaped above.
 }
 
 /**
@@ -774,12 +842,13 @@ function wfs_get_available_services() {
 }
 
 /**
- * Get label to display for a particular Service Type
+ * Get all registered service types with their labels
  *
  * @access public
- * @return array
+ * @since 1.5.6
+ * @return array Service key => label.
  */
-function wfs_get_service_label( $service ) {
+function wfs_get_services() {
 
   $services = array(
     'pickup'    => ! empty( get_option( '_wfs_pickup_label' ) ) ? get_option( '_wfs_pickup_label' ) : __( 'Pickup', 'food-store' ),
@@ -788,11 +857,77 @@ function wfs_get_service_label( $service ) {
 
   $services = apply_filters( 'wfs_active_servicea', $services );
 
-  if ( array_key_exists( $service, $services ) ) {
-    $service = $services[$service];
+  return is_array( $services ) ? $services : array();
+}
+
+/**
+ * Validate a service type against the allowlist of registered services
+ *
+ * Use this for every untrusted service type value (request params, cookies)
+ * before it is stored, written to a cookie or rendered.
+ *
+ * @access public
+ * @since 1.5.6
+ * @param mixed  $service_type Raw service type value.
+ * @param string $default      Value returned when the service type is not valid.
+ * @return string Valid service type key or $default.
+ */
+function wfs_sanitize_service_type( $service_type, $default = '' ) {
+
+  if ( ! is_scalar( $service_type ) ) {
+    return $default;
   }
 
-  return $service;
+  $service_type = sanitize_key( wp_unslash( (string) $service_type ) );
+
+  if ( '' !== $service_type && array_key_exists( $service_type, wfs_get_services() ) ) {
+    return $service_type;
+  }
+
+  return $default;
+}
+
+/**
+ * Get nonces used by the frontend AJAX requests
+ *
+ * Keys match the properties of the localized `wfs_script` object so the
+ * values can be refreshed from AJAX responses (guest nonces change once
+ * the WooCommerce cart session starts).
+ *
+ * @access public
+ * @since 1.5.6
+ * @return array Localized key => nonce.
+ */
+function wfs_get_ajax_nonces() {
+
+  return array(
+    'product_modal_nonce'  => wp_create_nonce( 'product-modal' ),
+    'add_to_cart_nonce'    => wp_create_nonce( 'add-to-cart' ),
+    'update_cart_nonce'    => wp_create_nonce( 'update-cart-item' ),
+    'empty_cart_nonce'     => wp_create_nonce( 'empty-cart' ),
+    'remove_item_nonce'    => wp_create_nonce( 'product-remove-cart' ),
+    'update_service_nonce' => wp_create_nonce( 'update-service-time' ),
+    'service_options_nonce' => wp_create_nonce( 'service-options' ),
+    'proceed_checkout_nonce' => wp_create_nonce( 'proceed-checkout' ),
+  );
+}
+
+/**
+ * Get label to display for a particular Service Type
+ *
+ * @access public
+ * @return array
+ */
+function wfs_get_service_label( $service ) {
+
+  $services = wfs_get_services();
+
+  if ( is_scalar( $service ) && array_key_exists( $service, $services ) ) {
+    return $services[$service];
+  }
+
+  // Unknown service (e.g. legacy order meta): never pass markup through.
+  return is_scalar( $service ) ? sanitize_text_field( (string) $service ) : '';
 }
 
 /**
@@ -804,9 +939,9 @@ function wfs_get_service_label( $service ) {
 function wfs_get_default_service_type() {
 
 	// Get User Selected Service
-  	$service_type = isset( $_COOKIE['service_type'] ) ? sanitize_text_field( $_COOKIE['service_type'] ) : '';
+  	$service_type = isset( $_COOKIE['service_type'] ) ? wfs_sanitize_service_type( wp_unslash( $_COOKIE['service_type'] ) ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Validated against service allowlist.
 
-	if ( empty( $service_type ) || $service_type == 'undefined' ) {
+	if ( empty( $service_type ) ) {
 		
 		// Get Default Service Option
 		$service_type = get_option( '_wfs_default_service', 'pickup' );
@@ -825,7 +960,7 @@ function wfs_pre_validate_order() {
   
   global $woocommerce;
 
-  $service_time   = isset( $_COOKIE['service_time'] ) ? sanitize_text_field( $_COOKIE['service_time'] ) : '';
+  $service_time   = isset( $_COOKIE['service_time'] ) ? sanitize_text_field( wp_unslash( $_COOKIE['service_time'] ) ) : '';
   $service_type   = wfs_get_default_service_type();
   $cart_subtotal  = $woocommerce->cart->subtotal;
 
@@ -850,7 +985,7 @@ function wfs_pre_validate_order() {
   }
 
   $search   = array( '{min_order_amount}', '{service_type}' );
-  $replace  = array( wc_price( $min_order_amount ), $service_type );
+  $replace  = array( wc_price( $min_order_amount ), esc_html( $service_type ) );
 
   $error_message = str_replace( $search, $replace, $error_message );
   
@@ -938,9 +1073,13 @@ function wfs_create_page( $slug, $option = '', $page_title = '', $page_content =
   if ( strlen( $page_content ) > 0 ) {
     // Search for an existing page with the specified page content (typically a shortcode).
     $shortcode = str_replace( array( '<!-- wp:shortcode -->', '<!-- /wp:shortcode -->' ), '', $page_content );
+    // No WP API can match pages by a post_content LIKE, and the lookup must not be served from cache.
+    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
     $valid_page_found = $wpdb->get_var( $wpdb->prepare( "SELECT ID FROM $wpdb->posts WHERE post_type='page' AND post_status NOT IN ( 'pending', 'trash', 'future', 'auto-draft' ) AND post_content LIKE %s LIMIT 1;", "%{$shortcode}%" ) );
   } else {
     // Search for an existing page with the specified page slug.
+    // Direct lookup keeps the exact status exclusions above, and must not be served from cache.
+    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
     $valid_page_found = $wpdb->get_var( $wpdb->prepare( "SELECT ID FROM $wpdb->posts WHERE post_type='page' AND post_status NOT IN ( 'pending', 'trash', 'future', 'auto-draft' )  AND post_name = %s LIMIT 1;", $slug ) );
   }
 
@@ -956,9 +1095,13 @@ function wfs_create_page( $slug, $option = '', $page_title = '', $page_content =
   // Search for a matching valid trashed page.
   if ( strlen( $page_content ) > 0 ) {
     // Search for an existing page with the specified page content (typically a shortcode).
+    // No WP API can match pages by a post_content LIKE, and the lookup must not be served from cache.
+    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
     $trashed_page_found = $wpdb->get_var( $wpdb->prepare( "SELECT ID FROM $wpdb->posts WHERE post_type='page' AND post_status = 'trash' AND post_content LIKE %s LIMIT 1;", "%{$page_content}%" ) );
   } else {
     // Search for an existing page with the specified page slug.
+    // Direct lookup for trashed pages only, and must not be served from cache.
+    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
     $trashed_page_found = $wpdb->get_var( $wpdb->prepare( "SELECT ID FROM $wpdb->posts WHERE post_type='page' AND post_status = 'trash' AND post_name = %s LIMIT 1;", $slug ) );
   }
 
@@ -1002,7 +1145,7 @@ function wfs_get_default_service_date() {
   
   $current_time = current_time( 'timestamp' );
   $service_date = date_i18n( 'Y-m-d', $current_time );
-  $service_date = isset( $_COOKIE['service_date'] ) ? sanitize_text_field( $_COOKIE['service_date'] ) : $service_date;
+  $service_date = isset( $_COOKIE['service_date'] ) ? sanitize_text_field( wp_unslash( $_COOKIE['service_date'] ) ) : $service_date;
   
   return apply_filters( 'wfs_get_default_service_date', $service_date );
 }
@@ -1023,14 +1166,19 @@ function wfs_is_foodstore_page() {
   }
 
   $shortcode_found = false;
+  $shortcode_tag   = apply_filters( 'foodstore_shortcode_tag', 'foodstore' );
   $pattern = get_shortcode_regex();
 
-  if ( has_shortcode( $post->post_content, 'foodstore' ) ) {
+  if ( has_shortcode( $post->post_content, $shortcode_tag ) ) {
     $shortcode_found = true;
-  } else if ( preg_match_all( '/'. $pattern .'/s', $post->post_content, $matches ) && array_key_exists( 2, $matches ) && in_array( 'foodstore', $matches[2] ) ) {
+  } else if ( preg_match_all( '/'. $pattern .'/s', $post->post_content, $matches ) && array_key_exists( 2, $matches ) && in_array( $shortcode_tag, $matches[2], true ) ) {
     $shortcode_found = true;
   } else if ( isset( $post->ID ) ) {
-    $result = $wpdb->get_var( $wpdb->prepare( "SELECT count(*) FROM $wpdb->postmeta WHERE post_id = %d AND meta_value LIKE '%%my_shortcode%%'", $post->ID ) );
+    // Page builders may keep the shortcode in post meta instead of post_content.
+    // Match "[tag]" or "[tag " so other shortcodes starting with the same name are not counted.
+    // No WP API can match post meta values with a LIKE across all meta keys.
+    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+    $result = $wpdb->get_var( $wpdb->prepare( "SELECT count(*) FROM $wpdb->postmeta WHERE post_id = %d AND ( meta_value LIKE %s OR meta_value LIKE %s )", $post->ID, '%' . $wpdb->esc_like( '[' . $shortcode_tag . ']' ) . '%', '%' . $wpdb->esc_like( '[' . $shortcode_tag . ' ' ) . '%' ) );
     $shortcode_found = ! empty( $result );
   }
 

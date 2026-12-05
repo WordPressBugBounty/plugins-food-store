@@ -22,6 +22,6 @@ if ( !empty( $category_id ) ) {
 
 ?>
 
-<div id="<?php echo $category_title; ?>_end"></div>
+<div id="<?php echo esc_attr( $category_title ); ?>_end"></div>
 <?php apply_filters( 'wfs_category_menu_end', $category_title ); ?>
 <!--  Food Category Menu End -->

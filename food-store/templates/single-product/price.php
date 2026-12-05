@@ -15,4 +15,4 @@ if ( ! defined( 'ABSPATH' ) ) {
 global $product;
 
 ?>
-<p class="<?php echo esc_attr( apply_filters( 'wfs-food-item-price', 'price' ) ); ?>"><?php echo $product->get_price_html(); ?></p>
+<p class="<?php echo esc_attr( apply_filters( 'wfs-food-item-price', 'price' ) ); ?>"><?php echo wp_kses_post( $product->get_price_html() ); ?></p>

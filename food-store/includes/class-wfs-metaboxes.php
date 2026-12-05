@@ -82,7 +82,7 @@ class WFS_Metaboxes {
         <label for="addon_price"><?php esc_html_e( 'Price', 'food-store' ); ?></label>
       </th>
       <td>
-        <input type="number" step=".01" name="addon_price" size="25" value="<?php echo $price; ?>" required />
+        <input type="number" step=".01" name="addon_price" size="25" value="<?php echo esc_attr( $price ); ?>" required />
         <p class="description"><?php esc_html_e( 'Add a Price for this addon item.', 'food-store' ); ?></p>
       </td>
     </tr> <?php
@@ -97,12 +97,17 @@ class WFS_Metaboxes {
    */
   public static function save_addon_options( $term_id ) {
 
+    // Only save when the request comes from the addon edit form, which carries the core term nonce.
+    if ( empty( $_POST['_wpnonce'] ) || ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST['_wpnonce'] ) ), 'update-tag_' . $term_id ) ) {
+      return;
+    }
+
     if ( isset( $_POST['addon_selection'] ) ) {
-      update_term_meta( $term_id, '_wfs_addon_selection_option', sanitize_text_field( $_POST['addon_selection'] ) );
+      update_term_meta( $term_id, '_wfs_addon_selection_option', sanitize_text_field( wp_unslash( $_POST['addon_selection'] ) ) );
     }
 
     if ( isset( $_POST['addon_price'] ) ) {
-      update_term_meta( $term_id, '_wfs_addon_item_price', sanitize_text_field( $_POST['addon_price'] ) );
+      update_term_meta( $term_id, '_wfs_addon_item_price', sanitize_text_field( wp_unslash( $_POST['addon_price'] ) ) );
     }
   }
 
@@ -154,10 +159,16 @@ class WFS_Metaboxes {
    * @return void
    */
   public static function save_custom_meta( $post_id, $post ) {
-    update_post_meta( $post_id, '_wfs_variation_price_label', sanitize_text_field( $_POST['_wfs_variation_price_label'] ) );
-    update_post_meta( $post_id, '_wfs_food_item_type', sanitize_text_field( $_POST['_wfs_food_item_type'] ) );
-    update_post_meta( $post_id, '_wfs_disable_instruction', sanitize_text_field( $_POST['_wfs_disable_instruction'] ) );
-    update_post_meta( $post_id, '_wfs_product_service_type', sanitize_text_field( $_POST['_wfs_product_service_type'] ) );
+
+    // Fields are part of the WooCommerce product data meta box, which carries this nonce.
+    if ( empty( $_POST['woocommerce_meta_nonce'] ) || ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST['woocommerce_meta_nonce'] ) ), 'woocommerce_save_data' ) ) {
+      return;
+    }
+
+    update_post_meta( $post_id, '_wfs_variation_price_label', isset( $_POST['_wfs_variation_price_label'] ) ? sanitize_text_field( wp_unslash( $_POST['_wfs_variation_price_label'] ) ) : '' );
+    update_post_meta( $post_id, '_wfs_food_item_type', isset( $_POST['_wfs_food_item_type'] ) ? sanitize_text_field( wp_unslash( $_POST['_wfs_food_item_type'] ) ) : '' );
+    update_post_meta( $post_id, '_wfs_disable_instruction', isset( $_POST['_wfs_disable_instruction'] ) ? sanitize_text_field( wp_unslash( $_POST['_wfs_disable_instruction'] ) ) : '' );
+    update_post_meta( $post_id, '_wfs_product_service_type', isset( $_POST['_wfs_product_service_type'] ) ? sanitize_text_field( wp_unslash( $_POST['_wfs_product_service_type'] ) ) : '' );
   }
 
   /**
@@ -232,7 +243,7 @@ class WFS_Metaboxes {
    */
   public static function product_type_filter_callback() {
 
-    $current_product_type = isset( $_REQUEST['product_type'] ) ? wc_clean( wp_unslash( $_REQUEST['product_type'] ) ) : false;
+    $current_product_type = isset( $_REQUEST['product_type'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['product_type'] ) ) : false; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only list table filter, no state change.
     $output = '<select name="product_type" id="dropdown_product_type"><option value="">Filter by product type</option>';
    
     foreach ( wc_get_product_types() as $value => $label ) {
@@ -242,7 +253,7 @@ class WFS_Metaboxes {
     }
    
     $output .= '</select>';
-    echo $output;
+    echo $output; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Option values and labels are escaped above.
   }
 }
 

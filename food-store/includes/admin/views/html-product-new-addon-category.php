@@ -8,9 +8,9 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$row = isset( $_POST['i'] ) ?  absint( $_POST['i'] ) : 0;
+$row = isset( $_POST['i'] ) ?  absint( $_POST['i'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce is verified by the WFS_AJAX handler that includes this view.
 $addon_selection_types = wfs_get_addon_selection_types();
-$uuid = isset( $_POST['uuid'] ) ? sanitize_text_field( $_POST['uuid'] ) : '';
+$uuid = isset( $_POST['uuid'] ) ? sanitize_text_field( wp_unslash( $_POST['uuid'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce is verified by the WFS_AJAX handler that includes this view.
 
 ?>
 
@@ -32,21 +32,21 @@ $uuid = isset( $_POST['uuid'] ) ? sanitize_text_field( $_POST['uuid'] ) : '';
           <thead>
             <tr>
               <th scope="row">
-                <?php esc_html_e( 'Addon Category:', 'default' ); ?>
+                <?php esc_html_e( 'Addon Category:', 'food-store' ); ?>
               </th>
               <th scope="row">
-                <?php esc_html_e( 'Type:', 'default' ); ?>
+                <?php esc_html_e( 'Type:', 'food-store' ); ?>
               </th>
             </tr>
           </thead>
           <tbody>
             <td>
-              <input type="text" name="addon_category[<?php echo $uuid; ?>][name]" id="" class="wfs-input addon-category-name" placeholder="<?php esc_html_e( 'Addon Category Name', 'food-store' ); ?>">
+              <input type="text" name="addon_category[<?php echo esc_attr( $uuid ); ?>][name]" id="" class="wfs-input addon-category-name" placeholder="<?php esc_html_e( 'Addon Category Name', 'food-store' ); ?>">
             </td>
             <td>
-              <select name="addon_category[<?php echo $uuid; ?>][type]" class="wfs-input addon-category-type">
+              <select name="addon_category[<?php echo esc_attr( $uuid ); ?>][type]" class="wfs-input addon-category-type">
                 <?php foreach( $addon_selection_types as $addon_selection_type ) : ?>
-                  <option value="<?php echo $addon_selection_type; ?>"><?php echo $addon_selection_type; ?></option>
+                  <option value="<?php echo esc_attr( $addon_selection_type ); ?>"><?php echo esc_html( $addon_selection_type ); ?></option>
                 <?php endforeach; ?>
               </select>
             </td>
@@ -64,7 +64,7 @@ $uuid = isset( $_POST['uuid'] ) ? sanitize_text_field( $_POST['uuid'] ) : '';
               <th scope="row" class="addon-price-symbol">
                 <?php 
                 /* translators: %s: get_woocommerce_currency_symbol() get price symbol */
-                echo sprintf( __( 'Price (%s)', 'food-store' ), get_woocommerce_currency_symbol() ); ?>
+                echo wp_kses_post( sprintf( __( 'Price (%s)', 'food-store' ), get_woocommerce_currency_symbol() ) ); ?>
               </th>
               <th scope="row">&nbsp</th>
             </tr>
@@ -72,10 +72,10 @@ $uuid = isset( $_POST['uuid'] ) ? sanitize_text_field( $_POST['uuid'] ) : '';
           <tbody>
             <tr class="addon-items-row">
               <td class="wfs-input-element">
-                <input type="text" name="addon_category[<?php echo $uuid; ?>][addon_name][]" class="wfs-input" placeholder="<?php esc_html_e( 'Addon Item Name', 'food-store' ); ?>">
+                <input type="text" name="addon_category[<?php echo esc_attr( $uuid ); ?>][addon_name][]" class="wfs-input" placeholder="<?php esc_html_e( 'Addon Item Name', 'food-store' ); ?>">
               </td>
               <td>                
-                <input type="text" name="addon_category[<?php echo $uuid; ?>][addon_price][]" class="wfs-input wfs-addon-price" placeholder="9.99">
+                <input type="text" name="addon_category[<?php echo esc_attr( $uuid ); ?>][addon_price][]" class="wfs-input wfs-addon-price" placeholder="9.99">
               </td>
               <td>
                 <span class="remove wfs-addon-cat">

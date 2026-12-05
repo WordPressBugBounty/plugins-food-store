@@ -19,7 +19,8 @@ jQuery(function ($) {
       getURLParams == "undefined"
     ) {
       let checkoutUrl = wfsCheckoutParams.checkout_url;
-      window.location = checkoutUrl + "?type=" + selectedServiceType;
+      window.location =
+        checkoutUrl + "?type=" + encodeURIComponent(selectedServiceType);
     }
 
     if (serviceTime == asapLabel) {
@@ -77,13 +78,19 @@ jQuery(function ($) {
       action: "update_service_time",
       selected_service: selected_service,
       selected_time: selected_time,
+      security: wfsCheckoutParams.update_service_nonce,
     };
 
     $.ajax({
       type: "POST",
       data: data,
       url: wfsCheckoutParams.ajaxurl,
-      success: function (response) {},
+      success: function (response) {
+        if (response?.nonces?.update_service_nonce) {
+          wfsCheckoutParams.update_service_nonce =
+            response.nonces.update_service_nonce;
+        }
+      },
     });
   });
 

@@ -38,9 +38,9 @@ class WFS_Shipping {
     if( function_exists( 'wfs_get_default_service_type' ) ) 
       $service = wfs_get_default_service_type();
     else 
-      $service = $_COOKIE['service_type'];
+      $service = isset( $_COOKIE['service_type'] ) ? wfs_sanitize_service_type( wp_unslash( $_COOKIE['service_type'] ) ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Validated against service allowlist.
 
-    $service = isset( $_GET['type'] ) ? sanitize_text_field( $_GET['type'] ) : $service;
+    $service = isset( $_GET['type'] ) ? wfs_sanitize_service_type( wp_unslash( $_GET['type'] ), $service ) : $service; // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Public service type in the URL, validated against service allowlist.
 
     if ( ! empty( $rates ) ) { 
       

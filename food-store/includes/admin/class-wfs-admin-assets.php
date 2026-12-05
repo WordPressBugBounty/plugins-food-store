@@ -67,7 +67,7 @@ if ( ! class_exists( 'WFS_Admin_Assets', false ) ) :
 		  wp_register_style( 'admin-foodstore-inline', false ); // phpcs:ignore
 		  wp_enqueue_style( 'admin-foodstore-inline' );
 
-      if ( isset( $_GET['page'] ) && 'wfs-settings' == $_GET['page'] ) {
+      if ( isset( $_GET['page'] ) && 'wfs-settings' == $_GET['page'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Page check for asset loading only.
         //Get admin color scheme upcoming fix
         $select2_color_scheme = "
           html body.wp-admin.toplevel_page_wfs-settings .select2-dropdown{ border-color: #007cba }
@@ -107,9 +107,9 @@ if ( ! class_exists( 'WFS_Admin_Assets', false ) ) :
 
       wp_register_script( 'jquery-timepicker', WFS()->plugin_url() . '/assets/js/admin/jquery.timepicker.js', array( 'jquery' ), '1.11.14', true );
       wp_register_script( 'jquery-tiptip', WFS()->plugin_url() . '/assets/js/jquery-tiptip/jquery.tipTip.js', array( 'jquery' ), '1.0.0', true );
-      wp_register_script( 'wfs-admin', WFS()->plugin_url() . '/assets/js/admin/foodstore-admin.js', array( 'jquery', 'jquery-blockui', 'jquery-ui-sortable', 'jquery-ui-widget', 'jquery-ui-core', 'jquery-tiptip', 'jquery-timepicker', 'wp-color-picker' ), $version );
-      wp_register_script( 'wfs-admin-order', WFS()->plugin_url() . '/assets/js/admin/foodstore-admin-order.js', array( 'jquery' ), $version );
-      wp_register_script( 'wfs-admin-metabox', WFS()->plugin_url() . '/assets/js/admin/foodstore-admin-metaboxes.js', array( 'jquery', 'jquery-blockui', 'jquery-ui-sortable', 'jquery-ui-widget', 'jquery-ui-core', 'jquery-tiptip'  ), $version );
+      wp_register_script( 'wfs-admin', WFS()->plugin_url() . '/assets/js/admin/foodstore-admin.js', array( 'jquery', 'jquery-blockui', 'jquery-ui-sortable', 'jquery-ui-widget', 'jquery-ui-core', 'jquery-tiptip', 'jquery-timepicker', 'wp-color-picker' ), $version, true );
+      wp_register_script( 'wfs-admin-order', WFS()->plugin_url() . '/assets/js/admin/foodstore-admin-order.js', array( 'jquery' ), $version, true );
+      wp_register_script( 'wfs-admin-metabox', WFS()->plugin_url() . '/assets/js/admin/foodstore-admin-metaboxes.js', array( 'jquery', 'jquery-blockui', 'jquery-ui-sortable', 'jquery-ui-widget', 'jquery-ui-core', 'jquery-tiptip'  ), $version, true );
 
       if( $screen_id == 'toplevel_page_wfs-settings' ) {
         wp_enqueue_script( 'wp-color-picker' );
@@ -125,6 +125,7 @@ if ( ! class_exists( 'WFS_Admin_Assets', false ) ) :
         $params = array(
 					'post_id'                       => isset( $post->ID ) ? $post->ID : '',
 					'ajax_url'                      => admin_url( 'admin-ajax.php' ),
+          'addons_nonce'                  => wp_create_nonce( 'wfs-admin-addons' ),
           'remove_row_confirmation'       => esc_html__( 'Are you sure to remove this row?', 'food-store' ),
           'parent_addon_selection_error'  => esc_html__( 'Please select addon first', 'food-store' ),
           'fetching_addon_msg'            => esc_html__( 'Fetching addons.', 'food-store' ),

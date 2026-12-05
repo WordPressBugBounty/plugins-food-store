@@ -18,9 +18,9 @@ $empty_cart_image = plugins_url( 'assets/images/empty-cart.svg', WFS_PLUGIN_FILE
 
 <div class="wfs-empty-cart-container">
 	<div class="wfs-empty-cart-image">
-		<img src="<?php echo apply_filters( 'wfs_empty_cart_image', $empty_cart_image ); ?>">
+		<img src="<?php echo esc_url( apply_filters( 'wfs_empty_cart_image', $empty_cart_image ) ); ?>">
 	</div>
 	<div class="wfs-empty-cart-text">
-		<?php echo wfs_empty_cart_message(); ?>
+		<?php echo wp_kses_post( wfs_empty_cart_message() ); ?>
 	</div>
 </div>

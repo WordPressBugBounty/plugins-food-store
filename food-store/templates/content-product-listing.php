@@ -19,11 +19,18 @@ $category_args = array(
   'taxonomy'    => 'product_cat',
   'hide_empty'  => true,
   'include'     => $category_ids,
-  'exclude'     => $exclude_categories,
 );
 
 $category_args = apply_filters( 'wfs_categories',  $category_args );
 $get_all_categories = get_terms( $category_args );
+
+// Exclude categories here instead of a NOT IN query. Like get_terms(), skip it when specific categories are included.
+if ( is_array( $get_all_categories ) && empty( $category_args['include'] ) && ! empty( $exclude_categories ) ) {
+  $exclude_categories = array_map( 'absint', $exclude_categories );
+  $get_all_categories = array_values( array_filter( $get_all_categories, function( $category ) use ( $exclude_categories ) {
+    return ! in_array( $category->term_id, $exclude_categories, true );
+  } ) );
+}
 $posts_per_page = isset( $shortcode_args['items_per_category'] ) ? $shortcode_args['items_per_category'] : -1;
 
 $orderby = isset( $shortcode_args['orderby'] ) ? $shortcode_args['orderby'] : 'id';
@@ -127,7 +134,7 @@ if ( is_array( $get_all_categories ) ) {
 
         $product = wc_get_product( get_the_ID() );
 
-        echo '<div class="'.apply_filters( 'wfs_template_columns', $template_classes, $columns ).'">';
+        echo '<div class="' . esc_attr( apply_filters( 'wfs_template_columns', $template_classes, $columns ) ) . '">';
 
         wfs_get_template(
           'content-listing-details.php',

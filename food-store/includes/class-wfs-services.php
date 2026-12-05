@@ -28,16 +28,22 @@ class WFS_Services {
             add_action( 'wp_enqueue_scripts', array( $this, 'checkout_enqueue' ) );
             add_action( 'woocommerce_checkout_before_customer_details', array( $this, 'checkout_fields' ) );
             add_action( 'woocommerce_checkout_process', array( $this, 'process_checkout_fields' ) );
+            add_action( 'woocommerce_before_checkout_process', array( $this, 'sync_checkout_service_type' ) );
         }
-            
+
         add_action( 'woocommerce_checkout_update_order_meta', array( $this, 'save_services_meta' ), 20 );
-        
+
         if ( wfs_is_service_enabled() ) {
+            add_action( 'woocommerce_after_checkout_validation', array( $this, 'validate_checkout_service_slot' ), 10, 2 );
             add_action( 'woocommerce_order_details_after_order_table_items', array( $this, 'receipt_services_meta') );
             add_action( "woocommerce_email_after_order_table", array ($this, 'email_services_meta'), 10, 3 );
             add_action( 'woocommerce_admin_order_data_after_shipping_address', array( $this, 'admin_services_meta' ) );
             add_filter( 'manage_edit-shop_order_columns', array( $this , 'wfs_order_services_column' ), 99 );
             add_action( 'manage_shop_order_posts_custom_column', array( $this, 'wfs_order_services_data' ), 10 );
+
+            // Order listing columns when HPOS (custom order tables) is enabled.
+            add_filter( 'manage_woocommerce_page_wc-orders_columns', array( $this, 'wfs_order_services_column' ), 99 );
+            add_action( 'manage_woocommerce_page_wc-orders_custom_column', array( $this, 'wfs_order_services_data' ), 10, 2 );
         }
     }
 
@@ -63,7 +69,7 @@ class WFS_Services {
 
             if( ! isset( $_COOKIE['service_date'] ) ) {
 
-                $service_type = isset( $_COOKIE['service_type'] ) ? $_COOKIE['service_type'] : $this->default_type;
+                $service_type = isset( $_COOKIE['service_type'] ) ? wfs_sanitize_service_type( wp_unslash( $_COOKIE['service_type'] ), $this->default_type ) : $this->default_type; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Validated against service allowlist.
                 $current_time = current_time( 'timestamp' );
                 $service_date = date_i18n( 'Y-m-d', $current_time );
                 $service_date = apply_filters( 'wfs_get_auto_available_date', $service_date, $service_type );
@@ -73,13 +79,13 @@ class WFS_Services {
         
             } 
             else {
-                $service_date = $_COOKIE['service_date'];
+                $service_date = sanitize_text_field( wp_unslash( $_COOKIE['service_date'] ) );
             }
 
             
             if( ! empty( $service_date ) && ! isset( $_COOKIE['service_time'] ) && 'auto' == $service_modal_option ) {
 
-                $service_type   = isset( $_COOKIE['service_type'] ) ? $_COOKIE['service_type'] : $this->default_type;
+                $service_type   = isset( $_COOKIE['service_type'] ) ? wfs_sanitize_service_type( wp_unslash( $_COOKIE['service_type'] ), $this->default_type ) : $this->default_type; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Validated against service allowlist.
                 $service_times  = wfs_get_store_timing( $service_type );
 
                 if( ! empty( $service_times ) ) {
@@ -145,14 +151,16 @@ class WFS_Services {
         if ( ! apply_filters( 'wfs_checkout_show_services', true ) ) 
             return;
 
-        if ( isset( $_GET['type']) && $_GET['type'] != '' ) {
-            $service_type = $_GET['type'];
+        $requested_type = isset( $_GET['type'] ) ? wfs_sanitize_service_type( wp_unslash( $_GET['type'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Public service type in the checkout URL, validated against service allowlist.
+
+        if ( '' !== $requested_type ) {
+            $service_type = $requested_type;
             setcookie( 'service_type', $service_type, time() + 1800, COOKIEPATH, COOKIE_DOMAIN );
         } else {
-            $service_type = isset( $_COOKIE['service_type'] ) ? $_COOKIE['service_type'] : $this->default_type;
+            $service_type = isset( $_COOKIE['service_type'] ) ? wfs_sanitize_service_type( wp_unslash( $_COOKIE['service_type'] ), $this->default_type ) : $this->default_type; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Validated against service allowlist.
         }
 
-        $service_time = isset( $_COOKIE['service_time'] ) ? $_COOKIE['service_time'] : '';
+        $service_time = isset( $_COOKIE['service_time'] ) ? sanitize_text_field( wp_unslash( $_COOKIE['service_time'] ) ) : '';
         $service_date = wfs_get_default_service_date();
         $show_service = wfs_get_available_services();
         
@@ -226,16 +234,15 @@ class WFS_Services {
             'label'         => __( 'Date', 'food-store' ),
         	));
           
-          if ( isset( $_GET['type'] ) && !empty( $_GET['type'] ) ) {
-            $service_type = isset( $_GET['type'] ) ? sanitize_text_field( $_GET['type'] ) : 'pickup';
+          if ( '' !== $requested_type ) {
             $asap_label   = get_option( '_wfs_asap_label', true );
             $service_later_class = ( $asap_label !== $service_time ) ? 'active show' : '';
             echo '<div class="tab-content">';
-            echo '<div class="tab-pane '.$service_later_class.' "
-    id="'.$service_type.'_asap" role="tabpanel" aria-labelledby="'.$service_type.'_asap-tab">';
+            echo '<div class="tab-pane ' . esc_attr( $service_later_class ) . ' "
+    id="' . esc_attr( $service_type ) . '_asap" role="tabpanel" aria-labelledby="' . esc_attr( $service_type ) . '_asap-tab">';
             echo '</div>';
             echo '<div class="tab-pane"
-    id="'.$service_type.'_schedule" role="tabpanel" aria-labelledby="'.$service_type.'_schedule-tab">';
+    id="' . esc_attr( $service_type ) . '_schedule" role="tabpanel" aria-labelledby="' . esc_attr( $service_type ) . '_schedule-tab">';
             woocommerce_form_field( 'wfs_service_date', array(
               'type'          => 'select',
               'required'      => 'true',
@@ -336,9 +343,11 @@ class WFS_Services {
      *
      * @author FoodStore
      * @since 1.1
+     * @param string $service_type Service type.
+     * @param string $service_date Optional. Service date (Y-m-d). Defaults to the selected service date.
      * @return arr $timings
      */
-    public function get_service_times( $service_type ) {
+    public function get_service_times( $service_type, $service_date = '' ) {
 
       $get_store_hours  = wfs_get_store_timing( $service_type );
       $time_format      = wfs_get_store_time_format();
@@ -347,15 +356,165 @@ class WFS_Services {
 
       if ( !empty( $get_store_hours ) && is_array( $get_store_hours ) ) :
         foreach( $get_store_hours as $store_time ) :
-          $store_time = date( $time_format, $store_time ); 
+          $store_time = gmdate( $time_format, $store_time );
           $timings[$store_time] = $store_time;
         endforeach;
       endif;
 
-      $service_date = wfs_get_default_service_date();
+      if ( '' === $service_date ) {
+        $service_date = wfs_get_default_service_date();
+      }
       $timings = apply_filters( 'wfs_render_checkout_service_timings', $timings, $service_type, $service_date );
 
       return $timings;
+    }
+
+    /**
+     * Use the service type selected on the checkout form for the whole checkout request
+     *
+     * Shipping rates, the minimum order amount and the saved order meta all read
+     * the `service_type` cookie. Syncing the posted value into the cookie before
+     * WooCommerce recalculates totals and validates the order keeps them consistent,
+     * so an order can't be validated as one service type and saved as another.
+     *
+     * @author FoodStore
+     * @since 1.5.6
+     * @return void
+     */
+    public function sync_checkout_service_type() {
+
+        // phpcs:disable WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Nonce verified by WooCommerce before this hook, value validated against service allowlist.
+        $posted_type = ! empty( $_POST['wfs_service_type'] ) ? wfs_sanitize_service_type( wp_unslash( $_POST['wfs_service_type'] ) ) : '';
+        // phpcs:enable WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+
+        if ( '' === $posted_type || ! wfs_is_service_type_available( $posted_type ) ) {
+            return;
+        }
+
+        $_COOKIE['service_type'] = $posted_type;
+
+        if ( ! headers_sent() ) {
+            setcookie( 'service_type', $posted_type, time() + 1800, COOKIEPATH, COOKIE_DOMAIN );
+        }
+    }
+
+    /**
+     * Get the service type, date and time used for the current checkout
+     *
+     * The service type comes from the cookie, which `sync_checkout_service_type()`
+     * aligns with the checkout form. Date and time prefer the posted checkout fields
+     * and fall back to the cookies set by the service modal.
+     *
+     * @author FoodStore
+     * @since 1.5.6
+     * @return array { type, date, time }
+     */
+    private function get_checkout_service_values() {
+
+        // phpcs:disable WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Nonce verified by WooCommerce checkout, service type validated against service allowlist.
+        $service_type = isset( $_COOKIE['service_type'] ) ? wfs_sanitize_service_type( wp_unslash( $_COOKIE['service_type'] ) ) : '';
+        if ( '' === $service_type && ! empty( $_POST['wfs_service_type'] ) ) {
+            $service_type = wfs_sanitize_service_type( wp_unslash( $_POST['wfs_service_type'] ) );
+        }
+
+        $service_date = ! empty( $_POST['wfs_service_date'] ) ? sanitize_text_field( wp_unslash( $_POST['wfs_service_date'] ) ) : ( isset( $_COOKIE['service_date'] ) ? sanitize_text_field( wp_unslash( $_COOKIE['service_date'] ) ) : '' );
+        $service_time = ! empty( $_POST['wfs_service_time'] ) ? sanitize_text_field( wp_unslash( $_POST['wfs_service_time'] ) ) : ( isset( $_COOKIE['service_time'] ) ? sanitize_text_field( wp_unslash( $_COOKIE['service_time'] ) ) : '' );
+        // phpcs:enable WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+
+        return array(
+            'type' => $service_type,
+            'date' => $service_date,
+            'time' => $service_time,
+        );
+    }
+
+    /**
+     * Reject orders whose service date or time is not one the store offers
+     *
+     * Empty values and a closed store are reported by the existing checkout
+     * checks, so they are skipped here.
+     *
+     * @author FoodStore
+     * @since 1.5.6
+     * @param array    $data   Posted checkout data.
+     * @param WP_Error $errors Checkout validation errors.
+     * @return void
+     */
+    public function validate_checkout_service_slot( $data, $errors ) {
+
+        if ( wfs_check_store_closed() ) {
+            return;
+        }
+
+        $values = $this->get_checkout_service_values();
+
+        if ( '' === $values['type'] || '' === $values['date'] || '' === $values['time'] ) {
+            return;
+        }
+
+        $is_valid = $this->is_valid_service_slot( $values['type'], $values['date'], $values['time'] );
+
+        /**
+         * Filters whether the selected service date and time are accepted at checkout.
+         *
+         * Use this when an extension offers dates or times that Food Store doesn't generate.
+         *
+         * @since 1.5.6
+         * @param bool   $is_valid     Whether the slot is valid.
+         * @param string $service_type Service type.
+         * @param string $service_date Service date (Y-m-d).
+         * @param string $service_time Service time.
+         */
+        $is_valid = apply_filters( 'wfs_is_valid_checkout_service_slot', $is_valid, $values['type'], $values['date'], $values['time'] );
+
+        if ( ! $is_valid ) {
+            $errors->add( 'wfs_service_slot', __( 'The selected service date or time is no longer available. Please choose another time for your order.', 'food-store' ) );
+        }
+    }
+
+    /**
+     * Check a service date and time against the slots offered at checkout
+     *
+     * @author FoodStore
+     * @since 1.5.6
+     * @param string $service_type Service type.
+     * @param string $service_date Service date (Y-m-d).
+     * @param string $service_time Service time.
+     * @return bool
+     */
+    private function is_valid_service_slot( $service_type, $service_date, $service_time ) {
+
+        $service_dates = $this->get_service_dates( $service_type );
+
+        if ( ! is_array( $service_dates ) || ! array_key_exists( $service_date, $service_dates ) ) {
+            return false;
+        }
+
+        if ( 'yes' === get_option( '_wfs_enable_asap' ) ) {
+            $asap_labels = array( wfs_get_asap_label(), (string) get_option( '_wfs_asap_label', true ) );
+            if ( in_array( $service_time, $asap_labels, true ) ) {
+                return true;
+            }
+        }
+
+        $store_hours = wfs_get_store_timing( $service_type );
+        $timings     = $this->get_service_times( $service_type, $service_date );
+        $timings     = is_array( $timings ) ? array_map( 'strval', array_keys( $timings ) ) : array();
+
+        // Store hours are not configured, so there are no slots to check against.
+        if ( ! is_array( $store_hours ) && empty( $timings ) ) {
+            return true;
+        }
+
+        // The service modal formats slots with date_i18n(), which can be localized.
+        if ( is_array( $store_hours ) ) {
+            $time_format = wfs_get_store_time_format();
+            foreach ( $store_hours as $store_time ) {
+                $timings[] = date_i18n( $time_format, $store_time );
+            }
+        }
+
+        return in_array( $service_time, $timings, true );
     }
 
     /**
@@ -376,12 +535,14 @@ class WFS_Services {
         return;
       }
           
-      if ( empty( $_POST['wfs_service_date'] ) || ! isset( $_POST['wfs_service_date'] ) )
+      // phpcs:disable WordPress.Security.NonceVerification.Missing -- Nonce verified by WooCommerce before the woocommerce_checkout_process hook.
+      if ( empty( $_POST['wfs_service_date'] ) )
         wc_add_notice( __( 'Please choose a date for your Order.', 'food-store' ), 'error' );
 
-      if ( empty( $_POST['wfs_service_time'] ) || ! isset( $_POST['wfs_service_time'] ) )
+      if ( empty( $_POST['wfs_service_time'] ) )
         wc_add_notice( __( 'Please choose a time for your Order.', 'food-store' ), 'error' );
-        
+      // phpcs:enable WordPress.Security.NonceVerification.Missing
+
     }
 
     /**
@@ -393,17 +554,21 @@ class WFS_Services {
      */
     public function save_services_meta( $order_id ) {
 
-        // Save Service Type
-        $wfs_service_type = ! empty( $_POST['wfs_service_type'] ) ? sanitize_text_field( $_POST['wfs_service_type'] ) : $_COOKIE['service_type'];
-        update_post_meta( $order_id, '_wfs_service_type', $wfs_service_type );
+        $order = wc_get_order( $order_id );
 
-        // Save Service Date
-        $wfs_service_date = ! empty( $_POST['wfs_service_date'] ) ? sanitize_text_field( $_POST['wfs_service_date'] ) : $_COOKIE['service_date'];
-        update_post_meta( $order_id, '_wfs_service_date', $wfs_service_date );
+        if ( ! $order ) {
+            return;
+        }
 
-        // Save Service Time
-        $wfs_service_time = ! empty( $_POST['wfs_service_time'] ) ? sanitize_text_field( $_POST['wfs_service_time'] ) : $_COOKIE['service_time'];
-        update_post_meta( $order_id, '_wfs_service_time', $wfs_service_time );
+        // Save the same service values that shipping and checkout validation used.
+        $service_values = $this->get_checkout_service_values();
+
+        $order->update_meta_data( '_wfs_service_type', $service_values['type'] );
+        $order->update_meta_data( '_wfs_service_date', $service_values['date'] );
+        $order->update_meta_data( '_wfs_service_time', $service_values['time'] );
+
+        // Save through the order CRUD so the data is stored with HPOS and legacy post storage.
+        $order->save();
 
         // Empty the session for Service
         unset( $_COOKIE['service_type'] );
@@ -428,24 +593,23 @@ class WFS_Services {
         if( ! apply_filters( 'wfs_receipt_show_services', true ) ) 
             return;
 
-        $order_id       = version_compare( WC_VERSION, '3.0.0', '<' ) ? $order->id : $order->get_id();
-        $service_type   = get_post_meta( $order_id, '_wfs_service_type', true );
-        $service_date   = get_post_meta( $order_id, '_wfs_service_date', true );
-        $service_time   = get_post_meta( $order_id, '_wfs_service_time', true );
+        $service_type   = $order->get_meta( '_wfs_service_type', true );
+        $service_date   = $order->get_meta( '_wfs_service_date', true );
+        $service_time   = $order->get_meta( '_wfs_service_time', true );
 
         $date_format    = get_option('date_format');
 
         echo '<tr>';
-        echo '<td><strong>' . __( 'Service Type:', 'food-store' ) .'</strong></td>';
-        echo '<td><strong>' . wfs_get_service_label( $service_type ) .'</strong></td>';
+        echo '<td><strong>' . esc_html__( 'Service Type:', 'food-store' ) . '</strong></td>';
+        echo '<td><strong>' . esc_html( wfs_get_service_label( $service_type ) ) . '</strong></td>';
         echo '</tr>';
         echo '<tr>';
-        echo '<td><strong>' . __( 'Date:', 'food-store') . '</strong></td>';
-        echo '<td><strong>' . date_i18n( $date_format, strtotime( $service_date ) ) . '</strong></td>';
+        echo '<td><strong>' . esc_html__( 'Date:', 'food-store' ) . '</strong></td>';
+        echo '<td><strong>' . esc_html( date_i18n( $date_format, strtotime( $service_date ) ) ) . '</strong></td>';
         echo '</tr>';
         echo '<tr>';
-        echo '<td><strong>' . __( 'Time:', 'food-store' ) . '</strong></td>';
-        echo '<td><strong>' . $service_time . '</strong></td>';
+        echo '<td><strong>' . esc_html__( 'Time:', 'food-store' ) . '</strong></td>';
+        echo '<td><strong>' . esc_html( $service_time ) . '</strong></td>';
         echo '</tr>';
     }
 
@@ -461,19 +625,18 @@ class WFS_Services {
         if( ! apply_filters( 'wfs_email_notification_show_services', true ) ) 
             return;
 
-        $order_id       = version_compare( WC_VERSION, '3.0.0', '<' ) ? $order->id : $order->get_id();
-        $service_type   = get_post_meta( $order_id, '_wfs_service_type', true );
-        $service_date   = get_post_meta( $order_id, '_wfs_service_date', true );
-        $service_time   = get_post_meta( $order_id, '_wfs_service_time', true );
+        $service_type   = $order->get_meta( '_wfs_service_type', true );
+        $service_date   = $order->get_meta( '_wfs_service_date', true );
+        $service_time   = $order->get_meta( '_wfs_service_time', true );
 
         $date_format    = get_option('date_format');
 
         if( $plain_text ) {
             
             echo "\n";
-            echo __('Service Type:','food-store'). " " . wfs_get_service_label( $service_type ) . "\n";
-            echo __('Date:','food-store') . " " . date_i18n( $date_format, strtotime( $service_date ) ) . "\n";
-            echo __('Time:','food-store') . " " . $service_time . "\n";
+            echo esc_html__( 'Service Type:', 'food-store' ) . " " . esc_html( wfs_get_service_label( $service_type ) ) . "\n";
+            echo esc_html__( 'Date:', 'food-store' ) . " " . esc_html( date_i18n( $date_format, strtotime( $service_date ) ) ) . "\n";
+            echo esc_html__( 'Time:', 'food-store' ) . " " . esc_html( $service_time ) . "\n";
         
         } else {
 
@@ -481,16 +644,16 @@ class WFS_Services {
             echo '<table class="td" cellspacing="0" cellpadding="6" style="width: 100%; font-family: Helvetica, Roboto, Arial, sans-serif;" border="1">';
             echo '<tbody>';
             echo '<tr>';
-            echo '<td><strong>' . __( 'Service Type:', 'food-store' ) .'</strong></td>';
-            echo '<td><strong>' . wfs_get_service_label( $service_type ) .'</strong></td>';
+            echo '<td><strong>' . esc_html__( 'Service Type:', 'food-store' ) . '</strong></td>';
+            echo '<td><strong>' . esc_html( wfs_get_service_label( $service_type ) ) . '</strong></td>';
             echo '</tr>';
             echo '<tr>';
-            echo '<td><strong>' . __( 'Date:', 'food-store') . '</strong></td>';
-            echo '<td><strong>' . date_i18n( $date_format, strtotime( $service_date ) ) . '</strong></td>';
+            echo '<td><strong>' . esc_html__( 'Date:', 'food-store' ) . '</strong></td>';
+            echo '<td><strong>' . esc_html( date_i18n( $date_format, strtotime( $service_date ) ) ) . '</strong></td>';
             echo '</tr>';
             echo '<tr>';
-            echo '<td><strong>' . __( 'Time:', 'food-store' ) . '</strong></td>';
-            echo '<td><strong>' . $service_time . '</strong></td>';
+            echo '<td><strong>' . esc_html__( 'Time:', 'food-store' ) . '</strong></td>';
+            echo '<td><strong>' . esc_html( $service_time ) . '</strong></td>';
             echo '</tr>';
             echo '</tbody>';
             echo '</table>';
@@ -510,17 +673,16 @@ class WFS_Services {
         if( ! apply_filters( 'wfs_admin_order_detail_show_services', true ) ) 
             return;
 
-        $order_id       = version_compare( WC_VERSION, '3.0.0', '<' ) ? $order->id : $order->get_id();
-        $service_type   = get_post_meta( $order_id, '_wfs_service_type', true );
-        $service_date   = get_post_meta( $order_id, '_wfs_service_date', true );
-        $service_time   = get_post_meta( $order_id, '_wfs_service_time', true );
+        $service_type   = $order->get_meta( '_wfs_service_type', true );
+        $service_date   = $order->get_meta( '_wfs_service_date', true );
+        $service_time   = $order->get_meta( '_wfs_service_time', true );
 
         $date_format    = get_option('date_format');
 
         echo '<p>';
-        echo '<strong>'.__('Service Type:','food-store').'</strong> ' . wfs_get_service_label( $service_type ) . '</br>';
-        echo '<strong>'.__('Date:','food-store').'</strong> ' . date_i18n( $date_format, strtotime( $service_date ) ) . '</br>';
-        echo '<strong>'.__('Time:','food-store').'</strong> ' . $service_time;
+        echo '<strong>' . esc_html__( 'Service Type:', 'food-store' ) . '</strong> ' . esc_html( wfs_get_service_label( $service_type ) ) . '</br>';
+        echo '<strong>' . esc_html__( 'Date:', 'food-store' ) . '</strong> ' . esc_html( date_i18n( $date_format, strtotime( $service_date ) ) ) . '</br>';
+        echo '<strong>' . esc_html__( 'Time:', 'food-store' ) . '</strong> ' . esc_html( $service_time );
         echo '</p>';
     }
 
@@ -550,34 +712,40 @@ class WFS_Services {
     *
     * @author WP Scripts
     * @since 1.1
-    * @param array $columns
+    * @param string       $column   Column ID.
+    * @param int|WC_Order  $order    Order object (HPOS screen) or empty (legacy screen).
     */
-    public function wfs_order_services_data( $column ) {
+    public function wfs_order_services_data( $column, $order = null ) {
 
         if( ! apply_filters( 'wfs_admin_columns_show_services', true ) ) 
             return;
-    
-        global $post;
 
-        $order_id = $post->ID;
+        if ( ! $order instanceof WC_Order ) {
+            global $post;
+            $order = $post ? wc_get_order( $post->ID ) : false;
+        }
+
+        if ( ! $order ) {
+            return;
+        }
 
         if ( 'service_type' === $column ) {
-            $service_type = get_post_meta( $order_id, '_wfs_service_type', true );
+            $service_type = $order->get_meta( '_wfs_service_type', true );
             $service_type = !empty( $service_type ) ? $service_type : 'pickup';
-            echo wfs_get_service_label($service_type);
+            echo esc_html( wfs_get_service_label( $service_type ) );
         }
 
         if ( 'service_time' === $column ) {
             
-            $service_time = get_post_meta( $order_id, '_wfs_service_time', true );
+            $service_time = $order->get_meta( '_wfs_service_time', true );
             
             if ( empty( $service_time ) ) {
                 
                 $time_format  = wfs_get_store_time_format();
-                $service_time = get_the_time( 'U', $order_id );
-                $service_time = date_i18n( $time_format, $service_time );
+                $date_created = $order->get_date_created();
+                $service_time = $date_created ? date_i18n( $time_format, $date_created->getOffsetTimestamp() ) : '';
             }
-            echo $service_time;
+            echo esc_html( $service_time );
         }
     }
 
@@ -595,16 +763,16 @@ class WFS_Services {
     public function woocommerce_form_field_checkout_asap_fields( $field, $key, $args, $value ) {
 	    if ( isset( $args['type'] ) && !empty( $args['type'] ) ) {
 		    if ( $args['type'] == 'checkout_asap_fields' ) {
-                $service_type 	    = isset( $_GET['type'] ) ? $_GET['type'] : 'pickup';
+                $service_type 	    = isset( $_GET['type'] ) ? wfs_sanitize_service_type( wp_unslash( $_GET['type'] ), 'pickup' ) : 'pickup'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Public service type in the checkout URL, validated against service allowlist.
                 $asap_label 		= wfs_get_asap_label();
 			    $order_later_label 	= wfs_get_order_later_label();
-			    $service_time 	    = isset( $_COOKIE['service_time'] ) ? wp_unslash( $_COOKIE['service_time'] ) : '';
+			    $service_time 	    = isset( $_COOKIE['service_time'] ) ? sanitize_text_field( wp_unslash( $_COOKIE['service_time'] ) ) : '';
                 $field = '<ul class="form-row nav-tabs nav checkout-asap-block wfs-schedule-nav-group" role="tablist">
     		                <li class="nav-item">
-      			                <a class="nav-link '.wfs_selected_service_type( $service_type, $service_time, 'asap' ).'  " data-toggle="tab" role="tab" aria-controls="'.$service_type.'_asap" aria-selected="true" >'.$asap_label.'</a>
+      			                <a class="nav-link ' . esc_attr( wfs_selected_service_type( $service_type, $service_time, 'asap' ) ) . '  " data-toggle="tab" role="tab" aria-controls="' . esc_attr( $service_type ) . '_asap" aria-selected="true" >' . esc_html( $asap_label ) . '</a>
     			            </li>
     			            <li class="nav-item">
-      			                <a class="nav-link '.wfs_selected_service_type( $service_type, $service_time, 'schedule' ).' " data-toggle="tab" role="tab" aria-controls="'.$service_type.'_schedule" aria-selected="false">'.$order_later_label.'</a>
+      			                <a class="nav-link ' . esc_attr( wfs_selected_service_type( $service_type, $service_time, 'schedule' ) ) . ' " data-toggle="tab" role="tab" aria-controls="' . esc_attr( $service_type ) . '_schedule" aria-selected="false">' . esc_html( $order_later_label ) . '</a>
     			            </li>
   			            </ul>
                     ';

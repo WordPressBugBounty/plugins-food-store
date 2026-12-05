@@ -84,6 +84,7 @@ jQuery(function ($) {
         url: wfs_admin_addon_params.ajax_url,
         data: {
           action: "wfs_add_addon_category",
+          security: wfs_admin_addon_params.addons_nonce,
           product_id: wfs_admin_addon_params.post_id,
           uuid:
             Date.now().toString(36) + Math.random().toString(36).substring(2),
@@ -110,6 +111,7 @@ jQuery(function ($) {
         url: wfs_admin_addon_params.ajax_url,
         data: {
           action: "wfs_add_addon_row",
+          security: wfs_admin_addon_params.addons_nonce,
           product_id: wfs_admin_addon_params.post_id,
         },
         type: "POST",
@@ -269,6 +271,7 @@ jQuery(function ($) {
         url: wfs_admin_addon_params.ajax_url,
         data: {
           action: "wfs_load_addon_child",
+          security: wfs_admin_addon_params.addons_nonce,
           product_id: wfs_admin_addon_params.post_id,
           parent_addon_id: parent_addon_id,
           uuid: uuid,

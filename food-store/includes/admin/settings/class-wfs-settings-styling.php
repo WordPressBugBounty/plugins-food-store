@@ -85,7 +85,7 @@ class WFS_Settings_Styling extends WFS_Settings_Page {
             'title'     => __( 'Add your own CSS', 'food-store' ),
             'desc_tip'  => __( 'Add your css to override any styling option given by theme or plugin as per your need.', 'food-store' ),
             'id'        => '_wfs_user_stylesheet',
-            'placeholder'   => 'Add your stylesheet here..',
+            'placeholder'   => __( 'Add your stylesheet here..', 'food-store' ),
             'type'      => 'textarea',
             'css'       => 'min-width: 50%; height: 120px;',
           ),

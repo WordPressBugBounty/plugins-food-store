@@ -25,7 +25,7 @@ if ( ! $tab_exists ) {
       <?php
 
       foreach ( $tabs as $slug => $label ) {
-        echo '<a href="' . esc_html( admin_url( 'admin.php?page=wfs-settings&tab=' . esc_attr( $slug ) ) ) . '" class="nav-tab ' . ( $current_tab === $slug ? 'nav-tab-active' : '' ) . '">' . esc_html( $label ) . '</a>';
+        echo '<a href="' . esc_url( admin_url( 'admin.php?page=wfs-settings&tab=' . esc_attr( $slug ) ) ) . '" class="nav-tab ' . ( $current_tab === $slug ? 'nav-tab-active' : '' ) . '">' . esc_html( $label ) . '</a>';
       }
 
       do_action( 'foodstore_settings_tabs' );

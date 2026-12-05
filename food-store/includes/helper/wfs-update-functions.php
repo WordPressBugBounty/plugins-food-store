@@ -85,6 +85,8 @@ function wfs_update_140_add_terms_to_postmeta() {
   
   $to_be_saved_terms = [];
   //Get all the posts for post type product
+  // One-time migration: needs every product ID regardless of status, uncached.
+  // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
   $get_products = $wpdb->get_results( "SELECT ID FROM {$wpdb->prefix}posts WHERE `post_type` = 'product' ", ARRAY_A );
   if ( is_array( $get_products ) && !empty( $get_products ) ) {
     foreach( $get_products as $key => $get_product ) {

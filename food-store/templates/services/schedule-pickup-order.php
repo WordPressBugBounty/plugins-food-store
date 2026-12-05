@@ -14,10 +14,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 ?>
 <?php do_action( 'foodstore_before_service_hours', 'pickup' ); ?>
 <div class="wfs-service-time-wrapper">
-  <span class="wfs-time-label-text <?php echo $pickup_class; ?>">
+  <span class="wfs-time-label-text <?php echo esc_attr( $pickup_class ); ?>">
     <?php 
     /* translators: %1s: get service label */
-    printf( __( 'Select %1s Time', 'food-store' ), wfs_get_service_label('pickup') );
+    printf( esc_html__( 'Select %1s Time', 'food-store' ), esc_html( wfs_get_service_label( 'pickup' ) ) );
     ?>
   </span>
   <?php wfs_render_service_hours( 'pickup' ); ?>

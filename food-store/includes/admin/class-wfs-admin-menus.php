@@ -71,7 +71,7 @@ class WFS_Admin_Menus {
     global $current_tab, $current_section;
 
     // We should only save on the settings page.
-    if ( ! is_admin() || ! isset( $_GET['page'] ) || 'wfs-settings' !== $_GET['page'] ) { 
+    if ( ! is_admin() || ! isset( $_GET['page'] ) || 'wfs-settings' !== $_GET['page'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Page routing; save() checks the nonce.
       return;
     }
 
@@ -79,13 +79,13 @@ class WFS_Admin_Menus {
     WFS_Admin_Settings::get_settings_pages();
 
     // Get current tab/section.
-    $current_tab     = empty( $_GET['tab'] ) ? 'general' : sanitize_title( wp_unslash( $_GET['tab'] ) );
-    $current_section = empty( $_REQUEST['section'] ) ? '' : sanitize_title( wp_unslash( $_REQUEST['section'] ) );
+    $current_tab     = empty( $_GET['tab'] ) ? 'general' : sanitize_title( wp_unslash( $_GET['tab'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Page routing; save() checks the nonce.
+    $current_section = empty( $_REQUEST['section'] ) ? '' : sanitize_title( wp_unslash( $_REQUEST['section'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Page routing; save() checks the nonce.
 
     // Save settings if data has been posted.
-    if ( '' !== $current_section && apply_filters( "foodstore_save_settings_{$current_tab}_{$current_section}", ! empty( $_POST['save'] ) ) ) {
+    if ( '' !== $current_section && apply_filters( "foodstore_save_settings_{$current_tab}_{$current_section}", ! empty( $_POST['save'] ) ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only detects a submit; save() checks the nonce.
       WFS_Admin_Settings::save();
-    } elseif ( '' === $current_section && apply_filters( "foodstore_save_settings_{$current_tab}", ! empty( $_POST['save'] ) ) ) {
+    } elseif ( '' === $current_section && apply_filters( "foodstore_save_settings_{$current_tab}", ! empty( $_POST['save'] ) ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only detects a submit; save() checks the nonce.
       WFS_Admin_Settings::save();
     }
   }

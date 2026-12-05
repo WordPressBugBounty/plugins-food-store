@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
 $display_image = get_option( '_wfs_popup_enable_image', 'yes' );
 
 // Allow filter to create image gallery for Essentials
-echo apply_filters( 'wfs_popup_area_top', '', $product );
+echo wp_kses_post( apply_filters( 'wfs_popup_area_top', '', $product ) );
 
 ?>
 
@@ -22,7 +22,7 @@ echo apply_filters( 'wfs_popup_area_top', '', $product );
   <?php 
 
   // Allow filter to create image gallery for Essentials
-  echo apply_filters( 'wfs_popup_image_area_left', '', $product );
+  echo wp_kses_post( apply_filters( 'wfs_popup_image_area_left', '', $product ) );
 
   if( 'yes' === $display_image && apply_filters( 'wfs_popup_image_container', true ) ) : ?>
     
@@ -37,7 +37,7 @@ echo apply_filters( 'wfs_popup_area_top', '', $product );
         $thumbnail_src  = isset( $thumbnail_src[0] ) ? $thumbnail_src[0] : '';
 
         if ( $thumbnail_src ) : ?>
-          <img width="150" height="150" alt="<?php echo $product->get_name(); ?>" src="<?php echo $thumbnail_src; ?>">
+          <img width="150" height="150" alt="<?php echo esc_attr( $product->get_name() ); ?>" src="<?php echo esc_url( $thumbnail_src ); ?>">
         <?php endif; ?>
       </div>
     </div>
@@ -47,7 +47,7 @@ echo apply_filters( 'wfs_popup_area_top', '', $product );
   <div class="product-content">
     <?php 
     
-    echo apply_filters( 'wfs_short_description', $product->get_short_description() );
+    echo wp_kses_post( apply_filters( 'wfs_short_description', $product->get_short_description() ) );
     
     if( 'variable' == $product->get_type() ) {
       do_action( 'wfs_variable_data' ); 

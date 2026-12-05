@@ -46,7 +46,7 @@ class WFS_Frontend {
 
     $style_meta = '';
 
-    $style_meta.= '<style id="wfs-inline-css">
+    $style_meta.= '
       .fs-btn-primary,
       .wfsmodal-header .modal__close,
       .wfs-modal-minus input,
@@ -82,9 +82,9 @@ class WFS_Frontend {
       }';
 
     $style_meta .= $user_style_sheet;
-    $style_meta .= '</style>';
 
-    echo $style_meta;
+    // Strip any markup so the stylesheet cannot break out of the style tag.
+    echo '<style id="wfs-inline-css">' . wp_strip_all_tags( $style_meta ) . '</style>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CSS is stripped of tags above.
   }
 
   /**
@@ -96,7 +96,7 @@ class WFS_Frontend {
    */
   public function validate_cart_items( $fields, $errors ) {
 
-    $service_type = isset( $_COOKIE['service_type'] ) ? $_COOKIE['service_type'] : wfs_get_default_service_type();
+    $service_type = wfs_get_default_service_type();
 
     $minimum_order_amount       = 0;
     $minimum_order_amount_error = '';
@@ -257,17 +257,18 @@ class WFS_Frontend {
         $addon_name     = isset( $addon_item['name'] ) ? $addon_item['name'] : '';
         $addon_quantity = isset( $addon_item['quantity'] ) ? $addon_item['quantity'] : 1;
         $addon_price    = isset( $addon_item['price'] ) ? $addon_item['price'] : '';
-        $item_data     .= sprintf( '<span class="wfs_order_meta">-%1$s - %2$s</span>', $addon_name, $addon_price, '\n' );
+        $item_data     .= sprintf( '<span class="wfs_order_meta">-%1$s - %2$s</span>', esc_html( $addon_name ), $addon_price, '\n' );
       }
     }
 
     $special_note = wc_get_order_item_meta( $item_id, '_special_note', true );
 
     if ( !empty( $special_note ) ) {
-      $item_data .= sprintf( '<span class="wfs_order_meta">Special Note : %1$s  </span>', $special_note );
+      /* translators: %s: special note added by the customer */
+      $item_data .= sprintf( '<span class="wfs_order_meta">%s</span>', esc_html( sprintf( __( 'Special Note: %s', 'food-store' ), $special_note ) ) );
     }
 
-    echo $item_data;
+    echo wp_kses_post( $item_data );
   }
 
   /**
@@ -283,7 +284,7 @@ class WFS_Frontend {
 
     $cart_items = $woocommerce->cart->get_cart();
     $product_id = $product->get_id();
-    $cart_key = isset( $_REQUEST['cart_key'] ) ? sanitize_key( $_REQUEST['cart_key'] ) : '';
+    $cart_key = isset( $_REQUEST['cart_key'] ) ? sanitize_key( $_REQUEST['cart_key'] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only, pre-selects the variation of a cart item.
     $variation_id = '';
 
     if ( !empty( $cart_key ) && !empty( $cart_items ) ) {
@@ -306,7 +307,7 @@ class WFS_Frontend {
       $pricing_label = get_post_meta( $product_id, '_wfs_variation_price_label', true );
       $pricing_label = ! empty( $pricing_label ) ? $pricing_label : __( 'Choose Price Option', 'food-store' );
 
-      echo '<p class="wfs-pricing-option-label">' . apply_filters( 'wfs_pricing_option_label', $pricing_label ) . '</p>';
+      echo '<p class="wfs-pricing-option-label">' . esc_html( apply_filters( 'wfs_pricing_option_label', $pricing_label ) ) . '</p>';
 
       // show radio buttons
       foreach ( $wfs_item_children as $item_child ) {
@@ -349,12 +350,12 @@ class WFS_Frontend {
 
           $attribute_checked = ( $variation_id == $item_child ) ? 'checked' : '';
 
-          echo '<div class="' . esc_attr( $wfs_child_class ) . '" ' . self::wfs_data_attributes( $data_attrs ) . '>';
-          echo apply_filters( 'wfs_variation_radio_selector', '<div class="wfs-variation-selector"><input type="radio" name="wfs_variation_' . $product_id . '" ' . $attribute_checked . ' data-child-product="'.$item_child.'" data-attrs="'.$item_child.'|'.$data_attrs_price.'|radio" /></div>', $product_id, $item_child );
-          echo apply_filters( 'wfs_variation_image_content', '<div class="wfs-variation-image"><img src="' . $wfs_child_image_src . '"/></div>', $wfs_child_product );
+          echo '<div class="' . esc_attr( $wfs_child_class ) . '" ' . self::wfs_data_attributes( $data_attrs ) . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Attributes are escaped in wfs_data_attributes().
+          echo apply_filters( 'wfs_variation_radio_selector', '<div class="wfs-variation-selector"><input type="radio" name="wfs_variation_' . esc_attr( $product_id ) . '" ' . esc_attr( $attribute_checked ) . ' data-child-product="' . esc_attr( $item_child ) . '" data-attrs="' . esc_attr( $item_child . '|' . $data_attrs_price . '|radio' ) . '" /></div>', $product_id, $item_child ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Radio input markup is escaped above.
+          echo wp_kses_post( apply_filters( 'wfs_variation_image_content', '<div class="wfs-variation-image"><img src="' . $wfs_child_image_src . '"/></div>', $wfs_child_product ) );
           echo '<div class="wfs-variation-info">';
-          echo '<div class="wfs-variation-name">' . apply_filters( 'wfs_variation_name', $wfs_child_namee, $wfs_child_product ) . '</div>';
-          echo '<div class="wfs-variation-price">' . apply_filters( 'wfs_variation_price', $wfs_child_product->get_price_html(), $wfs_child_product ) . '</div>';
+          echo '<div class="wfs-variation-name">' . wp_kses_post( apply_filters( 'wfs_variation_name', $wfs_child_namee, $wfs_child_product ) ) . '</div>';
+          echo '<div class="wfs-variation-price">' . wp_kses_post( apply_filters( 'wfs_variation_price', $wfs_child_product->get_price_html(), $wfs_child_product ) ) . '</div>';
           echo '</div><!-- /wfs-variation-info -->';
           echo '</div><!-- /wfs-variation -->';
       }
@@ -379,16 +380,19 @@ class WFS_Frontend {
     if ( did_action( 'woocommerce_before_calculate_totals' ) >= 2 )
     	return;
 
-    $addon_data = isset( $_POST['addon_data'] ) ? $_POST['addon_data'] : '';
+    // Apply posted addon changes only inside the product_update_cart AJAX handler, which verifies its nonce first.
+    $is_cart_update = doing_action( 'wp_ajax_product_update_cart' ) || doing_action( 'wp_ajax_nopriv_product_update_cart' );
 
-    $cart_action = isset( $_POST['action'] ) ? sanitize_text_field( $_POST['action'] ) : '';
-    $item_key    = isset( $_POST['item_key'] ) ? $_POST['item_key'] : '';
+    // phpcs:disable WordPress.Security.NonceVerification.Missing -- Only read inside the product_update_cart handler, after WFS_AJAX::verify_ajax_nonce().
+    $addon_data = $is_cart_update && isset( $_POST['addon_data'] ) ? map_deep( wp_unslash( $_POST['addon_data'] ), 'sanitize_text_field' ) : '';
+    $item_key   = $is_cart_update && isset( $_POST['item_key'] ) ? sanitize_key( wp_unslash( $_POST['item_key'] ) ) : '';
+    // phpcs:enable WordPress.Security.NonceVerification.Missing
 
     foreach ( $cart->get_cart() as $key => $cart_item ) {
 
     	$addon_prices = 0;
 
-      if ( 'product_update_cart' == $cart_action ) {
+      if ( $is_cart_update ) {
         if ( !empty( $item_key ) && $key == $item_key ) {
           $product_id   = isset( $cart_item['product_id'] ) ? $cart_item['product_id'] : '';
           $quantity     = isset( $cart_item['quantity'] ) ? $cart_item['quantity'] : 1;
